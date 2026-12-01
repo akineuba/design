@@ -108,9 +108,9 @@ a.lnk{text-decoration:none;background:linear-gradient(currentColor,currentColor)
 .menu[aria-expanded=true] i{background:transparent}.menu[aria-expanded=true] i::before{top:0;transform:rotate(45deg)}.menu[aria-expanded=true] i::after{top:0;transform:rotate(-45deg)}
 .drawer{display:none}
 /* hero */
-.hero-top{background:var(--page);padding:clamp(12px,2vw,28px) 0 clamp(24px,4vw,56px)}
+.hero-top{background:var(--page);padding:clamp(12px,2vw,28px) 0 clamp(8px,1.5vw,20px)}
 .giant{display:block;width:100%;height:auto;color:var(--primary);--dot:var(--brand)}
-.hero-top .giant{animation:rise 1s var(--ease) both}@keyframes rise{from{opacity:0;transform:translateY(24px) scale(.98)}}
+.hero-top .giant{animation:rise 1s var(--ease) both;max-width:min(100%,700px);margin:0 auto}@keyframes rise{from{opacity:0;transform:translateY(24px) scale(.98)}}
 .hero{background:var(--page)}
 .hero .copy{padding:clamp(16px,3vw,40px) 0 0;text-align:center}
 .hero h1{color:var(--ink);max-width:860px;margin:0 auto}
@@ -570,6 +570,9 @@ document.documentElement.classList.add("js");
   drawer.addEventListener("click",e=>{if(e.target.tagName==="A")setMenu(false)});
 
   const nav=document.querySelector(".nav"),giant=document.querySelector(".hero-top .giant");
+  const h1=document.querySelector(".hero h1");
+  const fitMark=()=>{const r=document.createRange();r.selectNodeContents(h1);const w=Math.max(...[...r.getClientRects()].map(x=>x.width));if(w>0)giant.style.maxWidth=Math.round(w)+"px"};
+  fitMark();addEventListener("resize",fitMark);document.fonts&&document.fonts.ready.then(fitMark);
   if("IntersectionObserver" in window){
     new IntersectionObserver(([e])=>nav.classList.toggle("show-logo",!e.isIntersecting),{rootMargin:"-64px 0px 0px 0px"}).observe(giant);
     const io=new IntersectionObserver(es=>es.forEach(e=>{
