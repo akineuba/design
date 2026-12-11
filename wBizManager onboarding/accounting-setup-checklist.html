@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Accounting setup checklist · wBizManager in-app onboarding</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&display=swap">
+<style>
+/* Design prototype: the in-app Accounting setup checklist panel, shown in three states.
+   ERP chrome below is copied from the website's ERP screen recreations (modules/accounting.html). */
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:#E9EDF3;font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;color:#0F172A}
+h1,h2,h3,h4,p{margin:0}
+.board{display:grid;gap:56px;padding:56px;justify-content:center}
+.cap{max-width:1440px;display:grid;gap:6px;margin-bottom:16px}
+.cap small{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#1D6FE8}
+.cap h2{font-size:26px;font-weight:650;letter-spacing:-.02em}
+.cap p{font-size:15px;color:#475569;max-width:80ch;line-height:1.55}
+.screen{width:1440px;height:900px;border-radius:14px;overflow:hidden;box-shadow:0 30px 80px -30px rgba(15,23,42,.35)}
+
+/* ───────── ERP screen recreations ───────── */
+.erp{display:grid;grid-template-columns:52px minmax(0,1fr);font-family:Inter,sans-serif;color:#0F172A;font-size:12.5px;background:#fff;letter-spacing:0}
+.erp svg.i{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.erp .rail{background:#F3F4F6;border-right:1px solid #ECEEF2;display:flex;flex-direction:column;align-items:center;gap:7px;padding-top:15px}
+.erp .rail span{width:34px;height:32px;border-radius:8px;display:grid;place-items:center;color:#374151}
+.erp .rail span.e-tog{margin-bottom:12px}
+.erp .rail span.on{background:#E3EDFD;color:#1D6FE8}
+.erp .e-main{display:flex;flex-direction:column;min-width:0}
+.erp .e-top{height:52px;flex:none;display:flex;align-items:center;justify-content:flex-end;gap:16px;padding:0 24px;border-bottom:1px solid #F1F3F5}
+.erp .e-pill{display:flex;align-items:center;gap:7px;border:1px solid #EEF0F3;border-radius:9px;padding:6px 10px;font-weight:600;font-size:12px;box-shadow:0 1px 2px rgba(15,23,42,.04)}
+.erp .e-pill .sp{color:#E11D48}.erp .e-pill .i:last-child{width:12px;height:12px;color:#64748B}
+.erp .tour{display:flex;align-items:center;gap:6px;color:#475569;font-size:11.5px}
+.erp .moon{width:28px;height:28px;border-radius:8px;background:#EEF2F7;display:grid;place-items:center;color:#334155}
+.erp .bell{color:#475569}
+.erp .e-who{display:flex;align-items:center;gap:8px}
+.erp .e-av{width:26px;height:26px;border-radius:50%;background:#5B6B82;color:#fff;display:grid;place-items:center;font-size:10px;font-weight:600}
+.erp .e-who b{display:block;font-size:11.5px;line-height:1.1}.erp .e-who small{font-size:9.5px;color:#94A3B8}
+.erp .grid-ic{margin-left:16px;color:#475569}
+.erp .e-crumb{padding:14px 26px 0;font-size:12px;color:#4B5563}
+.erp .e-crumb em{font-style:normal;color:#94A3B8;margin:0 4px}.erp .e-crumb b{font-weight:400;color:#1D6FE8}
+.erp .e-tabs{display:flex;gap:26px;padding:0 26px;margin-top:14px;border-bottom:1px solid #ECEEF2;font-size:12.5px;color:#4B5563}
+.erp .e-tabs span{padding:4px 3px 11px;position:relative}
+.erp .e-tabs span.on{color:#1D6FE8}.erp .e-tabs span.on::after{content:"";position:absolute;left:-2px;right:-2px;bottom:-1px;height:2px;background:#1D6FE8;border-radius:2px}
+.erp .e-body{flex:1;min-height:0;padding:20px 26px 0;overflow:hidden}
+.erp .e-card{border:1px solid #EEF0F3;border-radius:10px;background:#fff;box-shadow:0 1px 2px rgba(15,23,42,.03);overflow:hidden}
+.erp .e-bar{display:flex;align-items:center;gap:10px;padding:14px 18px}
+.erp .e-bar .sp{flex:1}
+.erp .e-srch{display:flex;align-items:center;gap:8px;width:210px;height:32px;border:1px solid #E5E7EB;border-radius:8px;padding:0 10px;color:#94A3B8;font-size:12px}
+.erp .e-srch .i{width:14px;height:14px;color:#334155}
+.erp .e-btn{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border:1px solid #E5E7EB;border-radius:8px;font-size:12px;font-weight:500;color:#111827;background:#fff;white-space:nowrap}
+.erp .e-btn .i{width:14px;height:14px}
+.erp .e-btn.pri{background:#1D6FE8;border-color:#1D6FE8;color:#fff}
+.erp .e-btn.ghost{border:0;padding:0 4px}
+.erp table{width:100%;border-collapse:collapse}
+.erp th{background:#FAFAFB;text-align:left;font-size:11px;font-weight:600;color:#4B5563;padding:10px 14px;border-top:1px solid #F0F2F5;border-bottom:1px solid #F0F2F5;white-space:nowrap;letter-spacing:.02em}
+.erp th .i{width:11px;height:11px;vertical-align:-1px;margin-left:3px}
+.erp td{padding:0 14px;height:38px;border-bottom:1px solid #F3F4F6;color:#4B5563;white-space:nowrap}
+.erp td.k{color:#0F172A;font-weight:500}.erp td.r,.erp th.r{text-align:right}
+.erp td a{color:#1D6FE8}
+.erp .e-cb{width:13px;height:13px;border:1px solid #D1D5DB;border-radius:4px;display:inline-block;vertical-align:middle}
+.erp .e-dots{width:22px;height:22px;border:1px solid #EEF0F3;border-radius:6px;display:inline-grid;place-items:center;color:#6B7280}
+.erp .e-dots .i{width:12px;height:12px}
+.erp .e-tag{display:inline-flex;align-items:center;gap:4px;font-size:10px;font-weight:600;padding:3px 8px;border-radius:999px;text-transform:uppercase;letter-spacing:.03em}
+.erp .t-draft{background:#FECACA;color:#DC2626}.erp .t-posted{background:#BBF7D0;color:#15803D}
+.erp .t-blue{background:#DBEAFE;color:#1D4ED8}.erp .t-amber{background:#FEF3C7;color:#B45309}.erp .t-grey{background:#E5E7EB;color:#4B5563}
+.erp .t-active{background:#DCFCE7;color:#15803D;text-transform:none;font-size:10.5px;font-weight:500;letter-spacing:0}
+.erp .t-active::before{content:"";width:5px;height:5px;border-radius:50%;background:#16A34A}
+.erp .e-lock{color:#F59E0B}.erp .e-lock .i{width:13px;height:13px}
+.erp .e-pg{display:flex;align-items:center;justify-content:flex-end;gap:14px;padding:12px 18px;font-size:11px;color:#6B7280}
+.erp .e-pg .n{width:24px;height:24px;border-radius:6px;background:#1D6FE8;color:#fff;display:grid;place-items:center;font-weight:600}
+.erp .e-pg .e-sel{border:1px solid #EEF0F3;border-radius:6px;padding:4px 8px;display:flex;align-items:center;gap:14px;color:#111827}
+.erp .e-pg .i{width:12px;height:12px}
+.erp .neg{color:#DC2626}.erp .pos{color:#16A34A}
+.erp h2{margin:0;font-size:22px;font-weight:700;letter-spacing:-.01em}
+.erp h3{margin:0;font-size:15px;font-weight:600}
+.erp .muted{color:#94A3B8}
+.erp .e-ttl{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.erp .e-lbl{font-size:10.5px;font-weight:600;letter-spacing:.09em;color:#4B5563;text-transform:uppercase}
+.erp .e-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:14px 0}
+.erp .e-kpi{border:1px solid #EEF0F3;border-radius:10px;padding:14px 16px;display:flex;justify-content:space-between;align-items:center}
+.erp .e-kpi strong{display:block;font-size:20px;font-weight:700;margin-top:8px}
+.erp .e-kpi .ic{width:30px;height:30px;border-radius:50%;background:#EEF4FF;color:#1D6FE8;display:grid;place-items:center}
+.erp .e-kpi .ic.g{background:#DCFCE7;color:#16A34A}
+.erp .who-c{display:flex;align-items:center;gap:10px}
+.erp .who-c i{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:10px;font-weight:600;color:#fff}
+.erp .who-c b{display:block;font-weight:500;color:#0F172A}.erp .who-c small{font-size:10.5px;color:#94A3B8}
+.erp .due small{display:block;font-size:10px;color:#DC2626;margin-top:2px}
+.erp .due{color:#DC2626;line-height:1.25}
+.erp .e-fld{display:grid;gap:6px;font-size:11px;color:#4B5563;font-weight:500}
+.erp .e-fld span{height:34px;border:1px solid #E5E7EB;border-radius:8px;display:flex;align-items:center;justify-content:space-between;padding:0 10px;font-size:12px;color:#0F172A;font-weight:400}
+.erp .e-fld span .i{width:13px;height:13px;color:#64748B}
+.erp .e-in{display:inline-block;min-width:110px;border:1px solid #BFD6FF;border-radius:6px;padding:5px 8px;text-align:right;color:#0F172A;background:#F8FBFF}
+
+.erp .e-h{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 14px}
+.erp .e-row{display:flex;align-items:center;gap:10px}
+.erp .e-cardh{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 18px 10px}
+.erp .e-cardh h3{font-size:13.5px}
+.erp .e-note{font-size:11px;color:#94A3B8;font-weight:400}
+.erp .e-prog{display:block;height:6px;border-radius:99px;background:#EEF2F7;overflow:hidden}
+.erp .e-prog i{display:block;height:100%;border-radius:inherit;background:#1D6FE8}
+.erp .e-kpi small{display:block;font-size:10.5px;margin-top:4px;color:#94A3B8}
+.erp .e-kpi small.pos{color:#16A34A}.erp .e-kpi small.neg{color:#DC2626}
+.erp .e-kpi .ic.a{background:#FEF3C7;color:#B45309}.erp .e-kpi .ic.r{background:#FEE2E2;color:#DC2626}.erp .e-kpi .ic.p{background:#F3E8FF;color:#9333EA}
+.erp .e-ini{width:22px;height:22px;border-radius:50%;display:inline-grid;place-items:center;font-style:normal;font-size:9px;font-weight:600;color:#fff;flex:none;letter-spacing:0}
+.erp .e-stack{display:inline-flex}.erp .e-stack .e-ini{margin-left:-4px;box-shadow:0 0 0 2px #fff}.erp .e-stack .e-ini:first-child{margin-left:0}
+.erp .e-chip{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 11px;border:1px solid #E5E7EB;border-radius:999px;font-size:11.5px;color:#4B5563;background:#fff;white-space:nowrap}
+.erp .e-chip.e-on{background:#EEF4FF;border-color:#BFD6FF;color:#1D6FE8;font-weight:500}
+.erp .e-seg{display:inline-flex;border:1px solid #E5E7EB;border-radius:8px;padding:2px;background:#F8FAFC}
+.erp .e-seg span{padding:5px 12px;border-radius:6px;font-size:11.5px;color:#4B5563}
+.erp .e-seg span.e-on{background:#fff;color:#0F172A;font-weight:600;box-shadow:0 1px 2px rgba(15,23,42,.1)}
+.erp .e-dl{display:grid;grid-template-columns:118px minmax(0,1fr);gap:9px 12px;font-size:11.5px;margin:0}
+.erp .e-dl dt{color:#94A3B8}.erp .e-dl dd{margin:0;color:#0F172A}
+.erp .e-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;flex:none}
+.erp .e-li{display:flex;align-items:center;gap:10px;padding:9px 18px;border-top:1px solid #F3F4F6;font-size:11.5px;color:#4B5563}
+.erp .e-li .e-grow{flex:1;min-width:0}
+.erp .e-li b{font-weight:500;color:#0F172A}
+.erp .e-li small{display:block;font-size:10.5px;color:#94A3B8;margin-top:1px}
+.erp .e-grow{flex:1;min-width:0}
+.erp .e-sw{display:inline-block;width:30px;height:17px;border-radius:99px;background:#1D6FE8;position:relative;flex:none}
+.erp .e-sw::after{content:"";position:absolute;top:2px;right:2px;width:13px;height:13px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.15)}
+.erp .e-sw.e-off{background:#D1D5DB}.erp .e-sw.e-off::after{right:auto;left:2px}
+.erp .e-kcol{background:#F8FAFC;border:1px solid #EEF0F3;border-radius:10px;padding:10px;display:grid;gap:8px;align-content:start;min-width:0}
+.erp .e-khd{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:600;padding:2px 2px 2px;color:#0F172A}
+.erp .e-khd em{font-style:normal;font-size:10.5px;font-weight:600;color:#64748B;background:#EEF0F3;border-radius:99px;padding:1px 7px}
+.erp .e-khd span{margin-left:auto;font-size:11px;font-weight:500;color:#64748B}
+.erp .e-kcard{background:#fff;border:1px solid #EEF0F3;border-radius:8px;padding:10px 12px;box-shadow:0 1px 2px rgba(15,23,42,.04);display:grid;gap:6px;font-size:11.5px;color:#4B5563;min-width:0}
+.erp .e-kcard b{font-weight:600;color:#0F172A;font-size:12px;line-height:1.35;white-space:normal}
+.erp .e-kcard .e-cl{font-size:10.5px;color:#64748B;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.erp .e-kft{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:2px}
+.erp .e-kft strong{font-weight:600;color:#0F172A;font-size:12px}
+.erp .e-tl{position:relative;display:grid;gap:0;padding:4px 18px 8px}
+.erp .e-tli{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:12px;position:relative;padding:10px 0}
+.erp .e-tli::before{content:"";position:absolute;left:13px;top:34px;bottom:-10px;width:2px;background:#EEF0F3}
+.erp .e-tli:last-child::before{display:none}
+.erp .e-tlm{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;position:relative;z-index:1}
+.erp .e-tlm .i{width:14px;height:14px}
+.erp .e-tli b{font-weight:600;color:#0F172A;font-size:12px}
+.erp .e-tli p{font-size:11.5px;color:#4B5563;margin-top:3px;line-height:1.45;white-space:normal}
+.erp .e-tli .e-q{margin-top:7px;padding:8px 10px;border-radius:8px;background:#F8FAFC;border:1px solid #EEF0F3;font-size:11.5px;color:#334155}
+.erp .e-tli time{font-size:10.5px;color:#94A3B8;white-space:nowrap}
+.erp .e-step{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:12px;align-items:center;border:1px solid #EEF0F3;border-radius:10px;padding:10px 14px;background:#fff;box-shadow:0 1px 2px rgba(15,23,42,.03)}
+.erp .e-step .e-n{width:30px;height:30px;border-radius:8px;background:#EEF4FF;color:#1D6FE8;display:grid;place-items:center;font-weight:700;font-size:12px}
+.erp .e-step b{font-weight:600;color:#0F172A;font-size:12.5px}
+.erp .e-step small{display:block;font-size:11px;color:#64748B;margin-top:2px}
+.erp .e-link{width:2px;height:12px;background:#D6E4FB;margin-left:30px}
+.erp .e-cond{display:inline-flex;align-items:center;gap:5px;font-size:10.5px;color:#B45309;background:#FFFBEB;border:1px solid #FDE68A;border-radius:6px;padding:2px 7px;margin-left:30px;margin-block:-4px}
+.erp .e-gh{display:grid;font-size:10.5px;color:#64748B;font-weight:600}
+.erp .e-gbar{position:absolute;top:14px;height:16px;border-radius:5px;background:#BFD6FF;overflow:hidden}
+.erp .e-gbar i{display:block;height:100%;background:#1D6FE8}
+.erp .e-gms{position:absolute;top:15px;width:13px;height:13px;transform:rotate(45deg);border-radius:2px;background:#1D6FE8;margin-left:-6px}
+.erp .e-cal{display:inline-grid;place-items:center;width:21px;height:21px;border-radius:5px;font-size:9.5px;font-weight:600}
+.erp .e-c-p{background:#DCFCE7;color:#15803D}.erp .e-c-r{background:#DBEAFE;color:#1D4ED8}.erp .e-c-l{background:#F3E8FF;color:#9333EA}
+.erp .e-c-a{background:#FEE2E2;color:#DC2626}.erp .e-c-h{background:#E5E7EB;color:#6B7280}.erp .e-c-w{background:transparent;color:#CBD5E1}.erp .e-c-f{background:#FFF;border:1px dashed #E2E8F0;color:#CBD5E1}
+.erp .e-stars{display:inline-flex;gap:3px}.erp .e-stars i{width:9px;height:9px;border-radius:2px;background:#E5E7EB}.erp .e-stars i.e-y{background:#F59E0B}
+.erp .e-rc{display:grid;gap:8px;padding:14px;border:1px solid #EEF0F3;border-radius:10px;background:#fff}
+.erp .e-rc b{font-weight:600;color:#0F172A;font-size:12.5px}
+.erp .e-rc p{font-size:11px;color:#64748B;line-height:1.45;white-space:normal}
+.erp .e-rci{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;background:#EEF4FF;color:#1D6FE8}
+.erp .e-rci .i{width:15px;height:15px}
+.erp .e-live{display:inline-flex;align-items:center;gap:5px;font-size:10.5px;color:#16A34A}
+.erp .e-live::before{content:"";width:6px;height:6px;border-radius:50%;background:#22C55E;box-shadow:0 0 0 3px #DCFCE7}
+.erp .e-pstep{display:flex;align-items:center;gap:0}
+.erp .e-pstep span{display:flex;align-items:center;gap:7px;font-size:11.5px;color:#94A3B8;white-space:nowrap}
+.erp .e-pstep span i{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:10px;font-weight:700;border:1.5px solid #CBD5E1;color:#94A3B8;background:#fff}
+.erp .e-pstep span.e-ok{color:#0F172A}.erp .e-pstep span.e-ok i{background:#16A34A;border-color:#16A34A;color:#fff}
+.erp .e-pstep span.e-cur{color:#1D6FE8;font-weight:600}.erp .e-pstep span.e-cur i{border-color:#1D6FE8;color:#1D6FE8;box-shadow:0 0 0 3px #DBEAFE}
+.erp .e-pstep em{flex:1;height:2px;background:#E5E7EB;margin:0 10px;min-width:20px}.erp .e-pstep em.e-ok{background:#16A34A}
+.erp .e-ta{border:1px solid #E5E7EB;border-radius:8px;padding:9px 10px;font-size:11.5px;color:#94A3B8;height:58px}
+.erp .e-ck{width:15px;height:15px;border-radius:4px;display:inline-grid;place-items:center;flex:none;border:1px solid #D1D5DB;background:#fff}
+.erp .e-ck.e-y{background:#16A34A;border-color:#16A34A;color:#fff}.erp .e-ck .i{width:10px;height:10px;stroke-width:3}
+.erp .e-sel-row{background:#F5F9FF;box-shadow:inset 3px 0 0 #1D6FE8}
+
+
+/* Real-size app: slightly larger base than the website's scaled recreation */
+.erp{font-size:13px;height:900px}
+.erp .e-main{min-height:0}
+.erp .e-top{gap:14px}
+.erp .e-row-main{flex:1;min-height:0;display:flex}
+.erp .e-page{flex:1;min-width:0;display:flex;flex-direction:column;min-height:0;overflow:hidden}
+.erp .e-tabs span{white-space:nowrap}
+
+/* Top-bar setup chip: the panel's launcher, always visible until setup is hidden */
+.e-setup{display:inline-flex;align-items:center;gap:8px;height:30px;padding:0 11px 0 5px;border-radius:999px;border:1px solid #BFD6FF;background:#EEF4FF;color:#1D4ED8;font-size:12px;font-weight:600;white-space:nowrap}
+.e-setup .ring{--p:0;width:20px;height:20px;border-radius:50%;background:conic-gradient(#1D6FE8 calc(var(--p)*1%),#C7DBFB 0);display:grid;place-items:center}
+.e-setup .ring::after{content:"";width:12px;height:12px;border-radius:50%;background:#EEF4FF}
+.e-setup.done{border-color:#BBF7D0;background:#F0FDF4;color:#15803D}
+.e-setup.done .ring{background:#16A34A}
+.e-setup.done .ring::after{display:none}
+.e-setup .ring svg{width:12px;height:12px;stroke:#fff;stroke-width:3;fill:none}
+.e-setup .ring:has(svg)::after{display:none}
+
+/* ───────── Setup checklist panel ───────── */
+.sc{width:384px;flex:none;border-left:1px solid #E6E9EF;background:#fff;display:flex;flex-direction:column;min-height:0;box-shadow:-18px 0 40px -32px rgba(15,23,42,.35);position:relative;z-index:2}
+.sc .i{width:16px;height:16px}
+.sc-hd{padding:18px 20px 16px;border-bottom:1px solid #F1F3F5}
+.sc-top{display:flex;align-items:center;gap:10px}
+.sc-ic{width:32px;height:32px;border-radius:9px;background:#EEF4FF;color:#1D6FE8;display:grid;place-items:center;flex:none}
+.sc-ic.g{background:#DCFCE7;color:#16A34A}
+.sc-top h3{font-size:15px;font-weight:600;flex:1}
+.sc-ib{width:28px;height:28px;border-radius:7px;display:grid;place-items:center;color:#64748B}
+.sc-ib .i{width:15px;height:15px}
+.sc-sub{font-size:12.5px;color:#475569;margin-top:10px;line-height:1.5}
+.sc-prog{margin-top:14px}
+.sc-pr{display:flex;justify-content:space-between;align-items:baseline;font-size:12px;color:#64748B}
+.sc-pr b{font-size:13px;font-weight:600;color:#0F172A}
+.sc-seg{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:8px}
+.sc-seg i{height:6px;border-radius:99px;background:#EEF2F7}
+.sc-seg i.ok{background:#16A34A}.sc-seg i.warn{background:#F59E0B}.sc-seg i.cur{background:#1D6FE8}
+.sc-auto{display:flex;align-items:center;gap:6px;font-size:11.5px;color:#64748B;margin-top:10px}
+.sc-auto .i{width:13px;height:13px;color:#1D6FE8}
+
+.sc-body{flex:1;min-height:0;overflow:hidden;padding:4px 12px 8px}
+.sc-sec{display:flex;justify-content:space-between;align-items:center;padding:12px 8px 4px;font-size:10.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#64748B}
+.sc-sec span{letter-spacing:0;text-transform:none;font-weight:500;color:#94A3B8;font-size:11.5px}
+
+.sc-it{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:12px;align-items:start;padding:8px;border-radius:10px;border:1px solid transparent}
+.sc-mk{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:10.5px;font-weight:600;border:1.5px solid #CBD5E1;color:#64748B;background:#fff}
+.sc-mk .i{width:12px;height:12px;stroke-width:2.6}
+.sc-mk.ok{background:#16A34A;border-color:#16A34A;color:#fff}
+.sc-mk.cur{border-color:#1D6FE8;color:#1D6FE8;box-shadow:0 0 0 3px #DBEAFE}
+.sc-mk.warn{background:#FEF3C7;border-color:#F59E0B;color:#B45309;box-shadow:0 0 0 3px #FEF3C7}
+.sc-mk.lock{border-style:dashed;color:#94A3B8;border-color:#CBD5E1}
+.sc-mk.lock .i{width:11px;height:11px;stroke-width:2}
+.sc-t{font-size:13px;font-weight:500;color:#0F172A;line-height:1.35}
+.sc-m{font-size:11.5px;color:#64748B;margin-top:2px;line-height:1.45}
+.sc-m b{font-weight:500;color:#334155}
+.sc-it.done .sc-t{color:#334155}
+.sc-it.locked .sc-t{color:#94A3B8}
+.sc-it.locked .sc-m{color:#A3AEBF}
+.sc-time{font-size:11px;color:#94A3B8;white-space:nowrap;margin-top:2px}
+.sc-go{color:#94A3B8;margin-top:2px}.sc-go .i{width:14px;height:14px}
+
+.sc-it.open{background:#F8FBFF;border-color:#BFD6FF;margin:4px 0}
+.sc-it.open.warn{background:#FFFCF5;border-color:#F8D79B}
+.sc-x{grid-column:2 / -1;display:grid;gap:10px;margin-top:-2px}
+.sc-x p{font-size:12.5px;line-height:1.55;color:#334155}
+.sc-badge{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:600;padding:2px 8px;border-radius:999px;background:#FEF3C7;color:#B45309;margin-top:5px}
+.sc-badge .i{width:12px;height:12px}
+.sc-need{display:grid;gap:6px;padding:10px 12px;border-radius:8px;background:#fff;border:1px solid #E6ECF5}
+.sc-need b{font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#64748B}
+.sc-need span{display:flex;gap:8px;font-size:12px;color:#334155;line-height:1.45}
+.sc-need span::before{content:"";width:5px;height:5px;border-radius:50%;background:#94A3B8;flex:none;margin-top:7px}
+.sc-tip{display:flex;gap:8px;font-size:12px;color:#334155;line-height:1.5;padding:9px 11px;border-radius:8px;background:#fff;border:1px solid #F1E3C4}
+.sc-tip .i{width:14px;height:14px;color:#B45309;flex:none;margin-top:2px}
+.sc-btns{display:flex;gap:8px;flex-wrap:wrap}
+.sc-btn{height:32px;padding:0 11px;border-radius:8px;font-size:12.5px;font-weight:600;display:inline-flex;align-items:center;gap:7px;background:#1D6FE8;color:#fff;white-space:nowrap}
+.sc-btn .i{width:14px;height:14px}
+.sc-btn.sec{background:#fff;color:#0F172A;border:1px solid #E2E8F0;font-weight:500}
+.sc-btn.on{background:#1559BD}
+
+.sc-more{display:flex;align-items:center;gap:12px;padding:10px 8px;margin-top:4px;border-top:1px dashed #E5E7EB;font-size:12.5px;color:#334155}
+.sc-more .sc-mk{border-style:dashed}
+.sc-more .lbl{flex:1}.sc-more em{font-style:normal;color:#94A3B8;font-size:11.5px}
+
+.sc-ft{border-top:1px solid #F1F3F5;padding:12px 20px 14px;display:grid;gap:10px}
+.sc-help{display:flex;align-items:center;gap:10px;font-size:12px;color:#475569}
+.sc-help .sc-ic{width:28px;height:28px;border-radius:8px;background:#F1F5F9;color:#475569}
+.sc-help .sc-ic .i{width:14px;height:14px}
+.sc-help a{color:#1D6FE8;text-decoration:none;font-weight:500}
+.sc-fr{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#64748B}
+.sc-fr a{color:#475569;text-decoration:none;font-weight:500}
+.sc-fr a.b{color:#1D6FE8}
+
+/* complete state */
+.sc-hd.win{background:linear-gradient(180deg,#F0FDF4,#fff)}
+.sc-res{display:grid;grid-template-columns:22px minmax(0,1fr);gap:12px;padding:9px 8px}
+.sc-res .sc-mk{width:22px;height:22px}
+.sc-next{display:grid;grid-template-columns:32px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 8px;border-radius:10px;border:1px solid #EEF0F3;margin-top:8px}
+.sc-next .sc-ic{width:32px;height:32px}
+.sc-wide{height:36px;justify-content:center}
+
+/* ───────── Page content ───────── */
+.pg-h{display:flex;align-items:center;justify-content:space-between;padding:18px 26px 0}
+.pg-h h2{font-size:20px}
+.erp .e-body{padding:18px 26px 0;position:relative}
+
+/* empty state */
+.empty{margin:6px auto 0;max-width:900px;border:1px solid #EEF0F3;border-radius:14px;background:#fff;padding:34px 36px 32px;display:grid;gap:22px;box-shadow:0 1px 2px rgba(15,23,42,.03)}
+.empty-h{display:grid;gap:8px;justify-items:center;text-align:center}
+.empty-h .tree{width:52px;height:52px;border-radius:14px;background:#EEF4FF;color:#1D6FE8;display:grid;place-items:center;margin-bottom:4px}
+.empty-h .tree .i{width:24px;height:24px}
+.empty-h h3{font-size:18px;font-weight:650}
+.empty-h p{font-size:13px;color:#64748B;max-width:60ch;line-height:1.55}
+.opts{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.opt{position:relative;border:1px solid #E5E7EB;border-radius:12px;padding:18px;display:grid;gap:8px;align-content:start;background:#fff}
+.opt.rec{border-color:#1D6FE8;box-shadow:0 0 0 3px #DBEAFE}
+.opt .oi{width:34px;height:34px;border-radius:9px;background:#F1F5F9;color:#334155;display:grid;place-items:center}
+.opt.rec .oi{background:#EEF4FF;color:#1D6FE8}
+.opt b{font-size:14px;font-weight:600}
+.opt p{font-size:12px;color:#64748B;line-height:1.5}
+.opt .tag{position:absolute;top:14px;right:14px;font-size:10.5px;font-weight:600;color:#1D6FE8;background:#EEF4FF;border-radius:99px;padding:2px 8px}
+.opt .sel{display:flex;align-items:center;justify-content:space-between;height:34px;border:1px solid #E5E7EB;border-radius:8px;padding:0 10px;font-size:12px;margin-top:4px}
+.opt .sel .i{width:13px;height:13px;color:#64748B}
+.opt .act{margin-top:6px;height:34px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;gap:6px;font-size:12.5px;font-weight:600;border:1px solid #E2E8F0;color:#0F172A}
+.opt.rec .act{background:#1D6FE8;border-color:#1D6FE8;color:#fff}
+.opt .lnk{font-size:12px;color:#1D6FE8;font-weight:500}
+.empty-f{display:flex;justify-content:center;gap:8px;font-size:12px;color:#94A3B8}
+
+/* spotlight ("Show me where") */
+.spot{position:relative;border-radius:14px;box-shadow:0 0 0 2px #1D6FE8,0 0 0 7px rgba(29,111,232,.16)}
+.coach{position:absolute;z-index:3;width:270px;background:#0F172A;color:#fff;border-radius:10px;padding:12px 14px;font-size:12px;line-height:1.5;box-shadow:0 16px 40px -12px rgba(15,23,42,.5)}
+.coach b{display:block;font-size:12.5px;margin-bottom:3px}
+.coach .cf{display:flex;justify-content:space-between;align-items:center;margin-top:9px;font-size:11.5px;color:#94A3B8}
+.coach .cf span:last-child{color:#fff;font-weight:600;background:#1D6FE8;border-radius:6px;padding:4px 10px}
+.coach::before{content:"";position:absolute;width:12px;height:12px;background:#0F172A;transform:rotate(45deg)}
+.coach.up::before{top:-5px;left:40px}
+.coach.left::before{left:-5px;top:22px}
+
+/* statement mapping */
+.sm-bar{display:flex;align-items:center;gap:14px;margin-bottom:14px}
+.sm-dd{display:flex;align-items:center;justify-content:space-between;gap:24px;height:36px;min-width:280px;border:1px solid #E5E7EB;border-radius:8px;padding:0 12px;font-size:12.5px;background:#fff}
+.sm-dd .i{width:13px;height:13px;color:#64748B}
+.sm-lbl{font-size:11px;color:#64748B;margin-bottom:5px;font-weight:500}
+.sm-warn{display:flex;gap:10px;align-items:flex-start;padding:11px 14px;border-radius:10px;background:#FFFBEB;border:1px solid #FDE68A;margin-bottom:14px;font-size:12.5px;color:#78350F}
+.sm-warn .i{width:16px;height:16px;color:#D97706;flex:none;margin-top:1px}
+.sm-warn b{display:block;font-weight:600;color:#92400E}
+.erp table.sm td{height:44px}
+.sm .cd{display:inline-flex;align-items:center;gap:8px;color:#0F172A;font-weight:500}
+.sm .cd .i{width:13px;height:13px;color:#64748B}
+.sm-sel{display:inline-flex;align-items:center;justify-content:space-between;width:190px;height:30px;border:1px solid #E5E7EB;border-radius:7px;padding:0 10px;font-size:12px;color:#0F172A;background:#fff}
+.sm-sel.muted{color:#94A3B8}
+.sm-sel .i{width:12px;height:12px;color:#64748B}
+.sm-sel.hot{border-color:#F59E0B;box-shadow:0 0 0 3px #FEF3C7;color:#92400E}
+.sm-from{font-size:12px;color:#64748B}
+.sm-np{display:inline-flex;align-items:center;gap:5px;color:#B45309;font-weight:500;font-size:12px}
+.sm-np .i{width:13px;height:13px}
+.erp tr.hl td{background:#FFFBEB}
+.erp tr.hl td:first-child{box-shadow:inset 3px 0 0 #F59E0B}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-calc" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M16 14v4M16 10h.01M12 10h.01M8 10h.01M12 14h.01M8 14h.01M12 18h.01M8 18h.01"/></symbol>
+    <symbol id="i-cart" viewBox="0 0 24 24"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></symbol>
+    <symbol id="i-box" viewBox="0 0 24 24"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"/><path d="M12 22V12M3.3 7l7.7 4.73a2 2 0 0 0 2 0L20.7 7M7.5 4.27l9 5.15"/></symbol>
+    <symbol id="i-bag" viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18M16 10a4 4 0 0 1-8 0"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+    <symbol id="i-person" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="10" r="3"/><path d="M7 20.66V19a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v1.66"/></symbol>
+    <symbol id="i-receipt" viewBox="0 0 24 24"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8M12 17.5v-11"/></symbol>
+    <symbol id="i-building" viewBox="0 0 24 24"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2M10 6h4M10 10h4M10 14h4M10 18h4"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18M18 17V9M13 17V5M8 17v-3"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="i-check-c" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></symbol>
+    <symbol id="i-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+    <symbol id="i-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+    <symbol id="i-clip" viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4M10 9H8M16 13H8M16 17H8"/></symbol>
+    <symbol id="i-brief" viewBox="0 0 24 24"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect x="2" y="6" width="20" height="14" rx="2"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65M22 12.65l-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></symbol>
+    <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M20 7h-9M14 17H5"/><circle cx="17" cy="17" r="3"/><circle cx="7" cy="7" r="3"/></symbol>
+    <symbol id="i-buoy" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/><path d="m4.93 4.93 4.24 4.24M14.83 9.17l4.24-4.24M14.83 14.83l4.24 4.24M9.17 14.83l-4.24 4.24"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.94 1.94 0 0 0 3.4 0"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/></symbol>
+    <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
+    <symbol id="i-trend" viewBox="0 0 24 24"><path d="M22 7 13.5 15.5l-5-5L2 17M16 7h6v6"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></symbol>
+    <symbol id="i-pulse" viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></symbol>
+    <symbol id="i-store" viewBox="0 0 24 24"><path d="M3 9 4.5 3h15L21 9M3 9v11a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1V9M3 9h18M9 21v-6h6v6"/></symbol>
+    <symbol id="i-truck" viewBox="0 0 24 24"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2M15 18H9M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.62l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></symbol>
+    <symbol id="i-factory" viewBox="0 0 24 24"><path d="M2 20a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8l-7 5V8l-7 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M17 18h1M12 18h1M7 18h1"/></symbol>
+    <symbol id="i-sprout" viewBox="0 0 24 24"><path d="M7 20h10M10 20c5.5-2.5.8-6.4 3-10"/><path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8zM14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z"/></symbol>
+    <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2zM22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></symbol>
+    <symbol id="i-quote" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></symbol>
+    <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3M12 17h.01"/></symbol>
+    <symbol id="i-hand" viewBox="0 0 24 24"><path d="m11 17 2 2a1 1 0 1 0 3-3"/><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4"/><path d="m21 3 1 11h-2M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3M3 4h8"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8M21 3v5h-5M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16M8 16H3v5"/></symbol>
+      <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+  <symbol id="i-msg" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></symbol>
+<symbol id="i-gear" viewBox="0 0 24 24"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></symbol>
+
+<symbol id="i-dots" viewBox="0 0 24 24"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2" fill="currentColor"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+<symbol id="i-filter" viewBox="0 0 24 24"><path d="M3 6h18M7 12h10M10 18h4"/></symbol>
+<symbol id="i-cloud-up" viewBox="0 0 24 24"><path d="M12 13v8M8 17l4-4 4 4"/><path d="M20.4 15.6A5 5 0 0 0 18 7h-1.3A8 8 0 1 0 4 15.3"/></symbol>
+<symbol id="i-cloud-down" viewBox="0 0 24 24"><path d="M12 13v8M8 17l4 4 4-4"/><path d="M20.4 15.6A5 5 0 0 0 18 7h-1.3A8 8 0 1 0 4 15.3"/></symbol>
+<symbol id="i-sort" viewBox="0 0 24 24"><path d="M12 5v14M19 12l-7 7-7-7"/></symbol>
+<symbol id="i-panel" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="m10 9 3 3-3 3"/></symbol>
+<symbol id="i-card" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></symbol>
+<symbol id="i-printer" viewBox="0 0 24 24"><path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></symbol>
+<symbol id="i-send" viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4 20-7z"/></symbol>
+
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+<symbol id="i-alert" viewBox="0 0 24 24"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></symbol>
+<symbol id="i-xc" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+<symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></symbol>
+<symbol id="i-swap" viewBox="0 0 24 24"><path d="M7 4 3 8l4 4M3 8h14M17 20l4-4-4-4M21 16H7"/></symbol>
+<symbol id="i-paper" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></symbol>
+<symbol id="i-star" viewBox="0 0 24 24"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></symbol>
+<symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.09-3.09a2 2 0 0 0-2.82 0L6 21"/></symbol>
+</defs>
+</svg>
+
+<main class="board">
+
+<!-- ═════════════ Screen 1 · First visit ═════════════ -->
+<section>
+  <div class="cap"><small>Screen 1 · First visit to Accounting</small><h2>The checklist opens on its own, and step 1 points at the page</h2><p>The chart is empty, so the page offers three ways to start and the panel explains the first step. "Show me where" draws a ring around the recommended option.</p></div>
+  <div class="screen" id="s1">
+    <div class="erp">
+      <aside class="rail"><span class="e-tog"><svg class="i"><use href="#i-panel"/></svg></span><span class="on"><svg class="i"><use href="#i-calc"/></svg></span><span><svg class="i"><use href="#i-cart"/></svg></span><span><svg class="i"><use href="#i-bag"/></svg></span><span><svg class="i"><use href="#i-clip"/></svg></span><span><svg class="i"><use href="#i-box"/></svg></span><span><svg class="i"><use href="#i-file"/></svg></span><span><svg class="i"><use href="#i-brief"/></svg></span><span><svg class="i"><use href="#i-layers"/></svg></span><span><svg class="i"><use href="#i-person"/></svg></span><span><svg class="i"><use href="#i-gear"/></svg></span><span><svg class="i"><use href="#i-buoy"/></svg></span></aside>
+      <div class="e-main">
+        <div class="e-top"><span class="e-setup"><span class="ring" style="--p:0"></span>Setup 0 of 7</span><span class="e-pill"><svg class="i sp"><use href="#i-spark"/></svg> Super User <svg class="i"><use href="#i-down"/></svg></span><span class="tour"><svg class="i"><use href="#i-spark"/></svg> Tour</span><span class="moon"><svg class="i"><use href="#i-moon"/></svg></span><span class="bell"><svg class="i"><use href="#i-bell"/></svg></span><span class="e-who"><span class="e-av">AO</span><span><b>Adaeze</b><small>Super User</small></span><svg class="i"><use href="#i-down"/></svg></span><span class="grid-ic"><svg class="i"><use href="#i-grid"/></svg></span></div>
+        <div class="e-row-main">
+          <div class="e-page">
+            <div class="e-crumb">Accounting<em>/</em><b>Chart of Accounts</b></div>
+            <div class="e-tabs"><span class="on">Chart of Accounts</span><span>Journal</span><span>Journal Templates</span><span>Budgets</span><span>Reconcile</span></div>
+            <div class="e-body">
+              <div class="empty">
+                <div class="empty-h">
+                  <span class="tree"><svg class="i"><use href="#i-layers"/></svg></span>
+                  <h3>Your chart of accounts is empty</h3>
+                  <p>Every invoice, bill, payment and payroll run in wBizManager posts to these accounts. Choose how you'd like to start. You can edit everything afterwards.</p>
+                </div>
+                <div class="opts">
+                  <div class="opt rec spot">
+                    <span class="tag">Recommended</span>
+                    <span class="oi"><svg class="i"><use href="#i-spark"/></svg></span>
+                    <b>Use a starter chart</b>
+                    <p>A ready-made chart for your type of business, already grouped and mapped to your statements.</p>
+                    <span class="sel">Distribution · 142 accounts <svg class="i"><use href="#i-down"/></svg></span>
+                    <span class="act">Preview and use</span>
+                    <div class="coach up" style="left:0;top:calc(100% + 16px)"><b>Most businesses start here</b>Pick the chart closest to your business and preview it first. Nothing is saved until you choose Use this chart.<div class="cf"><span>1 of 1</span><span>Got it</span></div></div>
+                  </div>
+                  <div class="opt">
+                    <span class="oi"><svg class="i"><use href="#i-cloud-down"/></svg></span>
+                    <b>Import your chart</b>
+                    <p>Bring your accounts over from Excel, QuickBooks, Sage or your accountant's file.</p>
+                    <span class="lnk">Download the import template</span>
+                    <span class="act">Import</span>
+                  </div>
+                  <div class="opt">
+                    <span class="oi"><svg class="i"><use href="#i-plus"/></svg></span>
+                    <b>Build from scratch</b>
+                    <p>Begin Setup creates the fixed top levels. You add every group and account yourself.</p>
+                    <span class="lnk" style="color:#94A3B8">Best if your accountant has a set structure</span>
+                    <span class="act">Begin Setup</span>
+                  </div>
+                </div>
+                <div class="empty-f">Not sure which? The checklist on the right explains each one.</div>
+              </div>
+            </div>
+          </div>
+
+          <aside class="sc" aria-label="Accounting setup checklist">
+            <div class="sc-hd">
+              <div class="sc-top"><span class="sc-ic"><svg class="i"><use href="#i-calc"/></svg></span><h3>Accounting setup</h3><span class="sc-ib"><svg class="i"><use href="#i-panel"/></svg></span><span class="sc-ib"><svg class="i"><use href="#i-x"/></svg></span></div>
+              <p class="sc-sub">Seven steps to get your books ready to post. You can stop at any point and come back later.</p>
+              <div class="sc-prog"><div class="sc-pr"><b>0 of 7 done</b><span>About 45 min in total</span></div><div class="sc-seg"><i class="cur"></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+              <div class="sc-auto"><svg class="i"><use href="#i-refresh"/></svg>Steps tick off by themselves as you work.</div>
+            </div>
+            <div class="sc-body">
+              <div class="sc-sec">1 · Build your chart of accounts <span>0 of 5</span></div>
+              <div class="sc-it open">
+                <span class="sc-mk cur">1</span>
+                <div><div class="sc-t">Start your chart of accounts</div><div class="sc-m">Pick one of the three ways to start on this page.</div></div>
+                <span class="sc-time">10 min</span>
+                <div class="sc-x">
+                  <div class="sc-need"><b>Have these to hand</b><span>Your old chart of accounts or trial balance, if you have one</span><span>The names of your bank and cash accounts</span></div>
+                  <div class="sc-btns"><span class="sc-btn on"><svg class="i"><use href="#i-target"/></svg>Show me where</span><span class="sc-btn sec"><svg class="i"><use href="#i-book"/></svg>Read the guide</span></div>
+                </div>
+              </div>
+              <div class="sc-it"><span class="sc-mk">2</span><div><div class="sc-t">Group your bank and cash accounts</div></div><span class="sc-time">5 min</span></div>
+              <div class="sc-it"><span class="sc-mk">3</span><div><div class="sc-t">Mark your retained earnings account</div></div><span class="sc-time">2 min</span></div>
+              <div class="sc-it"><span class="sc-mk">4</span><div><div class="sc-t">Map your financial statements</div></div><span class="sc-time">10 min</span></div>
+              <div class="sc-it"><span class="sc-mk">5</span><div><div class="sc-t">Map your cash flow</div></div><span class="sc-time">5 min</span></div>
+              <div class="sc-sec">2 · Bring in your numbers <span>0 of 2</span></div>
+              <div class="sc-it locked"><span class="sc-mk lock"><svg class="i"><use href="#i-lock"/></svg></span><div><div class="sc-t">Enter opening balances</div><div class="sc-m">Opens once your chart is mapped</div></div><span class="sc-time">10 min</span></div>
+              <div class="sc-it locked"><span class="sc-mk lock"><svg class="i"><use href="#i-lock"/></svg></span><div><div class="sc-t">Reconcile your first bank statement</div><div class="sc-m">Opens after opening balances</div></div><span class="sc-time">5 min</span></div>
+            </div>
+            <div class="sc-ft">
+              <div class="sc-help"><span class="sc-ic"><svg class="i"><use href="#i-msg"/></svg></span><span>Stuck? <a>Book a free setup call</a> or <a>chat with us</a></span></div>
+              <div class="sc-fr"><a>Hand setup to someone else</a><a>Hide for now</a></div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════════ Screen 2 · Mid-setup, needs attention ═════════════ -->
+<section>
+  <div class="cap"><small>Screen 2 · Partway through setup</small><h2>The checklist reads the real data and points at what's left</h2><p>Steps 1–3 show what was actually done. Step 4 knows 2 accounts haven't been placed. "Show the 2 accounts" opens Statement Mapping and highlights them.</p></div>
+  <div class="screen" id="s2">
+    <div class="erp">
+      <aside class="rail"><span class="e-tog"><svg class="i"><use href="#i-panel"/></svg></span><span class="on"><svg class="i"><use href="#i-calc"/></svg></span><span><svg class="i"><use href="#i-cart"/></svg></span><span><svg class="i"><use href="#i-bag"/></svg></span><span><svg class="i"><use href="#i-clip"/></svg></span><span><svg class="i"><use href="#i-box"/></svg></span><span><svg class="i"><use href="#i-file"/></svg></span><span><svg class="i"><use href="#i-brief"/></svg></span><span><svg class="i"><use href="#i-layers"/></svg></span><span><svg class="i"><use href="#i-person"/></svg></span><span><svg class="i"><use href="#i-gear"/></svg></span><span><svg class="i"><use href="#i-buoy"/></svg></span></aside>
+      <div class="e-main">
+        <div class="e-top"><span class="e-setup"><span class="ring" style="--p:43"></span>Setup 3 of 7</span><span class="e-pill"><svg class="i sp"><use href="#i-spark"/></svg> Super User <svg class="i"><use href="#i-down"/></svg></span><span class="tour"><svg class="i"><use href="#i-spark"/></svg> Tour</span><span class="moon"><svg class="i"><use href="#i-moon"/></svg></span><span class="bell"><svg class="i"><use href="#i-bell"/></svg></span><span class="e-who"><span class="e-av">AO</span><span><b>Adaeze</b><small>Super User</small></span><svg class="i"><use href="#i-down"/></svg></span><span class="grid-ic"><svg class="i"><use href="#i-grid"/></svg></span></div>
+        <div class="e-row-main">
+          <div class="e-page">
+            <div class="e-crumb">Accounting<em>/</em>Chart of Accounts<em>/</em><b>Statement Mapping</b></div>
+            <div class="pg-h"><h2>Statement Mapping</h2><span class="e-btn"><svg class="i"><use href="#i-left"/></svg> Back to Chart of Accounts</span></div>
+            <div class="e-body" style="position:relative">
+              <div class="sm-bar">
+                <div><div class="sm-lbl">Statement</div><span class="sm-dd">Statement of Financial Position <svg class="i"><use href="#i-down"/></svg></span></div>
+                <div style="display:flex;align-items:center;gap:8px;font-size:12px;color:#334155;margin-top:18px"><span class="e-sw"></span>Show posting accounts</div>
+              </div>
+              <div class="sm-warn"><svg class="i"><use href="#i-alert"/></svg><div><b>2 posting accounts aren't placed yet</b>Choose a Setting for the group they sit under so they appear on this statement.</div></div>
+              <div class="e-card">
+                <table class="sm">
+                  <thead><tr><th style="width:150px">Code</th><th>Name</th><th style="width:230px">Setting</th><th>Comes from</th></tr></thead>
+                  <tbody>
+                    <tr><td><span class="cd"><svg class="i"><use href="#i-down"/></svg>1000</span></td><td class="k">Cash and Bank</td><td><span class="sm-sel">Current <svg class="i"><use href="#i-down"/></svg></span></td><td class="sm-from">Set here</td></tr>
+                    <tr><td><span class="cd" style="padding-left:20px"><svg class="i"><use href="#i-down"/></svg>1010</span></td><td class="k">Bank Accounts</td><td><span class="sm-sel muted">Not set (inherit) <svg class="i"><use href="#i-down"/></svg></span></td><td class="sm-from">From Cash and Bank</td></tr>
+                    <tr><td><span class="cd" style="padding-left:42px">101001</span></td><td>GTBank Current Account</td><td><span class="sm-sel muted">Not set (inherit) <svg class="i"><use href="#i-down"/></svg></span></td><td class="sm-from">From Cash and Bank</td></tr>
+                    <tr><td><span class="cd"><svg class="i"><use href="#i-down"/></svg>1100</span></td><td class="k">Receivables</td><td><span class="sm-sel">Current <svg class="i"><use href="#i-down"/></svg></span></td><td class="sm-from">Set here</td></tr>
+                    <tr class="hl"><td><span class="cd"><svg class="i"><use href="#i-down"/></svg>1200</span></td><td class="k">Prepayments and Deposits</td><td><span class="sm-sel hot">Choose a setting <svg class="i"><use href="#i-down"/></svg></span></td><td><span class="sm-np"><svg class="i"><use href="#i-alert"/></svg>Not placed yet</span></td></tr>
+                    <tr class="hl"><td><span class="cd" style="padding-left:42px">120001</span></td><td>Rent Prepaid</td><td><span class="sm-sel muted">Not set (inherit) <svg class="i"><use href="#i-down"/></svg></span></td><td><span class="sm-np"><svg class="i"><use href="#i-alert"/></svg>Not placed yet</span></td></tr>
+                    <tr class="hl"><td><span class="cd" style="padding-left:42px">120002</span></td><td>Security Deposits</td><td><span class="sm-sel muted">Not set (inherit) <svg class="i"><use href="#i-down"/></svg></span></td><td><span class="sm-np"><svg class="i"><use href="#i-alert"/></svg>Not placed yet</span></td></tr>
+                    <tr><td><span class="cd"><svg class="i"><use href="#i-down"/></svg>1500</span></td><td class="k">Fixed Assets</td><td><span class="sm-sel">Non-current <svg class="i"><use href="#i-down"/></svg></span></td><td class="sm-from">Set here</td></tr>
+                    <tr><td><span class="cd" style="padding-left:42px">150001</span></td><td>Motor Vehicles</td><td><span class="sm-sel muted">Not set (inherit) <svg class="i"><use href="#i-down"/></svg></span></td><td class="sm-from">From Fixed Assets</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="coach left" style="left:692px;top:360px;width:244px"><b>Set it once on the group</b>Choose Current for 1200 Prepayments and Deposits. Both accounts under it follow, and so will any you add later.<div class="cf"><span>From the guide · step 5</span><span>Got it</span></div></div>
+            </div>
+          </div>
+
+          <aside class="sc" aria-label="Accounting setup checklist">
+            <div class="sc-hd">
+              <div class="sc-top"><span class="sc-ic"><svg class="i"><use href="#i-calc"/></svg></span><h3>Accounting setup</h3><span class="sc-ib"><svg class="i"><use href="#i-panel"/></svg></span><span class="sc-ib"><svg class="i"><use href="#i-x"/></svg></span></div>
+              <div class="sc-prog"><div class="sc-pr"><b>3 of 7 done</b><span>About 25 min left</span></div><div class="sc-seg"><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="warn"></i><i></i><i></i><i></i></div></div>
+              <div class="sc-auto"><svg class="i"><use href="#i-refresh"/></svg>Checked against your data 1 min ago</div>
+            </div>
+            <div class="sc-body">
+              <div class="sc-sec">1 · Build your chart of accounts <span>3 of 5</span></div>
+              <div class="sc-it done"><span class="sc-mk ok"><svg class="i"><use href="#i-check"/></svg></span><div><div class="sc-t">Start your chart of accounts</div><div class="sc-m"><b>148 accounts</b> · Distribution starter chart</div></div><span class="sc-go"><svg class="i"><use href="#i-right"/></svg></span></div>
+              <div class="sc-it done"><span class="sc-mk ok"><svg class="i"><use href="#i-check"/></svg></span><div><div class="sc-t">Group your bank and cash accounts</div><div class="sc-m"><b>3 bank, 1 cash</b> under 1000 Cash and Bank</div></div><span class="sc-go"><svg class="i"><use href="#i-right"/></svg></span></div>
+              <div class="sc-it done"><span class="sc-mk ok"><svg class="i"><use href="#i-check"/></svg></span><div><div class="sc-t">Mark your retained earnings account</div><div class="sc-m"><b>3100</b> · Retained Earnings</div></div><span class="sc-go"><svg class="i"><use href="#i-right"/></svg></span></div>
+              <div class="sc-it open warn">
+                <span class="sc-mk warn">4</span>
+                <div><div class="sc-t">Map your financial statements</div><span class="sc-badge"><svg class="i"><use href="#i-alert"/></svg>2 accounts left to place</span></div>
+                <span class="sc-time">5 min</span>
+                <div class="sc-x">
+                  <p>Every posting account needs a line on a statement, or its balance won't show in your reports.</p>
+                  <div class="sc-tip"><svg class="i"><use href="#i-info"/></svg><span>Both accounts sit under <b>1200 Prepayments and Deposits</b>. Set the group and they'll follow.</span></div>
+                  <div class="sc-btns"><span class="sc-btn on"><svg class="i"><use href="#i-target"/></svg>Showing 2 accounts</span><span class="sc-btn sec"><svg class="i"><use href="#i-book"/></svg>Guide</span></div>
+                </div>
+              </div>
+              <div class="sc-it"><span class="sc-mk">5</span><div><div class="sc-t">Map your cash flow</div></div><span class="sc-time">5 min</span></div>
+              <div class="sc-sec">2 · Bring in your numbers <span>0 of 2</span></div>
+              <div class="sc-it locked"><span class="sc-mk lock"><svg class="i"><use href="#i-lock"/></svg></span><div><div class="sc-t">Enter opening balances</div><div class="sc-m">Opens once your chart is mapped</div></div><span class="sc-time">10 min</span></div>
+              <div class="sc-it locked"><span class="sc-mk lock"><svg class="i"><use href="#i-lock"/></svg></span><div><div class="sc-t">Reconcile your first bank statement</div><div class="sc-m">Opens after opening balances</div></div><span class="sc-time">5 min</span></div>
+            </div>
+            <div class="sc-ft">
+              <div class="sc-help"><span class="sc-ic"><svg class="i"><use href="#i-msg"/></svg></span><span>Stuck? <a>Book a free setup call</a> or <a>chat with us</a></span></div>
+              <div class="sc-fr"><a>Hand setup to someone else</a><a>Hide for now</a></div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════════ Screen 3 · Complete ═════════════ -->
+<section>
+  <div class="cap"><small>Screen 3 · Setup complete</small><h2>Finishing proves the books work, then points to what's next</h2><p>Instead of a bare "100%", the panel shows three checks run on the real data, then suggests optional guides. Once hidden, the checklist stays available under Tour.</p></div>
+  <div class="screen" id="s3">
+    <div class="erp">
+      <aside class="rail"><span class="e-tog"><svg class="i"><use href="#i-panel"/></svg></span><span class="on"><svg class="i"><use href="#i-calc"/></svg></span><span><svg class="i"><use href="#i-cart"/></svg></span><span><svg class="i"><use href="#i-bag"/></svg></span><span><svg class="i"><use href="#i-clip"/></svg></span><span><svg class="i"><use href="#i-box"/></svg></span><span><svg class="i"><use href="#i-file"/></svg></span><span><svg class="i"><use href="#i-brief"/></svg></span><span><svg class="i"><use href="#i-layers"/></svg></span><span><svg class="i"><use href="#i-person"/></svg></span><span><svg class="i"><use href="#i-gear"/></svg></span><span><svg class="i"><use href="#i-buoy"/></svg></span></aside>
+      <div class="e-main">
+        <div class="e-top"><span class="e-setup done"><span class="ring"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Setup complete</span><span class="e-pill"><svg class="i sp"><use href="#i-spark"/></svg> Super User <svg class="i"><use href="#i-down"/></svg></span><span class="tour"><svg class="i"><use href="#i-spark"/></svg> Tour</span><span class="moon"><svg class="i"><use href="#i-moon"/></svg></span><span class="bell"><svg class="i"><use href="#i-bell"/></svg></span><span class="e-who"><span class="e-av">AO</span><span><b>Adaeze</b><small>Super User</small></span><svg class="i"><use href="#i-down"/></svg></span><span class="grid-ic"><svg class="i"><use href="#i-grid"/></svg></span></div>
+        <div class="e-row-main">
+          <div class="e-page">
+            <div class="e-crumb">Accounting<em>/</em><b>Chart of Accounts</b></div>
+            <div class="e-tabs"><span class="on">Chart of Accounts</span><span>Journal</span><span>Journal Templates</span><span>Budgets</span><span>Reconcile</span></div>
+            <div class="e-body">
+              <div class="e-card">
+                <div class="e-bar"><span class="e-btn"><svg class="i"><use href="#i-filter"/></svg> All <svg class="i"><use href="#i-down"/></svg></span><span class="e-btn"><svg class="i"><use href="#i-cloud-down"/></svg> Import</span><span class="e-btn"><svg class="i"><use href="#i-cloud-up"/></svg> Export</span><span class="sp"></span><span class="e-btn">Statement Mapping</span><span class="e-btn">Cash Flow Mapping</span></div>
+                <table>
+                  <thead><tr><th>Code</th><th>Name</th><th class="r">Balance</th><th>Parent</th><th>Status</th><th></th></tr></thead>
+                  <tbody>
+                    <tr><td><span class="cd" style="display:inline-flex;gap:8px;align-items:center;color:#334155"><svg class="i" style="width:13px;height:13px"><use href="#i-down"/></svg></span></td><td class="k">Balance Sheet</td><td class="r">-</td><td>-</td><td><span class="e-lock"><svg class="i"><use href="#i-lock"/></svg></span></td><td></td></tr>
+                    <tr><td><span style="display:inline-flex;gap:8px;align-items:center;padding-left:18px;color:#334155"><svg class="i" style="width:13px;height:13px"><use href="#i-down"/></svg></span></td><td class="k">Assets</td><td class="r">₦102,255,700</td><td>Balance Sheet</td><td><span class="e-lock"><svg class="i"><use href="#i-lock"/></svg></span></td><td><span class="e-dots"><svg class="i"><use href="#i-dots"/></svg></span></td></tr>
+                    <tr><td><span style="display:inline-flex;gap:8px;align-items:center;padding-left:36px;color:#0F172A;font-weight:600"><svg class="i" style="width:13px;height:13px;color:#334155"><use href="#i-right"/></svg>1000</span></td><td>Cash and Bank</td><td class="r">₦48,250,400</td><td>Assets</td><td><span class="e-tag t-active">Active</span></td><td><span class="e-dots"><svg class="i"><use href="#i-dots"/></svg></span></td></tr>
+                    <tr><td><span style="display:inline-flex;gap:8px;align-items:center;padding-left:36px;color:#0F172A;font-weight:600"><svg class="i" style="width:13px;height:13px;color:#334155"><use href="#i-right"/></svg>1100</span></td><td>Receivables</td><td class="r">₦12,840,000</td><td>Assets</td><td><span class="e-tag t-active">Active</span></td><td><span class="e-dots"><svg class="i"><use href="#i-dots"/></svg></span></td></tr>
+                    <tr><td><span style="display:inline-flex;gap:8px;align-items:center;padding-left:36px;color:#0F172A;font-weight:600"><svg class="i" style="width:13px;height:13px;color:#334155"><use href="#i-right"/></svg>1200</span></td><td>Prepayments and Deposits</td><td class="r">₦1,450,000</td><td>Assets</td><td><span class="e-tag t-active">Active</span></td><td><span class="e-dots"><svg class="i"><use href="#i-dots"/></svg></span></td></tr>
+                    <tr><td><span style="display:inline-flex;gap:8px;align-items:center;padding-left:36px;color:#0F172A;font-weight:600"><svg class="i" style="width:13px;height:13px;color:#334155"><use href="#i-right"/></svg>1300</span></td><td>Inventory</td><td class="r">₦9,615,300</td><td>Assets</td><td><span class="e-tag t-active">Active</span></td><td><span class="e-dots"><svg class="i"><use href="#i-dots"/></svg></span></td></tr>
+                    <tr><td><span style="display:inline-flex;gap:8px;align-items:center;padding-left:36px;color:#0F172A;font-weight:600"><svg class="i" style="width:13px;height:13px;color:#334155"><use href="#i-right"/></svg>1500</span></td><td>Fixed Assets</td><td class="r">₦26,900,000</td><td>Assets</td><td><span class="e-tag t-active">Active</span></td><td><span class="e-dots"><svg class="i"><use href="#i-dots"/></svg></span></td></tr>
+                    <tr><td><span style="display:inline-flex;gap:8px;align-items:center;padding-left:18px;color:#334155"><svg class="i" style="width:13px;height:13px"><use href="#i-right"/></svg></span></td><td class="k">Liabilities</td><td class="r">₦40,855,700</td><td>Balance Sheet</td><td><span class="e-lock"><svg class="i"><use href="#i-lock"/></svg></span></td><td><span class="e-dots"><svg class="i"><use href="#i-dots"/></svg></span></td></tr>
+                    <tr><td><span style="display:inline-flex;gap:8px;align-items:center;padding-left:18px;color:#334155"><svg class="i" style="width:13px;height:13px"><use href="#i-down"/></svg></span></td><td class="k">Equity</td><td class="r">₦61,400,000</td><td>Balance Sheet</td><td><span class="e-lock"><svg class="i"><use href="#i-lock"/></svg></span></td><td><span class="e-dots"><svg class="i"><use href="#i-dots"/></svg></span></td></tr>
+                    <tr><td><span style="display:inline-flex;gap:8px;align-items:center;padding-left:36px;color:#0F172A;font-weight:600">3000</span></td><td>Share Capital</td><td class="r">₦40,000,000</td><td>Equity</td><td><span class="e-tag t-active">Active</span></td><td><span class="e-dots"><svg class="i"><use href="#i-dots"/></svg></span></td></tr>
+                    <tr><td><span style="display:inline-flex;gap:8px;align-items:center;padding-left:36px;color:#0F172A;font-weight:600">3100</span></td><td>Retained Earnings <span class="e-tag t-blue" style="margin-left:6px">Retained earnings</span></td><td class="r">₦21,400,000</td><td>Equity</td><td><span class="e-tag t-active">Active</span></td><td><span class="e-dots"><svg class="i"><use href="#i-dots"/></svg></span></td></tr>
+                    <tr><td><span style="display:inline-flex;gap:8px;align-items:center;padding-left:10px;color:#334155"><svg class="i" style="width:13px;height:13px"><use href="#i-right"/></svg></span></td><td class="k">Income Statement</td><td class="r">-</td><td>-</td><td><span class="e-lock"><svg class="i"><use href="#i-lock"/></svg></span></td><td></td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <aside class="sc" aria-label="Accounting setup checklist">
+            <div class="sc-hd win">
+              <div class="sc-top"><span class="sc-ic g"><svg class="i"><use href="#i-check-c"/></svg></span><h3>Accounting is ready</h3><span class="sc-ib"><svg class="i"><use href="#i-x"/></svg></span></div>
+              <p class="sc-sub">Invoices, bills, payments and payroll will now post to the right accounts and show up in your reports.</p>
+              <div class="sc-prog"><div class="sc-pr"><b>7 of 7 done</b><span>Finished in 3 days</span></div><div class="sc-seg"><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i></div></div>
+            </div>
+            <div class="sc-body">
+              <div class="sc-sec">We checked your work <span>Just now</span></div>
+              <div class="sc-res"><span class="sc-mk ok"><svg class="i"><use href="#i-check"/></svg></span><div><div class="sc-t">Your trial balance balances</div><div class="sc-m">Debits <b>₦184,250,400</b> = Credits <b>₦184,250,400</b></div></div></div>
+              <div class="sc-res"><span class="sc-mk ok"><svg class="i"><use href="#i-check"/></svg></span><div><div class="sc-t">Every account is on a statement</div><div class="sc-m"><b>148 of 148</b> posting accounts mapped</div></div></div>
+              <div class="sc-res"><span class="sc-mk ok"><svg class="i"><use href="#i-check"/></svg></span><div><div class="sc-t">Your bank matches your books</div><div class="sc-m">GTBank Current reconciled to <b>30 Sep 2026</b></div></div></div>
+              <div class="sc-more"><span class="sc-mk ok" style="border-style:solid"><svg class="i"><use href="#i-check"/></svg></span><span class="lbl">All 7 setup steps</span><em>Review</em></div>
+              <div class="sc-sec" style="padding-top:18px">Up next, when you're ready <span>Optional</span></div>
+              <div class="sc-next"><span class="sc-ic"><svg class="i"><use href="#i-file"/></svg></span><div><div class="sc-t">Save repeat entries as templates</div><div class="sc-m">Rent, accruals and other monthly journals</div></div><span class="sc-time">5 min</span></div>
+              <div class="sc-next"><span class="sc-ic"><svg class="i"><use href="#i-target"/></svg></span><div><div class="sc-t">Set your 2026 budget</div><div class="sc-m">Then track Budget vs Actuals</div></div><span class="sc-time">15 min</span></div>
+              <div class="sc-next"><span class="sc-ic"><svg class="i"><use href="#i-box"/></svg></span><div><div class="sc-t">Register your fixed assets</div><div class="sc-m">Vehicles, generators, equipment</div></div><span class="sc-time">15 min</span></div>
+            </div>
+            <div class="sc-ft">
+              <span class="sc-btn sc-wide">Done · hide the checklist</span>
+              <div class="sc-fr" style="justify-content:center">Reopen it any time from Tour → Accounting setup</div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+</body>
+</html>
