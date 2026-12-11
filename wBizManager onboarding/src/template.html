@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Accounting setup checklist · wBizManager in-app onboarding</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&display=swap">
+<style>
+/* Design prototype: the in-app Accounting setup checklist panel, shown in three states.
+   ERP chrome below is copied from the website's ERP screen recreations (modules/accounting.html). */
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:#E9EDF3;font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;color:#0F172A}
+h1,h2,h3,h4,p{margin:0}
+.board{display:grid;gap:56px;padding:56px;justify-content:center}
+.cap{max-width:1440px;display:grid;gap:6px;margin-bottom:16px}
+.cap small{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#1D6FE8}
+.cap h2{font-size:26px;font-weight:650;letter-spacing:-.02em}
+.cap p{font-size:15px;color:#475569;max-width:80ch;line-height:1.55}
+.screen{width:1440px;height:900px;border-radius:14px;overflow:hidden;box-shadow:0 30px 80px -30px rgba(15,23,42,.35)}
+
+/*ERPCSS*/
+
+/* Real-size app: slightly larger base than the website's scaled recreation */
+.erp{font-size:13px;height:900px}
+.erp .e-main{min-height:0}
+.erp .e-top{gap:14px}
+.erp .e-row-main{flex:1;min-height:0;display:flex}
+.erp .e-page{flex:1;min-width:0;display:flex;flex-direction:column;min-height:0;overflow:hidden}
+.erp .e-tabs span{white-space:nowrap}
+
+/* Top-bar setup chip: the panel's launcher, always visible until setup is hidden */
+.e-setup{display:inline-flex;align-items:center;gap:8px;height:30px;padding:0 11px 0 5px;border-radius:999px;border:1px solid #BFD6FF;background:#EEF4FF;color:#1D4ED8;font-size:12px;font-weight:600;white-space:nowrap}
+.e-setup .ring{--p:0;width:20px;height:20px;border-radius:50%;background:conic-gradient(#1D6FE8 calc(var(--p)*1%),#C7DBFB 0);display:grid;place-items:center}
+.e-setup .ring::after{content:"";width:12px;height:12px;border-radius:50%;background:#EEF4FF}
+.e-setup.done{border-color:#BBF7D0;background:#F0FDF4;color:#15803D}
+.e-setup.done .ring{background:#16A34A}
+.e-setup.done .ring::after{display:none}
+.e-setup .ring svg{width:12px;height:12px;stroke:#fff;stroke-width:3;fill:none}
+.e-setup .ring:has(svg)::after{display:none}
+
+/* ───────── Setup checklist panel ───────── */
+.sc{width:384px;flex:none;border-left:1px solid #E6E9EF;background:#fff;display:flex;flex-direction:column;min-height:0;box-shadow:-18px 0 40px -32px rgba(15,23,42,.35);position:relative;z-index:2}
+.sc .i{width:16px;height:16px}
+.sc-hd{padding:18px 20px 16px;border-bottom:1px solid #F1F3F5}
+.sc-top{display:flex;align-items:center;gap:10px}
+.sc-ic{width:32px;height:32px;border-radius:9px;background:#EEF4FF;color:#1D6FE8;display:grid;place-items:center;flex:none}
+.sc-ic.g{background:#DCFCE7;color:#16A34A}
+.sc-top h3{font-size:15px;font-weight:600;flex:1}
+.sc-ib{width:28px;height:28px;border-radius:7px;display:grid;place-items:center;color:#64748B}
+.sc-ib .i{width:15px;height:15px}
+.sc-sub{font-size:12.5px;color:#475569;margin-top:10px;line-height:1.5}
+.sc-prog{margin-top:14px}
+.sc-pr{display:flex;justify-content:space-between;align-items:baseline;font-size:12px;color:#64748B}
+.sc-pr b{font-size:13px;font-weight:600;color:#0F172A}
+.sc-seg{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:8px}
+.sc-seg i{height:6px;border-radius:99px;background:#EEF2F7}
+.sc-seg i.ok{background:#16A34A}.sc-seg i.warn{background:#F59E0B}.sc-seg i.cur{background:#1D6FE8}
+.sc-auto{display:flex;align-items:center;gap:6px;font-size:11.5px;color:#64748B;margin-top:10px}
+.sc-auto .i{width:13px;height:13px;color:#1D6FE8}
+
+.sc-body{flex:1;min-height:0;overflow:hidden;padding:4px 12px 8px}
+.sc-sec{display:flex;justify-content:space-between;align-items:center;padding:12px 8px 4px;font-size:10.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#64748B}
+.sc-sec span{letter-spacing:0;text-transform:none;font-weight:500;color:#94A3B8;font-size:11.5px}
+
+.sc-it{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:12px;align-items:start;padding:8px;border-radius:10px;border:1px solid transparent}
+.sc-mk{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:10.5px;font-weight:600;border:1.5px solid #CBD5E1;color:#64748B;background:#fff}
+.sc-mk .i{width:12px;height:12px;stroke-width:2.6}
+.sc-mk.ok{background:#16A34A;border-color:#16A34A;color:#fff}
+.sc-mk.cur{border-color:#1D6FE8;color:#1D6FE8;box-shadow:0 0 0 3px #DBEAFE}
+.sc-mk.warn{background:#FEF3C7;border-color:#F59E0B;color:#B45309;box-shadow:0 0 0 3px #FEF3C7}
+.sc-mk.lock{border-style:dashed;color:#94A3B8;border-color:#CBD5E1}
+.sc-mk.lock .i{width:11px;height:11px;stroke-width:2}
+.sc-t{font-size:13px;font-weight:500;color:#0F172A;line-height:1.35}
+.sc-m{font-size:11.5px;color:#64748B;margin-top:2px;line-height:1.45}
+.sc-m b{font-weight:500;color:#334155}
+.sc-it.done .sc-t{color:#334155}
+.sc-it.locked .sc-t{color:#94A3B8}
+.sc-it.locked .sc-m{color:#A3AEBF}
+.sc-time{font-size:11px;color:#94A3B8;white-space:nowrap;margin-top:2px}
+.sc-go{color:#94A3B8;margin-top:2px}.sc-go .i{width:14px;height:14px}
+
+.sc-it.open{background:#F8FBFF;border-color:#BFD6FF;margin:4px 0}
+.sc-it.open.warn{background:#FFFCF5;border-color:#F8D79B}
+.sc-x{grid-column:2 / -1;display:grid;gap:10px;margin-top:-2px}
+.sc-x p{font-size:12.5px;line-height:1.55;color:#334155}
+.sc-badge{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:600;padding:2px 8px;border-radius:999px;background:#FEF3C7;color:#B45309;margin-top:5px}
+.sc-badge .i{width:12px;height:12px}
+.sc-need{display:grid;gap:6px;padding:10px 12px;border-radius:8px;background:#fff;border:1px solid #E6ECF5}
+.sc-need b{font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#64748B}
+.sc-need span{display:flex;gap:8px;font-size:12px;color:#334155;line-height:1.45}
+.sc-need span::before{content:"";width:5px;height:5px;border-radius:50%;background:#94A3B8;flex:none;margin-top:7px}
+.sc-tip{display:flex;gap:8px;font-size:12px;color:#334155;line-height:1.5;padding:9px 11px;border-radius:8px;background:#fff;border:1px solid #F1E3C4}
+.sc-tip .i{width:14px;height:14px;color:#B45309;flex:none;margin-top:2px}
+.sc-btns{display:flex;gap:8px;flex-wrap:wrap}
+.sc-btn{height:32px;padding:0 11px;border-radius:8px;font-size:12.5px;font-weight:600;display:inline-flex;align-items:center;gap:7px;background:#1D6FE8;color:#fff;white-space:nowrap}
+.sc-btn .i{width:14px;height:14px}
+.sc-btn.sec{background:#fff;color:#0F172A;border:1px solid #E2E8F0;font-weight:500}
+.sc-btn.on{background:#1559BD}
+
+.sc-more{display:flex;align-items:center;gap:12px;padding:10px 8px;margin-top:4px;border-top:1px dashed #E5E7EB;font-size:12.5px;color:#334155}
+.sc-more .sc-mk{border-style:dashed}
+.sc-more .lbl{flex:1}.sc-more em{font-style:normal;color:#94A3B8;font-size:11.5px}
+
+.sc-ft{border-top:1px solid #F1F3F5;padding:12px 20px 14px;display:grid;gap:10px}
+.sc-help{display:flex;align-items:center;gap:10px;font-size:12px;color:#475569}
+.sc-help .sc-ic{width:28px;height:28px;border-radius:8px;background:#F1F5F9;color:#475569}
+.sc-help .sc-ic .i{width:14px;height:14px}
+.sc-help a{color:#1D6FE8;text-decoration:none;font-weight:500}
+.sc-fr{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#64748B}
+.sc-fr a{color:#475569;text-decoration:none;font-weight:500}
+.sc-fr a.b{color:#1D6FE8}
+
+/* complete state */
+.sc-hd.win{background:linear-gradient(180deg,#F0FDF4,#fff)}
+.sc-res{display:grid;grid-template-columns:22px minmax(0,1fr);gap:12px;padding:9px 8px}
+.sc-res .sc-mk{width:22px;height:22px}
+.sc-next{display:grid;grid-template-columns:32px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 8px;border-radius:10px;border:1px solid #EEF0F3;margin-top:8px}
+.sc-next .sc-ic{width:32px;height:32px}
+.sc-wide{height:36px;justify-content:center}
+
+/* ───────── Page content ───────── */
+.pg-h{display:flex;align-items:center;justify-content:space-between;padding:18px 26px 0}
+.pg-h h2{font-size:20px}
+.erp .e-body{padding:18px 26px 0;position:relative}
+
+/* empty state */
+.empty{margin:6px auto 0;max-width:900px;border:1px solid #EEF0F3;border-radius:14px;background:#fff;padding:34px 36px 32px;display:grid;gap:22px;box-shadow:0 1px 2px rgba(15,23,42,.03)}
+.empty-h{display:grid;gap:8px;justify-items:center;text-align:center}
+.empty-h .tree{width:52px;height:52px;border-radius:14px;background:#EEF4FF;color:#1D6FE8;display:grid;place-items:center;margin-bottom:4px}
+.empty-h .tree .i{width:24px;height:24px}
+.empty-h h3{font-size:18px;font-weight:650}
+.empty-h p{font-size:13px;color:#64748B;max-width:60ch;line-height:1.55}
+.opts{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.opt{position:relative;border:1px solid #E5E7EB;border-radius:12px;padding:18px;display:grid;gap:8px;align-content:start;background:#fff}
+.opt.rec{border-color:#1D6FE8;box-shadow:0 0 0 3px #DBEAFE}
+.opt .oi{width:34px;height:34px;border-radius:9px;background:#F1F5F9;color:#334155;display:grid;place-items:center}
+.opt.rec .oi{background:#EEF4FF;color:#1D6FE8}
+.opt b{font-size:14px;font-weight:600}
+.opt p{font-size:12px;color:#64748B;line-height:1.5}
+.opt .tag{position:absolute;top:14px;right:14px;font-size:10.5px;font-weight:600;color:#1D6FE8;background:#EEF4FF;border-radius:99px;padding:2px 8px}
+.opt .sel{display:flex;align-items:center;justify-content:space-between;height:34px;border:1px solid #E5E7EB;border-radius:8px;padding:0 10px;font-size:12px;margin-top:4px}
+.opt .sel .i{width:13px;height:13px;color:#64748B}
+.opt .act{margin-top:6px;height:34px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;gap:6px;font-size:12.5px;font-weight:600;border:1px solid #E2E8F0;color:#0F172A}
+.opt.rec .act{background:#1D6FE8;border-color:#1D6FE8;color:#fff}
+.opt .lnk{font-size:12px;color:#1D6FE8;font-weight:500}
+.empty-f{display:flex;justify-content:center;gap:8px;font-size:12px;color:#94A3B8}
+
+/* spotlight ("Show me where") */
+.spot{position:relative;border-radius:14px;box-shadow:0 0 0 2px #1D6FE8,0 0 0 7px rgba(29,111,232,.16)}
+.coach{position:absolute;z-index:3;width:270px;background:#0F172A;color:#fff;border-radius:10px;padding:12px 14px;font-size:12px;line-height:1.5;box-shadow:0 16px 40px -12px rgba(15,23,42,.5)}
+.coach b{display:block;font-size:12.5px;margin-bottom:3px}
+.coach .cf{display:flex;justify-content:space-between;align-items:center;margin-top:9px;font-size:11.5px;color:#94A3B8}
+.coach .cf span:last-child{color:#fff;font-weight:600;background:#1D6FE8;border-radius:6px;padding:4px 10px}
+.coach::before{content:"";position:absolute;width:12px;height:12px;background:#0F172A;transform:rotate(45deg)}
+.coach.up::before{top:-5px;left:40px}
+.coach.left::before{left:-5px;top:22px}
+
+/* statement mapping */
+.sm-bar{display:flex;align-items:center;gap:14px;margin-bottom:14px}
+.sm-dd{display:flex;align-items:center;justify-content:space-between;gap:24px;height:36px;min-width:280px;border:1px solid #E5E7EB;border-radius:8px;padding:0 12px;font-size:12.5px;background:#fff}
+.sm-dd .i{width:13px;height:13px;color:#64748B}
+.sm-lbl{font-size:11px;color:#64748B;margin-bottom:5px;font-weight:500}
+.sm-warn{display:flex;gap:10px;align-items:flex-start;padding:11px 14px;border-radius:10px;background:#FFFBEB;border:1px solid #FDE68A;margin-bottom:14px;font-size:12.5px;color:#78350F}
+.sm-warn .i{width:16px;height:16px;color:#D97706;flex:none;margin-top:1px}
+.sm-warn b{display:block;font-weight:600;color:#92400E}
+.erp table.sm td{height:44px}
+.sm .cd{display:inline-flex;align-items:center;gap:8px;color:#0F172A;font-weight:500}
+.sm .cd .i{width:13px;height:13px;color:#64748B}
+.sm-sel{display:inline-flex;align-items:center;justify-content:space-between;width:190px;height:30px;border:1px solid #E5E7EB;border-radius:7px;padding:0 10px;font-size:12px;color:#0F172A;background:#fff}
+.sm-sel.muted{color:#94A3B8}
+.sm-sel .i{width:12px;height:12px;color:#64748B}
+.sm-sel.hot{border-color:#F59E0B;box-shadow:0 0 0 3px #FEF3C7;color:#92400E}
+.sm-from{font-size:12px;color:#64748B}
+.sm-np{display:inline-flex;align-items:center;gap:5px;color:#B45309;font-weight:500;font-size:12px}
+.sm-np .i{width:13px;height:13px}
+.erp tr.hl td{background:#FFFBEB}
+.erp tr.hl td:first-child{box-shadow:inset 3px 0 0 #F59E0B}
+</style>
+</head>
+<body>
+<!--SPRITE-->
+<main class="board">
+
+<!-- ═════════════ Screen 1 · First visit ═════════════ -->
+<section>
+  <div class="cap"><small>Screen 1 · First visit to Accounting</small><h2>The checklist opens on its own, and step 1 points at the page</h2><p>The chart is empty, so the page offers three ways to start and the panel explains the first step. "Show me where" draws a ring around the recommended option.</p></div>
+  <div class="screen" id="s1">
+    <div class="erp">
+      <aside class="rail"><span class="e-tog"><svg class="i"><use href="#i-panel"/></svg></span><span class="on"><svg class="i"><use href="#i-calc"/></svg></span><span><svg class="i"><use href="#i-cart"/></svg></span><span><svg class="i"><use href="#i-bag"/></svg></span><span><svg class="i"><use href="#i-clip"/></svg></span><span><svg class="i"><use href="#i-box"/></svg></span><span><svg class="i"><use href="#i-file"/></svg></span><span><svg class="i"><use href="#i-brief"/></svg></span><span><svg class="i"><use href="#i-layers"/></svg></span><span><svg class="i"><use href="#i-person"/></svg></span><span><svg class="i"><use href="#i-gear"/></svg></span><span><svg class="i"><use href="#i-buoy"/></svg></span></aside>
+      <div class="e-main">
+        <div class="e-top"><span class="e-setup"><span class="ring" style="--p:0"></span>Setup 0 of 7</span><span class="e-pill"><svg class="i sp"><use href="#i-spark"/></svg> Super User <svg class="i"><use href="#i-down"/></svg></span><span class="tour"><svg class="i"><use href="#i-spark"/></svg> Tour</span><span class="moon"><svg class="i"><use href="#i-moon"/></svg></span><span class="bell"><svg class="i"><use href="#i-bell"/></svg></span><span class="e-who"><span class="e-av">AO</span><span><b>Adaeze</b><small>Super User</small></span><svg class="i"><use href="#i-down"/></svg></span><span class="grid-ic"><svg class="i"><use href="#i-grid"/></svg></span></div>
+        <div class="e-row-main">
+          <div class="e-page">
+            <div class="e-crumb">Accounting<em>/</em><b>Chart of Accounts</b></div>
+            <div class="e-tabs"><span class="on">Chart of Accounts</span><span>Journal</span><span>Journal Templates</span><span>Budgets</span><span>Reconcile</span></div>
+            <div class="e-body">
+              <div class="empty">
+                <div class="empty-h">
+                  <span class="tree"><svg class="i"><use href="#i-layers"/></svg></span>
+                  <h3>Your chart of accounts is empty</h3>
+                  <p>Every invoice, bill, payment and payroll run in wBizManager posts to these accounts. Choose how you'd like to start. You can edit everything afterwards.</p>
+                </div>
+                <div class="opts">
+                  <div class="opt rec spot">
+                    <span class="tag">Recommended</span>
+                    <span class="oi"><svg class="i"><use href="#i-spark"/></svg></span>
+                    <b>Use a starter chart</b>
+                    <p>A ready-made chart for your type of business, already grouped and mapped to your statements.</p>
+                    <span class="sel">Distribution · 142 accounts <svg class="i"><use href="#i-down"/></svg></span>
+                    <span class="act">Preview and use</span>
+                    <div class="coach up" style="left:0;top:calc(100% + 16px)"><b>Most businesses start here</b>Pick the chart closest to your business and preview it first. Nothing is saved until you choose Use this chart.<div class="cf"><span>1 of 1</span><span>Got it</span></div></div>
+                  </div>
+                  <div class="opt">
+                    <span class="oi"><svg class="i"><use href="#i-cloud-down"/></svg></span>
+                    <b>Import your chart</b>
+                    <p>Bring your accounts over from Excel, QuickBooks, Sage or your accountant's file.</p>
+                    <span class="lnk">Download the import template</span>
+                    <span class="act">Import</span>
+                  </div>
+                  <div class="opt">
+                    <span class="oi"><svg class="i"><use href="#i-plus"/></svg></span>
+                    <b>Build from scratch</b>
+                    <p>Begin Setup creates the fixed top levels. You add every group and account yourself.</p>
+                    <span class="lnk" style="color:#94A3B8">Best if your accountant has a set structure</span>
+                    <span class="act">Begin Setup</span>
+                  </div>
+                </div>
+                <div class="empty-f">Not sure which? The checklist on the right explains each one.</div>
+              </div>
+            </div>
+          </div>
+
+          <aside class="sc" aria-label="Accounting setup checklist">
+            <div class="sc-hd">
+              <div class="sc-top"><span class="sc-ic"><svg class="i"><use href="#i-calc"/></svg></span><h3>Accounting setup</h3><span class="sc-ib"><svg class="i"><use href="#i-panel"/></svg></span><span class="sc-ib"><svg class="i"><use href="#i-x"/></svg></span></div>
+              <p class="sc-sub">Seven steps to get your books ready to post. You can stop at any point and come back later.</p>
+              <div class="sc-prog"><div class="sc-pr"><b>0 of 7 done</b><span>About 45 min in total</span></div><div class="sc-seg"><i class="cur"></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+              <div class="sc-auto"><svg class="i"><use href="#i-refresh"/></svg>Steps tick off by themselves as you work.</div>
+            </div>
+            <div class="sc-body">
+              <div class="sc-sec">1 · Build your chart of accounts <span>0 of 5</span></div>
+              <div class="sc-it open">
+                <span class="sc-mk cur">1</span>
+                <div><div class="sc-t">Start your chart of accounts</div><div class="sc-m">Pick one of the three ways to start on this page.</div></div>
+                <span class="sc-time">10 min</span>
+                <div class="sc-x">
+                  <div class="sc-need"><b>Have these to hand</b><span>Your old chart of accounts or trial balance, if you have one</span><span>The names of your bank and cash accounts</span></div>
+                  <div class="sc-btns"><span class="sc-btn on"><svg class="i"><use href="#i-target"/></svg>Show me where</span><span class="sc-btn sec"><svg class="i"><use href="#i-book"/></svg>Read the guide</span></div>
+                </div>
+              </div>
+              <div class="sc-it"><span class="sc-mk">2</span><div><div class="sc-t">Group your bank and cash accounts</div></div><span class="sc-time">5 min</span></div>
+              <div class="sc-it"><span class="sc-mk">3</span><div><div class="sc-t">Mark your retained earnings account</div></div><span class="sc-time">2 min</span></div>
+              <div class="sc-it"><span class="sc-mk">4</span><div><div class="sc-t">Map your financial statements</div></div><span class="sc-time">10 min</span></div>
+              <div class="sc-it"><span class="sc-mk">5</span><div><div class="sc-t">Map your cash flow</div></div><span class="sc-time">5 min</span></div>
+              <div class="sc-sec">2 · Bring in your numbers <span>0 of 2</span></div>
+              <div class="sc-it locked"><span class="sc-mk lock"><svg class="i"><use href="#i-lock"/></svg></span><div><div class="sc-t">Enter opening balances</div><div class="sc-m">Opens once your chart is mapped</div></div><span class="sc-time">10 min</span></div>
+              <div class="sc-it locked"><span class="sc-mk lock"><svg class="i"><use href="#i-lock"/></svg></span><div><div class="sc-t">Reconcile your first bank statement</div><div class="sc-m">Opens after opening balances</div></div><span class="sc-time">5 min</span></div>
+            </div>
+            <div class="sc-ft">
+              <div class="sc-help"><span class="sc-ic"><svg class="i"><use href="#i-msg"/></svg></span><span>Stuck? <a>Book a free setup call</a> or <a>chat with us</a></span></div>
+              <div class="sc-fr"><a>Hand setup to someone else</a><a>Hide for now</a></div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════════ Screen 2 · Mid-setup, needs attention ═════════════ -->
+<section>
+  <div class="cap"><small>Screen 2 · Partway through setup</small><h2>The checklist reads the real data and points at what's left</h2><p>Steps 1–3 show what was actually done. Step 4 knows 2 accounts haven't been placed. "Show the 2 accounts" opens Statement Mapping and highlights them.</p></div>
+  <div class="screen" id="s2">
+    <div class="erp">
+      <aside class="rail"><span class="e-tog"><svg class="i"><use href="#i-panel"/></svg></span><span class="on"><svg class="i"><use href="#i-calc"/></svg></span><span><svg class="i"><use href="#i-cart"/></svg></span><span><svg class="i"><use href="#i-bag"/></svg></span><span><svg class="i"><use href="#i-clip"/></svg></span><span><svg class="i"><use href="#i-box"/></svg></span><span><svg class="i"><use href="#i-file"/></svg></span><span><svg class="i"><use href="#i-brief"/></svg></span><span><svg class="i"><use href="#i-layers"/></svg></span><span><svg class="i"><use href="#i-person"/></svg></span><span><svg class="i"><use href="#i-gear"/></svg></span><span><svg class="i"><use href="#i-buoy"/></svg></span></aside>
+      <div class="e-main">
+        <div class="e-top"><span class="e-setup"><span class="ring" style="--p:43"></span>Setup 3 of 7</span><span class="e-pill"><svg class="i sp"><use href="#i-spark"/></svg> Super User <svg class="i"><use href="#i-down"/></svg></span><span class="tour"><svg class="i"><use href="#i-spark"/></svg> Tour</span><span class="moon"><svg class="i"><use href="#i-moon"/></svg></span><span class="bell"><svg class="i"><use href="#i-bell"/></svg></span><span class="e-who"><span class="e-av">AO</span><span><b>Adaeze</b><small>Super User</small></span><svg class="i"><use href="#i-down"/></svg></span><span class="grid-ic"><svg class="i"><use href="#i-grid"/></svg></span></div>
+        <div class="e-row-main">
+          <div class="e-page">
+            <div class="e-crumb">Accounting<em>/</em>Chart of Accounts<em>/</em><b>Statement Mapping</b></div>
+            <div class="pg-h"><h2>Statement Mapping</h2><span class="e-btn"><svg class="i"><use href="#i-left"/></svg> Back to Chart of Accounts</span></div>
+            <div class="e-body" style="position:relative">
+              <div class="sm-bar">
+                <div><div class="sm-lbl">Statement</div><span class="sm-dd">Statement of Financial Position <svg class="i"><use href="#i-down"/></svg></span></div>
+                <div style="display:flex;align-items:center;gap:8px;font-size:12px;color:#334155;margin-top:18px"><span class="e-sw"></span>Show posting accounts</div>
+              </div>
+              <div class="sm-warn"><svg class="i"><use href="#i-alert"/></svg><div><b>2 posting accounts aren't placed yet</b>Choose a Setting for the group they sit under so they appear on this statement.</div></div>
+              <div class="e-card">
+                <table class="sm">
+                  <thead><tr><th style="width:150px">Code</th><th>Name</th><th style="width:230px">Setting</th><th>Comes from</th></tr></thead>
+                  <tbody>
+                    <tr><td><span class="cd"><svg class="i"><use href="#i-down"/></svg>1000</span></td><td class="k">Cash and Bank</td><td><span class="sm-sel">Current <svg class="i"><use href="#i-down"/></svg></span></td><td class="sm-from">Set here</td></tr>
+                    <tr><td><span class="cd" style="padding-left:20px"><svg class="i"><use href="#i-down"/></svg>1010</span></td><td class="k">Bank Accounts</td><td><span class="sm-sel muted">Not set (inherit) <svg class="i"><use href="#i-down"/></svg></span></td><td class="sm-from">From Cash and Bank</td></tr>
+                    <tr><td><span class="cd" style="padding-left:42px">101001</span></td><td>GTBank Current Account</td><td><span class="sm-sel muted">Not set (inherit) <svg class="i"><use href="#i-down"/></svg></span></td><td class="sm-from">From Cash and Bank</td></tr>
+                    <tr><td><span class="cd"><svg class="i"><use href="#i-down"/></svg>1100</span></td><td class="k">Receivables</td><td><span class="sm-sel">Current <svg class="i"><use href="#i-down"/></svg></span></td><td class="sm-from">Set here</td></tr>
+                    <tr class="hl"><td><span class="cd"><svg class="i"><use href="#i-down"/></svg>1200</span></td><td class="k">Prepayments and Deposits</td><td><span class="sm-sel hot">Choose a setting <svg class="i"><use href="#i-down"/></svg></span></td><td><span class="sm-np"><svg class="i"><use href="#i-alert"/></svg>Not placed yet</span></td></tr>
+                    <tr class="hl"><td><span class="cd" style="padding-left:42px">120001</span></td><td>Rent Prepaid</td><td><span class="sm-sel muted">Not set (inherit) <svg class="i"><use href="#i-down"/></svg></span></td><td><span class="sm-np"><svg class="i"><use href="#i-alert"/></svg>Not placed yet</span></td></tr>
+                    <tr class="hl"><td><span class="cd" style="padding-left:42px">120002</span></td><td>Security Deposits</td><td><span class="sm-sel muted">Not set (inherit) <svg class="i"><use href="#i-down"/></svg></span></td><td><span class="sm-np"><svg class="i"><use href="#i-alert"/></svg>Not placed yet</span></td></tr>
+                    <tr><td><span class="cd"><svg class="i"><use href="#i-down"/></svg>1500</span></td><td class="k">Fixed Assets</td><td><span class="sm-sel">Non-current <svg class="i"><use href="#i-down"/></svg></span></td><td class="sm-from">Set here</td></tr>
+                    <tr><td><span class="cd" style="padding-left:42px">150001</span></td><td>Motor Vehicles</td><td><span class="sm-sel muted">Not set (inherit) <svg class="i"><use href="#i-down"/></svg></span></td><td class="sm-from">From Fixed Assets</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="coach left" style="left:692px;top:360px;width:244px"><b>Set it once on the group</b>Choose Current for 1200 Prepayments and Deposits. Both accounts under it follow, and so will any you add later.<div class="cf"><span>From the guide · step 5</span><span>Got it</span></div></div>
+            </div>
+          </div>
+
+          <aside class="sc" aria-label="Accounting setup checklist">
+            <div class="sc-hd">
+              <div class="sc-top"><span class="sc-ic"><svg class="i"><use href="#i-calc"/></svg></span><h3>Accounting setup</h3><span class="sc-ib"><svg class="i"><use href="#i-panel"/></svg></span><span class="sc-ib"><svg class="i"><use href="#i-x"/></svg></span></div>
+              <div class="sc-prog"><div class="sc-pr"><b>3 of 7 done</b><span>About 25 min left</span></div><div class="sc-seg"><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="warn"></i><i></i><i></i><i></i></div></div>
+              <div class="sc-auto"><svg class="i"><use href="#i-refresh"/></svg>Checked against your data 1 min ago</div>
+            </div>
+            <div class="sc-body">
+              <div class="sc-sec">1 · Build your chart of accounts <span>3 of 5</span></div>
+              <div class="sc-it done"><span class="sc-mk ok"><svg class="i"><use href="#i-check"/></svg></span><div><div class="sc-t">Start your chart of accounts</div><div class="sc-m"><b>148 accounts</b> · Distribution starter chart</div></div><span class="sc-go"><svg class="i"><use href="#i-right"/></svg></span></div>
+              <div class="sc-it done"><span class="sc-mk ok"><svg class="i"><use href="#i-check"/></svg></span><div><div class="sc-t">Group your bank and cash accounts</div><div class="sc-m"><b>3 bank, 1 cash</b> under 1000 Cash and Bank</div></div><span class="sc-go"><svg class="i"><use href="#i-right"/></svg></span></div>
+              <div class="sc-it done"><span class="sc-mk ok"><svg class="i"><use href="#i-check"/></svg></span><div><div class="sc-t">Mark your retained earnings account</div><div class="sc-m"><b>3100</b> · Retained Earnings</div></div><span class="sc-go"><svg class="i"><use href="#i-right"/></svg></span></div>
+              <div class="sc-it open warn">
+                <span class="sc-mk warn">4</span>
+                <div><div class="sc-t">Map your financial statements</div><span class="sc-badge"><svg class="i"><use href="#i-alert"/></svg>2 accounts left to place</span></div>
+                <span class="sc-time">5 min</span>
+                <div class="sc-x">
+                  <p>Every posting account needs a line on a statement, or its balance won't show in your reports.</p>
+                  <div class="sc-tip"><svg class="i"><use href="#i-info"/></svg><span>Both accounts sit under <b>1200 Prepayments and Deposits</b>. Set the group and they'll follow.</span></div>
+                  <div class="sc-btns"><span class="sc-btn on"><svg class="i"><use href="#i-target"/></svg>Showing 2 accounts</span><span class="sc-btn sec"><svg class="i"><use href="#i-book"/></svg>Guide</span></div>
+                </div>
+              </div>
+              <div class="sc-it"><span class="sc-mk">5</span><div><div class="sc-t">Map your cash flow</div></div><span class="sc-time">5 min</span></div>
+              <div class="sc-sec">2 · Bring in your numbers <span>0 of 2</span></div>
+              <div class="sc-it locked"><span class="sc-mk lock"><svg class="i"><use href="#i-lock"/></svg></span><div><div class="sc-t">Enter opening balances</div><div class="sc-m">Opens once your chart is mapped</div></div><span class="sc-time">10 min</span></div>
+              <div class="sc-it locked"><span class="sc-mk lock"><svg class="i"><use href="#i-lock"/></svg></span><div><div class="sc-t">Reconcile your first bank statement</div><div class="sc-m">Opens after opening balances</div></div><span class="sc-time">5 min</span></div>
+            </div>
+            <div class="sc-ft">
+              <div class="sc-help"><span class="sc-ic"><svg class="i"><use href="#i-msg"/></svg></span><span>Stuck? <a>Book a free setup call</a> or <a>chat with us</a></span></div>
+              <div class="sc-fr"><a>Hand setup to someone else</a><a>Hide for now</a></div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════════ Screen 3 · Complete ═════════════ -->
+<section>
+  <div class="cap"><small>Screen 3 · Setup complete</small><h2>Finishing proves the books work, then points to what's next</h2><p>Instead of a bare "100%", the panel shows three checks run on the real data, then suggests optional guides. Once hidden, the checklist stays available under Tour.</p></div>
+  <div class="screen" id="s3">
+    <div class="erp">
+      <aside class="rail"><span class="e-tog"><svg class="i"><use href="#i-panel"/></svg></span><span class="on"><svg class="i"><use href="#i-calc"/></svg></span><span><svg class="i"><use href="#i-cart"/></svg></span><span><svg class="i"><use href="#i-bag"/></svg></span><span><svg class="i"><use href="#i-clip"/></svg></span><span><svg class="i"><use href="#i-box"/></svg></span><span><svg class="i"><use href="#i-file"/></svg></span><span><svg class="i"><use href="#i-brief"/></svg></span><span><svg class="i"><use href="#i-layers"/></svg></span><span><svg class="i"><use href="#i-person"/></svg></span><span><svg class="i"><use href="#i-gear"/></svg></span><span><svg class="i"><use href="#i-buoy"/></svg></span></aside>
+      <div class="e-main">
+        <div class="e-top"><span class="e-setup done"><span class="ring"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Setup complete</span><span class="e-pill"><svg class="i sp"><use href="#i-spark"/></svg> Super User <svg class="i"><use href="#i-down"/></svg></span><span class="tour"><svg class="i"><use href="#i-spark"/></svg> Tour</span><span class="moon"><svg class="i"><use href="#i-moon"/></svg></span><span class="bell"><svg class="i"><use href="#i-bell"/></svg></span><span class="e-who"><span class="e-av">AO</span><span><b>Adaeze</b><small>Super User</small></span><svg class="i"><use href="#i-down"/></svg></span><span class="grid-ic"><svg class="i"><use href="#i-grid"/></svg></span></div>
+        <div class="e-row-main">
+          <div class="e-page">
+            <div class="e-crumb">Accounting<em>/</em><b>Chart of Accounts</b></div>
+            <div class="e-tabs"><span class="on">Chart of Accounts</span><span>Journal</span><span>Journal Templates</span><span>Budgets</span><span>Reconcile</span></div>
+            <div class="e-body">
+              <div class="e-card">
+                <div class="e-bar"><span class="e-btn"><svg class="i"><use href="#i-filter"/></svg> All <svg class="i"><use href="#i-down"/></svg></span><span class="e-btn"><svg class="i"><use href="#i-cloud-down"/></svg> Import</span><span class="e-btn"><svg class="i"><use href="#i-cloud-up"/></svg> Export</span><span class="sp"></span><span class="e-btn">Statement Mapping</span><span class="e-btn">Cash Flow Mapping</span></div>
+                <table>
+                  <thead><tr><th>Code</th><th>Name</th><th class="r">Balance</th><th>Parent</th><th>Status</th><th></th></tr></thead>
+                  <tbody>
+                    <tr><td><span class="cd" style="display:inline-flex;gap:8px;align-items:center;color:#334155"><svg class="i" style="width:13px;height:13px"><use href="#i-down"/></svg></span></td><td class="k">Balance Sheet</td><td class="r">-</td><td>-</td><td><span class="e-lock"><svg class="i"><use href="#i-lock"/></svg></span></td><td></td></tr>
+                    <tr><td><span style="display:inline-flex;gap:8px;align-items:center;padding-left:18px;color:#334155"><svg class="i" style="width:13px;height:13px"><use href="#i-down"/></svg></span></td><td class="k">Assets</td><td class="r">₦102,255,700</td><td>Balance Sheet</td><td><span class="e-lock"><svg class="i"><use href="#i-lock"/></svg></span></td><td><span class="e-dots"><svg class="i"><use href="#i-dots"/></svg></span></td></tr>
+                    <tr><td><span style="display:inline-flex;gap:8px;align-items:center;padding-left:36px;color:#0F172A;font-weight:600"><svg class="i" style="width:13px;height:13px;color:#334155"><use href="#i-right"/></svg>1000</span></td><td>Cash and Bank</td><td class="r">₦48,250,400</td><td>Assets</td><td><span class="e-tag t-active">Active</span></td><td><span class="e-dots"><svg class="i"><use href="#i-dots"/></svg></span></td></tr>
+                    <tr><td><span style="display:inline-flex;gap:8px;align-items:center;padding-left:36px;color:#0F172A;font-weight:600"><svg class="i" style="width:13px;height:13px;color:#334155"><use href="#i-right"/></svg>1100</span></td><td>Receivables</td><td class="r">₦12,840,000</td><td>Assets</td><td><span class="e-tag t-active">Active</span></td><td><span class="e-dots"><svg class="i"><use href="#i-dots"/></svg></span></td></tr>
+                    <tr><td><span style="display:inline-flex;gap:8px;align-items:center;padding-left:36px;color:#0F172A;font-weight:600"><svg class="i" style="width:13px;height:13px;color:#334155"><use href="#i-right"/></svg>1200</span></td><td>Prepayments and Deposits</td><td class="r">₦1,450,000</td><td>Assets</td><td><span class="e-tag t-active">Active</span></td><td><span class="e-dots"><svg class="i"><use href="#i-dots"/></svg></span></td></tr>
+                    <tr><td><span style="display:inline-flex;gap:8px;align-items:center;padding-left:36px;color:#0F172A;font-weight:600"><svg class="i" style="width:13px;height:13px;color:#334155"><use href="#i-right"/></svg>1300</span></td><td>Inventory</td><td class="r">₦9,615,300</td><td>Assets</td><td><span class="e-tag t-active">Active</span></td><td><span class="e-dots"><svg class="i"><use href="#i-dots"/></svg></span></td></tr>
+                    <tr><td><span style="display:inline-flex;gap:8px;align-items:center;padding-left:36px;color:#0F172A;font-weight:600"><svg class="i" style="width:13px;height:13px;color:#334155"><use href="#i-right"/></svg>1500</span></td><td>Fixed Assets</td><td class="r">₦26,900,000</td><td>Assets</td><td><span class="e-tag t-active">Active</span></td><td><span class="e-dots"><svg class="i"><use href="#i-dots"/></svg></span></td></tr>
+                    <tr><td><span style="display:inline-flex;gap:8px;align-items:center;padding-left:18px;color:#334155"><svg class="i" style="width:13px;height:13px"><use href="#i-right"/></svg></span></td><td class="k">Liabilities</td><td class="r">₦40,855,700</td><td>Balance Sheet</td><td><span class="e-lock"><svg class="i"><use href="#i-lock"/></svg></span></td><td><span class="e-dots"><svg class="i"><use href="#i-dots"/></svg></span></td></tr>
+                    <tr><td><span style="display:inline-flex;gap:8px;align-items:center;padding-left:18px;color:#334155"><svg class="i" style="width:13px;height:13px"><use href="#i-down"/></svg></span></td><td class="k">Equity</td><td class="r">₦61,400,000</td><td>Balance Sheet</td><td><span class="e-lock"><svg class="i"><use href="#i-lock"/></svg></span></td><td><span class="e-dots"><svg class="i"><use href="#i-dots"/></svg></span></td></tr>
+                    <tr><td><span style="display:inline-flex;gap:8px;align-items:center;padding-left:36px;color:#0F172A;font-weight:600">3000</span></td><td>Share Capital</td><td class="r">₦40,000,000</td><td>Equity</td><td><span class="e-tag t-active">Active</span></td><td><span class="e-dots"><svg class="i"><use href="#i-dots"/></svg></span></td></tr>
+                    <tr><td><span style="display:inline-flex;gap:8px;align-items:center;padding-left:36px;color:#0F172A;font-weight:600">3100</span></td><td>Retained Earnings <span class="e-tag t-blue" style="margin-left:6px">Retained earnings</span></td><td class="r">₦21,400,000</td><td>Equity</td><td><span class="e-tag t-active">Active</span></td><td><span class="e-dots"><svg class="i"><use href="#i-dots"/></svg></span></td></tr>
+                    <tr><td><span style="display:inline-flex;gap:8px;align-items:center;padding-left:10px;color:#334155"><svg class="i" style="width:13px;height:13px"><use href="#i-right"/></svg></span></td><td class="k">Income Statement</td><td class="r">-</td><td>-</td><td><span class="e-lock"><svg class="i"><use href="#i-lock"/></svg></span></td><td></td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <aside class="sc" aria-label="Accounting setup checklist">
+            <div class="sc-hd win">
+              <div class="sc-top"><span class="sc-ic g"><svg class="i"><use href="#i-check-c"/></svg></span><h3>Accounting is ready</h3><span class="sc-ib"><svg class="i"><use href="#i-x"/></svg></span></div>
+              <p class="sc-sub">Invoices, bills, payments and payroll will now post to the right accounts and show up in your reports.</p>
+              <div class="sc-prog"><div class="sc-pr"><b>7 of 7 done</b><span>Finished in 3 days</span></div><div class="sc-seg"><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i></div></div>
+            </div>
+            <div class="sc-body">
+              <div class="sc-sec">We checked your work <span>Just now</span></div>
+              <div class="sc-res"><span class="sc-mk ok"><svg class="i"><use href="#i-check"/></svg></span><div><div class="sc-t">Your trial balance balances</div><div class="sc-m">Debits <b>₦184,250,400</b> = Credits <b>₦184,250,400</b></div></div></div>
+              <div class="sc-res"><span class="sc-mk ok"><svg class="i"><use href="#i-check"/></svg></span><div><div class="sc-t">Every account is on a statement</div><div class="sc-m"><b>148 of 148</b> posting accounts mapped</div></div></div>
+              <div class="sc-res"><span class="sc-mk ok"><svg class="i"><use href="#i-check"/></svg></span><div><div class="sc-t">Your bank matches your books</div><div class="sc-m">GTBank Current reconciled to <b>30 Sep 2026</b></div></div></div>
+              <div class="sc-more"><span class="sc-mk ok" style="border-style:solid"><svg class="i"><use href="#i-check"/></svg></span><span class="lbl">All 7 setup steps</span><em>Review</em></div>
+              <div class="sc-sec" style="padding-top:18px">Up next, when you're ready <span>Optional</span></div>
+              <div class="sc-next"><span class="sc-ic"><svg class="i"><use href="#i-file"/></svg></span><div><div class="sc-t">Save repeat entries as templates</div><div class="sc-m">Rent, accruals and other monthly journals</div></div><span class="sc-time">5 min</span></div>
+              <div class="sc-next"><span class="sc-ic"><svg class="i"><use href="#i-target"/></svg></span><div><div class="sc-t">Set your 2026 budget</div><div class="sc-m">Then track Budget vs Actuals</div></div><span class="sc-time">15 min</span></div>
+              <div class="sc-next"><span class="sc-ic"><svg class="i"><use href="#i-box"/></svg></span><div><div class="sc-t">Register your fixed assets</div><div class="sc-m">Vehicles, generators, equipment</div></div><span class="sc-time">15 min</span></div>
+            </div>
+            <div class="sc-ft">
+              <span class="sc-btn sc-wide">Done · hide the checklist</span>
+              <div class="sc-fr" style="justify-content:center">Reopen it any time from Tour → Accounting setup</div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+</body>
+</html>
