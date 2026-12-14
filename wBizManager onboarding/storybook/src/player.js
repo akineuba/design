@@ -104,13 +104,17 @@ export function mountFlow(flow, scene = 0, opts = {}) {
     render();
   }
 
-  // Fit the whole 1440×1052 frame into the canvas, centred, never larger than 1:1.
+  // Fill the canvas (and Storybook's Fullscreen): scale so the 1440×900 design fits the
+  // shorter side, then stretch the layout along the longer side, so there are no empty bands.
   const fit = () => {
     if (!outer.isConnected) return window.removeEventListener('resize', fit);
-    const s = Math.min(1, outer.clientWidth / W, Math.max(window.innerHeight, 400) / H);
-    root.style.transform = s < 1 ? `scale(${s})` : '';
-    root.style.marginLeft = Math.max(0, (outer.clientWidth - W * s) / 2) + 'px';
-    outer.style.height = Math.floor(H * s) + 'px';
+    const vw = outer.clientWidth || window.innerWidth;
+    const vh = Math.max(window.innerHeight, 320);
+    const s = Math.min(vw / W, vh / H);
+    root.style.width = vw / s + 'px';
+    root.style.height = vh / s + 'px';
+    root.style.transform = `scale(${s})`;
+    outer.style.height = vh + 'px';
   };
   new ResizeObserver(fit).observe(outer);
   window.addEventListener('resize', fit);
