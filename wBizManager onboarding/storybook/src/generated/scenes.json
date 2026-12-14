@@ -1,0 +1,134 @@
+{
+ "scenes": {
+  "acc": [
+   {
+    "label": "First visit",
+    "title": "The checklist opens on its own",
+    "cap": "The chart is empty, so the page offers three ways to start, and the checklist points at the recommended one.",
+    "cls": "pg-empty rail-acc dock-open k-a1",
+    "done": 0,
+    "cur": 1
+   },
+   {
+    "label": "Starter chart",
+    "title": "Step 1 closes, step 2 opens",
+    "cap": "Choosing the starter chart ticks step 1 off. The next step opens, and the accounts it is about light up on the page.",
+    "cls": "pg-coa-acc rail-acc dock-open k-a2 hl-ca",
+    "done": 1,
+    "cur": 2
+   },
+   {
+    "label": "Mapping",
+    "title": "Two accounts still need a statement line",
+    "cap": "Steps tick off from the real data. Two accounts are not on a statement yet, so the page highlights them in the same blue.",
+    "cls": "pg-map-acc rail-acc dock-open k-a3 hl-ma",
+    "done": 3,
+    "cur": 4
+   },
+   {
+    "label": "Group placed",
+    "title": "Set the group, and step 4 is done",
+    "cap": "Choosing a line for the group places both accounts. The highlight clears, step 4 closes and step 5 opens.",
+    "cls": "pg-map-acc rail-acc dock-open set-ma",
+    "done": 4,
+    "cur": 5
+   },
+   {
+    "label": "Complete",
+    "title": "Accounting is ready",
+    "cap": "Finishing shows three checks run on the real data, then a few optional next steps.",
+    "cls": "pg-coa-acc rail-acc dock-open complete",
+    "done": 7,
+    "cur": 0
+   }
+  ],
+  "vat": [
+   {
+    "label": "Step 3",
+    "title": "Step 3: add the VAT Receivable account",
+    "cap": "Steps 1 and 2 are done, and the accounts they added are highlighted on the page.",
+    "cls": "pg-coa-vat rail-acc dock-open k-v1 hl-cv",
+    "done": 2,
+    "cur": 3
+   },
+   {
+    "label": "Steps 1–3 done",
+    "title": "Step 4 happens in Settings",
+    "cap": "The new account appears, step 3 closes, the finished group folds away and step 4 opens with a way to Settings.",
+    "cls": "pg-coa-vat rail-acc dock-open k-v2 hl-cv r102250",
+    "done": 3,
+    "cur": 4
+   },
+   {
+    "label": "Settings",
+    "title": "In Settings, the checklist shrinks to a bar",
+    "cap": "The page changes to Settings › Taxes, and the checklist slides away into a bar so the page has room.",
+    "cls": "pg-taxes rail-set dock-bar k-v3",
+    "done": 3,
+    "cur": 4
+   },
+   {
+    "label": "New tax",
+    "title": "Create New Tax opens as usual",
+    "cap": "The side panel slides in over a dimmed page. The bar stays above the dim with the step in view.",
+    "cls": "pg-taxes rail-set dock-bar panel k-v4",
+    "done": 3,
+    "cur": 4
+   },
+   {
+    "label": "Saved",
+    "title": "Saved: the bar becomes a way back",
+    "cap": "The panel closes, VAT appears in the list, and the bar grows into a short card that leads back.",
+    "cls": "pg-taxes rail-set dock-card vatrow hl-tx",
+    "done": 4,
+    "cur": 5
+   },
+   {
+    "label": "Back",
+    "title": "Back in Accounting, the checklist opens again",
+    "cap": "Steps 1–4 are folded away and step 5 is open, pointing at the group to place.",
+    "cls": "pg-map-vat rail-acc dock-open k-v6 hl-mv",
+    "done": 4,
+    "cur": 5
+   },
+   {
+    "label": "Group placed",
+    "title": "Step 5 closes, step 6 opens",
+    "cap": "Placing Tax Liabilities takes VAT Payable with it. The highlight clears and the next step opens.",
+    "cls": "pg-map-vat rail-acc dock-open set-mv",
+    "done": 5,
+    "cur": 6
+   }
+  ]
+ },
+ "groups": {
+  "a": {
+   "build": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "numbers": [
+    6,
+    7
+   ]
+  },
+  "v": {
+   "coa": [
+    1,
+    2,
+    3
+   ],
+   "set": [
+    4
+   ],
+   "back": [
+    5,
+    6,
+    7
+   ]
+  }
+ }
+}

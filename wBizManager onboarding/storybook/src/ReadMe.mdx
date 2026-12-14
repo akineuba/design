@@ -1,0 +1,26 @@
+import { Meta } from '@storybook/blocks';
+
+<Meta title="Read me" />
+
+# wBizManager onboarding flows
+
+Two setup scenarios for the Accounting module, shown on wBizManager screens built from the component library. Pick a scenario in the sidebar, or with **Scenario** in the toolbar above a story.
+
+- **Accounting setup**: the setup checklist panel guiding a new company from an empty chart of accounts to a finished setup, in 5 scenes.
+- **VAT setup**: a setup that leaves Accounting mid-way. Steps 1–3 are in Chart of Accounts, step 4 in Settings › Taxes, and steps 5–7 back in Accounting. While in Settings the checklist shrinks to a slim bar. 7 scenes.
+
+## Moving through a flow
+
+- Each numbered story opens on the scene before it and then plays the change into its own scene.
+- **Back** and **Next** in the story header step through the flow; the numbered chips jump to any scene. The **Got it** buttons on the guide tips also move on.
+- **Autoplay** steps through the whole flow on its own and loops. Click anything to take over.
+
+## What moves
+
+- Steps: the finished step ticks off and closes, and the next one opens with a blue glow. Finished groups fold into one line, and the progress bar fills.
+- Pages: the page slides and fades in. The menu on the left and the breadcrumb change with it.
+- Checklist: in Settings the panel collapses and the slim bar rises. After saving, the bar grows into a card that leads back, and the panel opens again in Accounting.
+- Side panel: Create New Tax slides in from the right over a dimmed page, and out again on Save.
+- Tables: rows come in one after another, new rows grow into place, and the accounts a step is about light up in blue. Guide tips appear once the page has settled.
+
+Motion is reduced for people who turn on reduced motion in their system settings.

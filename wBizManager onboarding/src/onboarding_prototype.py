@@ -610,7 +610,7 @@ body{{margin:0;background:var(--wbiz-color-surface-sunken)}}
 
 
 # ---------------------------------------------------------------- page + logic
-def markup(logo):
+def markup(logo, sb=False):
     coach_a2 = coach('a2', 'Your bank and cash accounts', 'The starter chart grouped them under <b>102100 Cash and Bank</b>. Add any others here.',
                      'Step 2 of 7', 'left', 'top:-18px;left:calc(100% + 16px)')
     coach_a3 = coach('a3', 'Set it once on the group', 'Choose <b>Current assets</b> for 102400 Prepayments and Deposits. Both accounts under it follow.',
@@ -637,20 +637,15 @@ def markup(logo):
         <p class="pl-cap">[[ cap ]]</p>
       </div>
       <div class="pl-ctrl">
-        <div class="pl-seg" role="group" aria-label="Scenario">
-          <button type="button" class="[[ segAcc ]]" onClick="[[ pickAcc ]]">Accounting setup</button>
-          <button type="button" class="[[ segVat ]]" onClick="[[ pickVat ]]">VAT setup</button>
-        </div>
-        <div class="pl-nav">
+{'' if sb else SEG}        <div class="pl-nav">
           {button("Back", size="sm", icon=chev_l, attrs='onClick="[[ prev ]]" disabled="[[ atStart ]]"')}
           <span class="pl-count">[[ countText ]]</span>
           {button("Next", "primary", "sm", icon=chev_r, attrs='onClick="[[ next ]]" disabled="[[ atEnd ]]"')}
         </div>
       </div>
     </div>
-    <ol class="pl-chips" aria-label="Scenes">
-      <sc-for list="[[ chips ]]" as="c" hint-placeholder-count="7"><li><button type="button" class="pl-chip [[ c.cls ]]" onClick="[[ c.pick ]]"><span class="pl-num">[[ c.num ]]</span><span class="pl-lab">[[ c.label ]]</span></button></li></sc-for>
-    </ol>
+    <ol class="pl-chips" aria-label="Scenes" data-chips>
+{'' if sb else CHIPS}    </ol>
   </header>
   <div class="onb-frame">
     {sidebar(logo)}
@@ -666,6 +661,15 @@ def markup(logo):
     {bar_and_card()}
   </div>
 </div>'''
+
+
+SEG = '''        <div class="pl-seg" role="group" aria-label="Scenario">
+          <button type="button" class="[[ segAcc ]]" onClick="[[ pickAcc ]]">Accounting setup</button>
+          <button type="button" class="[[ segVat ]]" onClick="[[ pickVat ]]">VAT setup</button>
+        </div>
+'''
+CHIPS = '''      <sc-for list="[[ chips ]]" as="c" hint-placeholder-count="7"><li><button type="button" class="pl-chip [[ c.cls ]]" onClick="[[ c.pick ]]"><span class="pl-num">[[ c.num ]]</span><span class="pl-lab">[[ c.label ]]</span></button></li></sc-for>
+'''
 
 
 LOGIC = '''
@@ -752,7 +756,23 @@ def page(css_url, logo_url):
 '''
 
 
-if __name__ == '__main__':
+def export_storybook(out):
+    """Writes the pieces the Storybook stories mount: frame.html, onboarding.css, scenes.json,
+    plus copies of the library stylesheet and logo."""
+    out = pathlib.Path(out)
+    out.mkdir(parents=True, exist_ok=True)
+    (out / 'frame.html').write_text(markup('__LOGO__', sb=True).replace('[[', '{{').replace(']]', '}}'))
+    (out / 'onboarding.css').write_text(css())
+    (out / 'scenes.json').write_text(json.dumps({'scenes': SCENES, 'groups': GROUPS_JS}, ensure_ascii=False, indent=1))
+    lib = pathlib.Path(__file__).parent / 'library'
+    for name in ('wbiz-library.css', 'wbizmanager-logo.png'):
+        (out / name).write_bytes((lib / name).read_bytes())
+    print('wrote', out)
+
+
+if __name__ == '__main__' and sys.argv[1:2] == ['--storybook']:
+    export_storybook(sys.argv[2])
+elif __name__ == '__main__':
     root, css_url, logo_url = pathlib.Path(sys.argv[1]), sys.argv[2], sys.argv[3]
     (root / 'project').mkdir(parents=True, exist_ok=True)
     (root / 'project' / 'Main.dc.html').write_text(page(css_url, logo_url))
