@@ -6,7 +6,7 @@ import data from './generated/scenes.json';
 import logo from './generated/wbizmanager-logo.png';
 
 const W = 1440;
-const H = 1052;
+const H = 900; // the ERP screen alone, no player header
 const HOLE = /\{\{\s*([\w.]+)\s*\}\}/g;
 const get = (o, path) => path.split('.').reduce((v, k) => (v == null ? v : v[k]), o);
 
@@ -82,25 +82,6 @@ export function mountFlow(flow, scene = 0, opts = {}) {
     }
   }
 
-  // Scene chips under the caption.
-  const chipList = root.querySelector('[data-chips]');
-  const chips = list.map((c, j) => {
-    const li = document.createElement('li');
-    const b = document.createElement('button');
-    b.type = 'button';
-    b.className = 'pl-chip';
-    b.innerHTML = '<span class="pl-num"></span><span class="pl-lab"></span>';
-    b.firstChild.textContent = String(j + 1);
-    b.lastChild.textContent = c.label;
-    b.addEventListener('click', () => {
-      stopAuto();
-      go(j);
-    });
-    li.appendChild(b);
-    chipList.appendChild(li);
-    return b;
-  });
-
   function render() {
     const v = sceneVals(flow, state.i, go);
     state.vals = v;
@@ -116,10 +97,6 @@ export function mountFlow(flow, scene = 0, opts = {}) {
       if (b.kind === 'text') b.n.nodeValue = s;
       else b.n.setAttribute(b.name, s);
     }
-    chips.forEach((c, j) => {
-      c.className = 'pl-chip ' + (j === state.i ? 'on' : j < state.i ? 'past' : '');
-      c.setAttribute('aria-current', j === state.i ? 'step' : 'false');
-    });
   }
 
   function go(i) {
@@ -138,19 +115,14 @@ export function mountFlow(flow, scene = 0, opts = {}) {
   new ResizeObserver(fit).observe(outer);
   window.addEventListener('resize', fit);
 
-  // Autoplay: a "Playing" mark in the header, one scene every few seconds, loops.
+  // Autoplay: one scene every few seconds, looping, until someone clicks in the screen.
   let timer = 0;
   function stopAuto() {
-    if (!timer) return;
     clearInterval(timer);
     timer = 0;
-    root.querySelector('.sb-auto')?.remove();
   }
   if (opts.autoplay) {
-    const mark = document.createElement('span');
-    mark.className = 'sb-auto';
-    mark.innerHTML = '<i></i>Playing. Click anything to take over.';
-    root.querySelector('.pl-eyebrow')?.append(mark);
+    root.addEventListener('pointerdown', stopAuto);
     timer = setInterval(() => {
       if (!outer.isConnected) return stopAuto();
       go(state.i === list.length - 1 ? 0 : state.i + 1);

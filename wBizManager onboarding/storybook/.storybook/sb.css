@@ -1,5 +1,2 @@
 .sb-fit{width:100%;overflow:hidden;background:var(--wbiz-color-surface-sunken)}
 .sb-fit>.proto{transform-origin:0 0}
-.sb-auto{display:inline-flex;margin-left:14px;vertical-align:middle;align-items:center;gap:6px;font-size:var(--wbiz-fontSize-xs);font-weight:600;color:var(--wbiz-color-primary)}
-.sb-auto i{width:8px;height:8px;border-radius:50%;background:var(--wbiz-color-primary);animation:sbpulse 1.4s ease-in-out infinite}
-@keyframes sbpulse{50%{opacity:.25}}

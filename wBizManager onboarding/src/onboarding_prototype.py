@@ -610,6 +610,28 @@ body{{margin:0;background:var(--wbiz-color-surface-sunken)}}
 
 
 # ---------------------------------------------------------------- page + logic
+def header():
+    chev_l, chev_r = 'chevron-left', 'chevron-right'
+    return f'''  <header class="pl-head">
+    <div class="pl-row">
+      <div class="flex min-w-0 flex-col gap-1">
+        <p class="pl-eyebrow">wBizManager onboarding · interactive prototype</p>
+        <h1 class="pl-title">[[ title ]]</h1>
+        <p class="pl-cap">[[ cap ]]</p>
+      </div>
+      <div class="pl-ctrl">
+{{SEG}}        <div class="pl-nav">
+          {button("Back", size="sm", icon=chev_l, attrs='onClick="[[ prev ]]" disabled="[[ atStart ]]"')}
+          <span class="pl-count">[[ countText ]]</span>
+          {button("Next", "primary", "sm", icon=chev_r, attrs='onClick="[[ next ]]" disabled="[[ atEnd ]]"')}
+        </div>
+      </div>
+    </div>
+    <ol class="pl-chips" aria-label="Scenes" data-chips>
+{{CHIPS}}    </ol>
+  </header>'''
+
+
 def markup(logo, sb=False):
     coach_a2 = coach('a2', 'Your bank and cash accounts', 'The starter chart grouped them under <b>102100 Cash and Bank</b>. Add any others here.',
                      'Step 2 of 7', 'left', 'top:-18px;left:calc(100% + 16px)')
@@ -628,25 +650,11 @@ def markup(logo, sb=False):
              + taxes_page()
              + mapping_page('map-vat', MAP_VAT, 'mv', coach_v6))
     chev_l, chev_r = 'chevron-left', 'chevron-right'
-    return f'''<div class="proto [[ rootCls ]]" style="width: {W}px; height: {H}px">
-  <header class="pl-head">
-    <div class="pl-row">
-      <div class="flex min-w-0 flex-col gap-1">
-        <p class="pl-eyebrow">wBizManager onboarding · interactive prototype</p>
-        <h1 class="pl-title">[[ title ]]</h1>
-        <p class="pl-cap">[[ cap ]]</p>
-      </div>
-      <div class="pl-ctrl">
-{'' if sb else SEG}        <div class="pl-nav">
-          {button("Back", size="sm", icon=chev_l, attrs='onClick="[[ prev ]]" disabled="[[ atStart ]]"')}
-          <span class="pl-count">[[ countText ]]</span>
-          {button("Next", "primary", "sm", icon=chev_r, attrs='onClick="[[ next ]]" disabled="[[ atEnd ]]"')}
-        </div>
-      </div>
-    </div>
-    <ol class="pl-chips" aria-label="Scenes" data-chips>
-{'' if sb else CHIPS}    </ol>
-  </header>
+    head = header().replace('{SEG}', '' if sb else SEG).replace('{CHIPS}', '' if sb else CHIPS)
+    if sb:  # Storybook: the screens only; scenes are picked in the sidebar
+        head = ''
+    return f'''<div class="proto [[ rootCls ]]" style="width: {W}px; height: {FRAME_H if sb else H}px">
+{head}
   <div class="onb-frame">
     {sidebar(logo)}
     <div class="flex min-w-0 flex-1 flex-col">
