@@ -106,6 +106,7 @@ small{font-size:12px;color:var(--mut);display:block}
 .hd small{display:inline;margin-left:6px}
 .lnk{border:0;background:none;color:var(--red);font-weight:600;font-size:13px;padding:6px 0;min-height:32px}
 .av{width:40px;height:40px;border-radius:20px;background:var(--chip);border:2px solid #e2e8f0;display:grid;place-items:center;font-weight:700;font-size:12px;color:#64748b;flex:none}
+.av.xl{width:52px;height:52px;border-radius:26px;font-size:15px}
 .av.lg{width:64px;height:64px;border-radius:20px;font-size:20px;color:#fff;border:0;background:linear-gradient(135deg,#e31b2d,#9b1020);box-shadow:0 8px 18px #e31b2d40}
 .sec-t{display:flex;align-items:baseline;justify-content:space-between}
 .sec-t h3{font-size:16px;font-weight:700}
@@ -163,12 +164,7 @@ small{font-size:12px;color:var(--mut);display:block}
 .fbtn .cnt{position:absolute;top:-7px;right:-7px;background:var(--red);color:#fff;font-size:11px;font-weight:700;min-width:20px;height:20px;border-radius:10px;display:grid;place-items:center;animation:pop .4s var(--spring)}
 
 /* fab */
-.fab{position:absolute;right:18px;bottom:18px;width:56px;height:56px;border-radius:50%;background:var(--red);color:#fff;border:0;display:grid;place-items:center;box-shadow:0 10px 24px #e31b2d66;z-index:6;animation:fabIn .6s .25s var(--spring) both;transition:transform .3s var(--spring)}
-.fab::before{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--red);animation:pulse 2.6s 1s infinite}
-.fab:hover{transform:rotate(90deg)}
-.fab:active{transform:scale(.88) rotate(90deg)}
-@keyframes fabIn{from{transform:scale(0) rotate(-180deg)}}
-@keyframes pulse{0%{transform:scale(1);opacity:.6}70%,100%{transform:scale(1.6);opacity:0}}
+.fab{position:absolute;right:18px;bottom:18px;width:56px;height:56px;border-radius:50%;background:var(--red);color:#fff;border:0;display:grid;place-items:center;box-shadow:0 10px 24px #e31b2d66;z-index:6}
 
 /* forms */
 .f{display:flex;flex-direction:column;gap:6px}
@@ -993,9 +989,8 @@ function advance(d,to){const from=d.stage;d.stage=to;d.upd=Date.now();log('deal_
 const A={
  back:(t)=>{const f=$('#frm');const st=f&&$('.steps',f);if(st&&st.dataset.step==='2'){setStep(f,1);return}back()},
  'close-sheet':()=>closeSheet(),
- profile:()=>openSheet(`<div class="prof"><span class="av lg">AE</span><div><b>Akinola Euba</b><small>Business development · Wragby</small></div></div>
-  <div class="opts"><button class="mrow" data-act="reset">${ic('undo',20)}Reset sample data</button><button class="mrow red" data-act="logout">${ic('logout',20)}Log out</button></div><p class="hint center">This prototype runs on sample data kept in this browser.</p>`,'Profile'),
- reset:t=>{if(t.dataset.sure){S=seed();save();closeSheet();tab('home');toast('Sample data restored','info');return}t.dataset.sure=1;t.lastChild.textContent='Tap again to reset everything';t.classList.add('red');shake(t)},
+ profile:()=>openSheet(`<div class="prof"><span class="av xl">AE</span><div><b>Akinola Euba</b><small>Business development · Wragby</small></div></div>
+  <div class="opts"><button class="mrow red" data-act="logout">${ic('logout',20)}Log out</button></div>`,'Profile'),
  logout:()=>{closeSheet();AUTH=false;try{localStorage.removeItem(AKEY)}catch(e){}stack=[{v:'login'}];show('f')},
  eye:t=>{const i=$('#f-pw');const sh=i.type==='password';i.type=sh?'text':'password';t.classList.toggle('on',sh);t.setAttribute('aria-label',sh?'Hide password':'Show password')},
  forgot:()=>openSheet(`<h3>Reset your password</h3><p class="c">Password resets are handled by your wCRM administrator. Ask them to send you a reset link.</p><button class="btn" data-act="close-sheet">Got it</button>`,'Reset password'),
@@ -1077,7 +1072,7 @@ app.addEventListener('click',e=>{
  if(t.dataset.tab){closeSheet(true);const v=t.dataset.tab;if(t.classList.contains('nv')&&stack.length===1&&stack[0].v===v){$('.body',view.lastElementChild)?.scrollTo({top:0,behavior:'smooth'});return}tab(v);return}
  if(t.dataset.go){e.preventDefault();const p={};if(t.dataset.id)p.id=t.dataset.id;go(t.dataset.go,p)}});
 app.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('[role=button]')){e.preventDefault();e.target.click()}if(e.key==='Escape'&&$('.sheet',layer))closeSheet()});
-app.addEventListener('pointerdown',e=>{const b=e.target.closest('.btn,.chip,.fab,.qa button');if(!b||RM)return;const r=b.getBoundingClientRect(),s=document.createElement('span');s.className='rip';s.style.left=e.clientX-r.left+'px';s.style.top=e.clientY-r.top+'px';if(getComputedStyle(b).position==='static')b.style.position='relative';b.style.overflow='hidden';b.append(s);setTimeout(()=>s.remove(),650)});
+app.addEventListener('pointerdown',e=>{const b=e.target.closest('.btn,.chip,.qa button');if(!b||RM)return;const r=b.getBoundingClientRect(),s=document.createElement('span');s.className='rip';s.style.left=e.clientX-r.left+'px';s.style.top=e.clientY-r.top+'px';if(getComputedStyle(b).position==='static')b.style.position='relative';b.style.overflow='hidden';b.append(s);setTimeout(()=>s.remove(),650)});
 app.addEventListener('input',e=>{const t=e.target;t.closest('.f')?.classList.remove('err');
  if(t.dataset.q){UI[t.dataset.q].q=t.value;relist();return}
  if(t.id==='sq'){const q=t.value.toLowerCase();$$('.sheet .pick .opt').forEach(o=>o.hidden=!o.dataset.n.includes(q));return}

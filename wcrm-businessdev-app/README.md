@@ -25,6 +25,6 @@ Budget, Reports, Settings (users, pipelines, stage templates, categories and oth
 
 ## Notes
 
-- Data is sample data stored in the browser's `localStorage` under `wcrm-bd-v1`. Use **Settings → Reset sample data** to start over.
+- Data is sample data stored in the browser's `localStorage` under `wcrm-bd-v1`. To start over, clear that key (or the site data) in the browser.
 - Amounts are in naira (₦).
 - All animations switch off when the device's reduced-motion setting is on.
