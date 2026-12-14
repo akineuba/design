@@ -8,7 +8,7 @@ Open `index.html` in a browser. It's self-contained: logo, icons and script are 
 
 | Area | What you can do |
 |---|---|
-| Splash and sign in | Animated splash, then sign in (any email and password work). "Keep me logged in" skips sign-in on the next visit. |
+| Splash and sign in | Animated splash, then sign in (any email and password work). "Keep me logged in" skips sign-in on the next visit. A sun/moon button switches between light and dark theme. |
 | Home | KPIs that count up (total deals, contacts, won deals, pipeline value), a deal status donut, tasks due with quick-complete, and recent activity |
 | Companies | Search, filter by industry and type, All / My companies / Unassigned tabs, create (2-step form), view, edit |
 | Contacts | Search, filter by owner or company, create, view, edit, and link or re-link a contact to a company |
@@ -17,14 +17,16 @@ Open `index.html` in a browser. It's self-contained: logo, icons and script are 
 | Move and close deals | Stage tracker, Move stage sheet, one-tap Next on the board, Close as won (with a celebration) or lost (with a reason), Reopen |
 | Tasks | Create with start and due dates and an assignee, change status, mark complete (with confirmation and undo), edit, delete |
 | Notes | Call, Meeting or General notes with takeaways and next steps, linked to a company, contact and deal, with an optional follow-up task |
+| Settings | Account details (name, email, phone, job title, department) that you can edit, app theme (Light, Dark or System, which follows the device), and Log out. Open it from the gear icon in the header. |
 | Activity history | Timeline grouped by day (All / Notes / Tasks / Updates), search, filter by company and period. Every create, move, close and link is logged automatically. |
 
 ## What was left out
 
-Budget, Reports, Settings (users, pipelines, stage templates, categories and other lists), birthdays, the Microsoft 365 connection, the email tab and task reassignment.
+Budget, Reports, admin settings (users, pipelines, stage templates, categories and other lists), birthdays, the Microsoft 365 connection, the email tab and task reassignment.
 
 ## Notes
 
 - Data is sample data stored in the browser's `localStorage` under `wcrm-bd-v1`. To start over, clear that key (or the site data) in the browser.
+- The theme choice is stored under `wcrm-bd-theme`. Switching theme plays a circular reveal from the button you tapped.
 - Amounts are in naira (₦).
 - All animations switch off when the device's reduced-motion setting is on.
