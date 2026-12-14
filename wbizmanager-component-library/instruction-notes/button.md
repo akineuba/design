@@ -3,7 +3,7 @@ Buttons start an action: save, create, export, open a panel or modal. If it only
 
 ## Placement
 - Table toolbars: secondary actions first, **Add New (primary) last on the right**.
-- Panels, modals and popups: footer, right-aligned, **Cancel (outline) then the primary action**.
+- Panels, modals and popups: footer, right-aligned, **Cancel (red, `destructive`) then the primary action**.
 - Page-level actions sit in the `PageHeader`, right side; don't repeat a toolbar's Add New there.
 
 ## Choosing a variant
@@ -11,7 +11,7 @@ Buttons start an action: save, create, export, open a panel or modal. If it only
 |---|---|
 | `primary` | The main action of the page, panel or popup (Add New, Save, Apply, Publish). **One per area.** |
 | `secondary` | Supporting actions next to a primary (Export, Bulk Upload, Import, Settings). |
-| `outline` | **Cancel** in side panels, modals and popups. White with a blue border and blue label. |
+| `outline` | Secondary emphasis: white with a blue border and blue label. **Not for Cancel.** |
 | `tertiary` | Low-emphasis actions inside content (Reset, Clear). |
 | `destructive` | Deletes or clears data. Always confirm in a centred `Modal` first. |
 

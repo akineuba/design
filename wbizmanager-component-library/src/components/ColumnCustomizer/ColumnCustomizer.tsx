@@ -35,7 +35,7 @@ const toggle = (list: string[], key: string) => (list.includes(key) ? list.filte
 /**
  * The popup content. Figma: Edit Column (Trial balance 896:17474, Opening balance 5288:29266):
  * 354px white panel, 8px radius, 24px padding, "Visible Column" and "More Options" in Inter 20,
- * 20px checkboxes with Inter 14 labels, Cancel (outline) and Apply (primary) on the right.
+ * 20px checkboxes with Inter 14 labels, Cancel (destructive, red) and Apply (primary) on the right.
  * Changes are a draft until Apply; at least one column stays visible.
  */
 export function ColumnCustomizerPanel({
@@ -86,7 +86,7 @@ export function ColumnCustomizerPanel({
         </fieldset>
       )}
       <div className="flex justify-end gap-5">
-        <Button variant="outline" leadingIcon={<CloseCircleIcon />} onClick={() => { setDraft(value); onCancel(); }}>Cancel</Button>
+        <Button variant="destructive" leadingIcon={<CloseCircleIcon />} onClick={() => { setDraft(value); onCancel(); }}>Cancel</Button>
         <Button leadingIcon={<TickCircleIcon />} onClick={() => onApply(draft)}>Apply</Button>
       </div>
     </div>

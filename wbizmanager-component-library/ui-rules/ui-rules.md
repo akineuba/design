@@ -24,7 +24,7 @@ improvements that still need to be vetted.
 
 ### Buttons and actions
 11. **One primary button per area** (page header, toolbar, panel, modal).
-12. **Footers are right-aligned: Cancel (outline, close-circle icon) then the primary action** (tick-circle icon for Save / Apply).
+12. **Footers are right-aligned: Cancel (destructive: red border and label, close-circle icon) then the primary action** (tick-circle icon for Save / Apply). Close and Discard use the same red button. In a confirmation whose main action is already red (Delete, Void, Discard invoice), the dismiss button (Cancel, Keep editing) is `secondary`, so only one button is red.
 13. **Add New is the last button on the right** of a table toolbar.
 14. **Row actions live in the ⋮ menu** at the end of the row, in this order: View, Edit, Delete, then related actions. Colours by meaning: View grey, Edit amber, Delete red, navigation blue, money-in green.
 
@@ -86,7 +86,7 @@ These are suggestions from building the library. They are **not rules yet**. Acc
 - **B10. Unsaved-changes guard.** Panels with edits ask "Discard changes?" before closing (not drawn in Figma).
 - **B11. Remember table settings per user.** Visible columns, sort, page size and List / Card view persist between visits.
 - **B12. Empty states with a next step.** Each empty table explains what belongs there and shows the Add New action.
-- **B13. Modal Cancel style.** The Tax Deduction modal's grey filled Cancel looks disabled; use the outline Cancel from the side panels everywhere (the code already does).
+- **B13. Modal Cancel style.** The Tax Deduction modal's grey filled Cancel looks disabled; use the red (destructive) Cancel everywhere (the code already does).
 - **B14. Lone radio buttons.** "Mark as Contra" is a single radio that can't be turned off; use a checkbox (the code already does).
 - **B15. Block impossible totals.** The old Payroll Generation screen shows runs with negative net pay (₦-17,500) and ₦0 gross. Proposal: generation refuses runs whose net pay would be negative and lists the employees causing it.
 - **B16. Status filter tabs vs rule 17.** The old payroll screen used tabs (All, Generated, HR Approved…) to filter by status. The redesign moves them into Filters (rule 19); a "quick status" chip row above the table could be added if users miss one-click filtering.

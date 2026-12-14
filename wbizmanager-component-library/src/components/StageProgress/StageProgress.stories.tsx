@@ -72,7 +72,7 @@ export const Interactive: Story = {
         footer={
           done ? <StatusPill tone="success">Posted</StatusPill> : (
             <>
-              <Button variant="outline" leadingIcon={<CloseCircleIcon />} disabled={i < 2} onClick={() => { setRejected(current.id); setI(1); }}>Reject</Button>
+              <Button variant="destructive" leadingIcon={<CloseCircleIcon />} disabled={i < 2} onClick={() => { setRejected(current.id); setI(1); }}>Reject</Button>
               <Button leadingIcon={<TickCircleIcon />} onClick={() => { setRejected(null); setI(i + 1); }}>
                 {i < 2 ? 'Submit' : i === approval.length - 2 ? 'Approve & Post' : 'Approve'}
               </Button>

@@ -111,7 +111,7 @@ Families: `font-sans` (Inter: controls, labels, sidebar, top bar) and `font-data
 ### Spacing, size, radius, shadow
 - Spacing (`p-*`, `gap-*`, `m-*`): `0.5`=2, `1`=4, `1.5`=6, `2`=8, `2.5`=10, `3`=12, `3.5`=14, `4`=16, `5`=20, `6`=24, `7.5`=30, `8`=32, `10`=40, `12`=48 px.
 - Controls: `control-xs` 32 (toolbar search, Filters, page buttons), `control-sm` 34, `control-md` 40 (default), `control-lg` 46. Icons: `icon` 20, `icon-sm` 16, `icon-xs` 14.
-- Layout: `nav-rail` 60, `nav-rail-item` 48, `nav-panel` 184, `nav-row` 28 (NavMenu rail and panel, derived from the reference images), `sidebar` 200 and `sidebar-collapsed` 72 (old single-column menu, unused), `topbar` 64, `nav-item` 44, `nav-subitem` 40, `nav-leaf` 36, `tile` 44, `icon-md` 18, `tab` 35, `row` 44, `row-head` 44, `row-comfortable` 54, `dialog` 515, `menu` 240, `field` 320 (derived), `filter-field` 235.
+- Layout: `nav-rail` 60, `nav-rail-item` 48, `nav-panel` 184, `nav-row` 28 (NavMenu rail and panel, derived from the reference images), `sidebar` 200 and `sidebar-collapsed` 72 (old single-column menu, unused), `topbar` 52 (compact), `control-2xs` 28 (Button xs, top bar controls), `nav-item` 44, `nav-subitem` 40, `nav-leaf` 36, `tile` 44, `icon-md` 18, `tab` 35, `row` 44, `row-head` 44, `row-comfortable` 54, `dialog` 515, `menu` 240, `field` 320 (derived), `filter-field` 235.
 - Tables and panels: `search` 203, `page-btn` 30, `checkbox` 20, `radio` 16, `avatar-sm` 28, `action-menu` 138, `columns-popup` 354, `filter-control` 161, `panel-sm` 435, `panel-md` 541, `panel-lg` 562, `switch-sm-w`/`-h` 34×20, `knob-sm` 16.
 - Radius: `rounded-xs` 2, `-sm` 4, `-md` 6 (pills), `-lg` 8 (**default**: buttons, inputs, menus, modal), `-xl` 10 (cards, table card, sidebar items), `-panel` 12 (form accordion), `-2xl` 16, `-3xl` 20 (segmented pill), `-full`.
 - Shadow: `shadow-xs` (buttons), `shadow-md` (menus, popovers), `shadow-knob` (switch), `shadow-dialog`, `shadow-focus`, `shadow-focus-error` (last three derived).
@@ -124,7 +124,7 @@ All live in `src/components/<Name>/` with stories. Figma node IDs are in each st
 
 | Component | Figma source | Key props / states |
 |---|---|---|
-| `Button` | `_Button base` frames (accounting) | `variant`: primary, secondary, outline (Cancel in panels; blue border and label), tertiary, destructive · `size`: sm, md, lg · `disabled`, `loading`, icons, `iconOnly`, `fullWidth` |
+| `Button` | `_Button base` frames (accounting) | `variant`: primary, secondary, outline (blue border and label; not for Cancel), tertiary, destructive (also Cancel / Close / Discard: red border and label) · `size`: sm, md, lg · `disabled`, `loading`, icons, `iconOnly`, `fullWidth` |
 | `Input` | Journal fields `6309:33026` (accounting) | `size` · `label`, `hint`, `error`, `success`, `required`, `disabled`, `readOnly`, `loading`, icons |
 | `Select` | dropdown-inner `7092:1508` (new features); open menu `5184:46439` (accounting) | menu is positioned against the viewport (works inside scrolling tables, cards and panels); **searchable by default**; `menuAction` ("Add New" → centred quick-add `Modal`, receives the search text); `options`, `value`/`defaultValue`, `placeholder`, `required`, `error`, `hint`, `disabled`, `size` |
 | `FilterDropdown` + `FilterField` | "Filters" on Customers `191:3274`; panel `7099:7787` | list pages · closed / open / `activeCount`, `onApply`, `onReset` |
@@ -165,7 +165,7 @@ Known inconsistencies in the Figma screens, normalised in code (tell design if a
 - Two type families: Inter for controls and navigation, Roboto for tables, tabs, breadcrumb and page titles. Some older screens use Segoe UI.
 - Field heights differ: 40px on accounting, 37px on new features. Inputs and selects use 40px (`control-md`).
 - Off-grid values (5, 15, 18px gaps, fractional sizes) snap to the nearest token. Field borders appear as #D0D5DD and #D1D5DB; code uses `line`.
-- The modal's Cancel button is grey-filled in Figma and looks like a disabled button; code uses `secondary` there and `outline` in side panels.
+- The modal's Cancel button is grey-filled in Figma and looks like a disabled button; code uses the red `destructive` Cancel in modals, side panels and pages (`secondary` only beside a red main action).
 - "Mark as Contra" on New Account is a lone radio in Figma; code uses a checkbox, since a lone radio can't be turned off.
 - Side-panel footers stay pinned to the bottom of the panel; in Figma they follow the last section.
 - The supplied sidebar reference shows some pages as collapsed groups (Inventory Reports, Requisitions, Employee Records, Onboarding, Attendance, Performance, Payroll). Their sub-pages aren't visible, so they are single pages in `src/sample-screens/navigation.tsx` for now. One Purchases label was unreadable and is listed as "RFQs".

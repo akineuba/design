@@ -109,7 +109,7 @@ export const AddNewWithoutLeaving: Story = {
           description="Only the essentials. Add the rest from Sales › Customers later."
           footer={
             <>
-              <Button variant="outline" leadingIcon={<CloseCircleIcon />} onClick={() => setDraft(null)}>Cancel</Button>
+              <Button variant="destructive" leadingIcon={<CloseCircleIcon />} onClick={() => setDraft(null)}>Cancel</Button>
               <Button leadingIcon={<TickCircleIcon />} onClick={save} disabled={!draft?.trim()}>Save</Button>
             </>
           }

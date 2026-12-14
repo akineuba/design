@@ -10,7 +10,7 @@ const widths: Record<SidePanelSize, string> = { sm: 'w-panel-sm', md: 'w-panel-m
 export interface SidePanelContentProps extends Omit<HTMLAttributes<HTMLDivElement>, 'title'> {
   title: ReactNode;
   description?: ReactNode;
-  /** Action row at the bottom right. Figma: Cancel (outline) then Save / Publish / Edit (primary). */
+  /** Action row at the bottom right. Cancel (destructive, red) then Save / Publish / Edit (primary). */
   footer?: ReactNode;
   /** sm 435px (New Account, Tax, Budget), md 541px (Customer, Project), lg 562px (Vendor, Employee). */
   size?: SidePanelSize;

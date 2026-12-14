@@ -18,4 +18,4 @@ A short, focused task that must be finished or cancelled before going on:
 ## Content
 - Title states the task or question: "New Salutation", "Clear all lines?".
 - Confirmations say what will happen and whether it can be undone. The destructive button names the action ("Clear all lines"), not "OK".
-- Footer, right-aligned: Cancel (outline or secondary) then the primary or destructive action.
+- Footer, right-aligned: Cancel (red, `destructive`) then the primary action. When the main action is itself destructive (Delete, Void), make the dismiss button `secondary` so only one button is red.

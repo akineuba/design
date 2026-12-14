@@ -117,6 +117,7 @@
   --wbiz-size-control-lg: 46px;
   --wbiz-size-icon: 20px;
   --wbiz-size-field: 320px; /* derived: not in Figma */
+  --wbiz-size-control-2xs: 28px; /* derived: not in Figma */
   --wbiz-size-control-xs: 32px;
   --wbiz-size-icon-sm: 16px;
   --wbiz-size-icon-xs: 14px;
@@ -129,7 +130,7 @@
   --wbiz-size-row-head: 44px;
   --wbiz-size-nav-item: 44px;
   --wbiz-size-nav-subitem: 40px;
-  --wbiz-size-topbar: 64px;
+  --wbiz-size-topbar: 52px; /* derived: not in Figma */
   --wbiz-size-sidebar: 200px;
   --wbiz-size-sidebar-collapsed: 72px; /* derived: not in Figma */
   --wbiz-size-dialog: 515px;
@@ -169,7 +170,7 @@
   --wbiz-size-nav-rail-item: 48px; /* derived: not in Figma */
   --wbiz-size-notifications-panel: 384px; /* derived: not in Figma */
   --wbiz-size-notifications-list: 420px; /* derived: not in Figma */
-  --wbiz-size-avatar-topbar: 32px; /* derived: not in Figma */
+  --wbiz-size-avatar-topbar: 28px; /* derived: not in Figma */
   --wbiz-size-user-menu: 288px; /* derived: not in Figma */
   --wbiz-size-nav-panel: 184px; /* derived: not in Figma */
   --wbiz-size-nav-row: 28px; /* derived: not in Figma */

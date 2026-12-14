@@ -46,7 +46,7 @@ export const WithCloseButtonAndDescription: Story = {
   args: { title: 'New Customer', description: 'Customers appear on invoices and receive payments.', onClose: () => {} },
 };
 export const Saving: Story = {
-  args: { footer: <><Button variant="outline" disabled>Cancel</Button><Button loading>Saving</Button></> },
+  args: { footer: <><Button variant="destructive" disabled>Cancel</Button><Button loading>Saving</Button></> },
 };
 
 /** Opens over the page from an "Add New" button; Escape, the backdrop and Cancel close it. */

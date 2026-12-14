@@ -4,7 +4,7 @@ import { Modal, ModalPanel } from './Modal';
 import { Button } from '../Button';
 import { Select } from '../Select';
 import { Input } from '../Input';
-import { AddCircleIcon, MinusCircleIcon, TickCircleIcon } from '../../icons';
+import { AddCircleIcon, CloseCircleIcon, MinusCircleIcon, TickCircleIcon } from '../../icons';
 import { FIGMA } from '../../sample-screens/demo-data';
 
 const TaxRows = ({ rows = 1 }: { rows?: number }) => (
@@ -30,7 +30,7 @@ const TaxRows = ({ rows = 1 }: { rows?: number }) => (
 
 const Footer = ({ onCancel }: { onCancel?: () => void }) => (
   <>
-    <Button variant="secondary" size="lg" onClick={onCancel}>Cancel</Button>
+    <Button variant="destructive" size="lg" leadingIcon={<CloseCircleIcon />} onClick={onCancel}>Cancel</Button>
     <Button size="lg" leadingIcon={<TickCircleIcon />}>Save</Button>
   </>
 );

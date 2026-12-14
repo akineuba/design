@@ -11,7 +11,7 @@ const meta = {
   args: { children: 'Create New', onClick: fn() },
   argTypes: {
     variant: { control: 'inline-radio', options: ['primary', 'secondary', 'outline', 'tertiary', 'destructive'] },
-    size: { control: 'inline-radio', options: ['sm', 'md', 'lg'] },
+    size: { control: 'inline-radio', options: ['xs', 'sm', 'md', 'lg'] },
     leadingIcon: { control: false },
     trailingIcon: { control: false },
   },
@@ -41,7 +41,7 @@ export const Secondary: Story = {
 
 /** Cancel button in side panels and the customise columns popup. Pair it with the primary action. */
 export const Outline: Story = {
-  args: { variant: 'outline', children: 'Cancel', leadingIcon: <CloseCircleIcon /> },
+  args: { variant: 'destructive', children: 'Cancel', leadingIcon: <CloseCircleIcon /> },
   parameters: { design: { url: FIGMA + '209-4142' } },
 };
 
@@ -71,6 +71,7 @@ export const IconOnly: Story = {
 export const Sizes: Story = {
   render: (args) => (
     <div className="flex items-center gap-3">
+      <Button {...args} size="xs">Extra small</Button>
       <Button {...args} size="sm">Small</Button>
       <Button {...args} size="md">Medium</Button>
       <Button {...args} size="lg">Large</Button>

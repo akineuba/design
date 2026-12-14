@@ -14,10 +14,10 @@ export type PanelMode = 'create' | 'edit' | 'view';
 
 const grid3 = 'grid grid-cols-6 gap-4';
 
-/** Cancel (outline) + primary action, as on every Figma panel. */
+/** Cancel (destructive, red) + primary action. */
 export const PanelFooter = ({ mode = 'create', onCancel, onSubmit, submitLabel }: { mode?: PanelMode; onCancel?: () => void; onSubmit?: () => void; submitLabel?: string }) => (
   <>
-    <Button variant="outline" leadingIcon={<CloseCircleIcon />} onClick={onCancel}>Cancel</Button>
+    <Button variant="destructive" leadingIcon={<CloseCircleIcon />} onClick={onCancel}>Cancel</Button>
     {mode === 'view'
       ? <Button leadingIcon={<PenIcon />} onClick={onSubmit}>{submitLabel ?? 'Edit'}</Button>
       : <Button leadingIcon={<TickCircleIcon />} onClick={onSubmit}>{submitLabel ?? 'Save'}</Button>}
@@ -122,7 +122,7 @@ export function AccountForm({ mode = 'create' }: { mode?: PanelMode }) {
 
 export const AccountFooter = ({ onCancel }: { onCancel?: () => void }) => (
   <>
-    <Button variant="outline" leadingIcon={<CloseCircleIcon />} onClick={onCancel}>Cancel</Button>
+    <Button variant="destructive" leadingIcon={<CloseCircleIcon />} onClick={onCancel}>Cancel</Button>
     <Button trailingIcon={<ChevronRightIcon />}>Publish</Button>
   </>
 );

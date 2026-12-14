@@ -16,7 +16,7 @@ import {
 } from '../components/Table';
 import { Tabs } from '../components/Tabs';
 import {
-  BanknoteIcon, BlockIcon, ChevronRightIcon, CloseCircleIcon, ExportIcon, EyeIcon, PlusIcon,
+  BanknoteIcon, BlockIcon, ChevronRightIcon, ExportIcon, EyeIcon, PlusIcon,
   HelpIcon, TickCircleIcon, TransferIcon, TrendUpIcon, UsersIcon, WalletIcon,
 } from '../icons';
 import { naira, payrollRuns, payrollStages, statusMeta, statusOrder, type PayrollRun, type RunStatus } from './payroll-data';
@@ -212,7 +212,7 @@ function PayrollRunsPage() {
         description="The run is cancelled and can't be approved or paid. Generate a new run to replace it. This can't be undone."
         footer={
           <>
-            <Button variant="outline" leadingIcon={<CloseCircleIcon />} onClick={() => setVoiding(null)}>Cancel</Button>
+            <Button variant="secondary" onClick={() => setVoiding(null)}>Cancel</Button>
             <Button variant="destructive" leadingIcon={<BlockIcon />} onClick={() => { if (voiding) update(voiding.id, 'voided'); setVoiding(null); }}>Void payroll</Button>
           </>
         }

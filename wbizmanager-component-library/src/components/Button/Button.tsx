@@ -3,13 +3,14 @@ import { cx } from '../../utils/cx';
 import { Spinner } from '../Spinner';
 
 export type ButtonVariant = 'primary' | 'secondary' | 'outline' | 'tertiary' | 'destructive';
-export type ButtonSize = 'sm' | 'md' | 'lg';
+export type ButtonSize = 'xs' | 'sm' | 'md' | 'lg';
 
 export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
-  /** Visual style. Figma: Button 9 (primary), Button 5 (secondary), Button 04 (tertiary), Button 6 (destructive),
-   * Button 5 in side panels (outline: the Cancel button, restyled blue by design: primary border and label). */
+  /** Visual style. Figma: Button 9 (primary), Button 5 (secondary), Button 04 (tertiary), Button 6 (destructive: also Cancel, Close and Discard in panels, modals and pages),
+   * outline (blue border and label) for secondary emphasis. Cancel / Close / Discard use destructive: white with a red border
+   * and label. */
   variant?: ButtonVariant;
-  /** Height: sm 34px, md 40px (default in Figma), lg 46px. */
+  /** Height: xs 28px (compact bars, 13px label, 16px icons), sm 34px, md 40px (default in Figma), lg 46px. */
   size?: ButtonSize;
   /** Shows a spinner, sets aria-busy and blocks clicks while keeping the label visible. */
   loading?: boolean;
@@ -24,15 +25,16 @@ export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 }
 
 const base =
-  'relative inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-lg border ' +
-  'font-sans text-sm font-medium transition-colors duration-150 ' +
+  'relative inline-flex shrink-0 items-center justify-center whitespace-nowrap rounded-lg border ' +
+  'font-sans font-medium transition-colors duration-150 ' +
   'focus-visible:outline-hidden focus-visible:shadow-focus ' +
   'disabled:cursor-not-allowed aria-busy:cursor-wait';
 
-const sizes: Record<ButtonSize, { box: string; square: string }> = {
-  sm: { box: 'h-control-sm px-3', square: 'size-control-sm' },
-  md: { box: 'h-control-md px-4 py-2.5', square: 'size-control-md' },
-  lg: { box: 'h-control-lg px-5 py-2.5', square: 'size-control-lg' },
+const sizes: Record<ButtonSize, { box: string; square: string; text: string; icon: string }> = {
+  xs: { box: 'h-control-2xs px-2.5', square: 'size-control-2xs', text: 'gap-1.5 text-13', icon: 'size-icon-sm' },
+  sm: { box: 'h-control-sm px-3', square: 'size-control-sm', text: 'gap-2 text-sm', icon: 'size-icon' },
+  md: { box: 'h-control-md px-4 py-2.5', square: 'size-control-md', text: 'gap-2 text-sm', icon: 'size-icon' },
+  lg: { box: 'h-control-lg px-5 py-2.5', square: 'size-control-lg', text: 'gap-2 text-sm', icon: 'size-icon' },
 };
 
 const variants: Record<ButtonVariant, string> = {
@@ -85,6 +87,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
       className={cx(
         base,
         iconOnly ? sizes[size].square : sizes[size].box,
+        sizes[size].text,
         disabled ? disabledStyles[variant] : variants[variant],
         loading && 'pointer-events-none',
         fullWidth && 'w-full',
@@ -92,14 +95,14 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
       )}
       {...rest}
     >
-      {loading ? <Spinner /> : leadingIcon && <span className="inline-flex size-icon shrink-0 items-center justify-center" aria-hidden>{leadingIcon}</span>}
+      {loading ? <Spinner /> : leadingIcon && <span className={cx('inline-flex shrink-0 items-center justify-center', sizes[size].icon)} aria-hidden>{leadingIcon}</span>}
       {iconOnly ? (
-        loading ? null : <span className="inline-flex size-icon shrink-0 items-center justify-center" aria-hidden>{children}</span>
+        loading ? null : <span className={cx('inline-flex shrink-0 items-center justify-center', sizes[size].icon)} aria-hidden>{children}</span>
       ) : (
         children
       )}
       {!iconOnly && trailingIcon && !loading && (
-        <span className="inline-flex size-icon shrink-0 items-center justify-center" aria-hidden>{trailingIcon}</span>
+        <span className={cx('inline-flex shrink-0 items-center justify-center', sizes[size].icon)} aria-hidden>{trailingIcon}</span>
       )}
     </button>
   );

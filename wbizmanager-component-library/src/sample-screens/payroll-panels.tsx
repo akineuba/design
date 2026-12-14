@@ -52,12 +52,12 @@ export function RunPanel({ run, onClose, onAdvance, onSendBack }: { run: Payroll
       footer={
         meta.next ? (
           <>
-            <Button variant="outline" leadingIcon={<CloseCircleIcon />} onClick={onClose}>Cancel</Button>
+            <Button variant="destructive" leadingIcon={<CloseCircleIcon />} onClick={onClose}>Cancel</Button>
             {run.status !== 'generated' && <Button variant="secondary" onClick={() => onSendBack(run)}>Send back</Button>}
             <Button leadingIcon={<TickCircleIcon />} onClick={() => onAdvance(run)}>{meta.next}</Button>
           </>
         ) : (
-          <Button variant="outline" leadingIcon={<CloseCircleIcon />} onClick={onClose}>Close</Button>
+          <Button variant="destructive" leadingIcon={<CloseCircleIcon />} onClick={onClose}>Close</Button>
         )
       }
     >
@@ -124,7 +124,7 @@ export function GeneratePanel({ open, onClose, onGenerate }: { open: boolean; on
         description="Creates a run for the chosen period. It then goes through HR, Audit, MD and Accounts approval before payment."
         footer={
           <>
-            <Button variant="outline" leadingIcon={<CloseCircleIcon />} onClick={onClose} disabled={busy}>Cancel</Button>
+            <Button variant="destructive" leadingIcon={<CloseCircleIcon />} onClick={onClose} disabled={busy}>Cancel</Button>
             <Button leadingIcon={<TickCircleIcon />} onClick={submit} loading={busy} disabled={!template || !month}>Generate</Button>
           </>
         }
@@ -157,7 +157,7 @@ export function GeneratePanel({ open, onClose, onGenerate }: { open: boolean; on
         description="Name it now; set up salary items from Payroll › Salary Setup."
         footer={
           <>
-            <Button variant="outline" leadingIcon={<CloseCircleIcon />} onClick={() => setQuickAdd(null)}>Cancel</Button>
+            <Button variant="destructive" leadingIcon={<CloseCircleIcon />} onClick={() => setQuickAdd(null)}>Cancel</Button>
             <Button
               leadingIcon={<TickCircleIcon />}
               disabled={!quickAdd?.trim()}

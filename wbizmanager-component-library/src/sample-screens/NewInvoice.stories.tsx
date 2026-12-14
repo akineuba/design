@@ -83,7 +83,7 @@ function QuickAdd({ title, description, nameLabel, initial, extra, onSave, onClo
       description={description}
       footer={
         <>
-          <Button variant="outline" leadingIcon={<CloseCircleIcon />} onClick={onClose}>Cancel</Button>
+          <Button variant="destructive" leadingIcon={<CloseCircleIcon />} onClick={onClose}>Cancel</Button>
           <Button leadingIcon={<TickCircleIcon />} disabled={!name.trim()} onClick={() => onSave(name.trim())}>Save</Button>
         </>
       }
@@ -534,7 +534,7 @@ function NewInvoicePage({ filled = false, currency: startCurrency = 'NGN' }: Inv
 
           {/* Sticky action bar ------------------------------------------------------------------ */}
           <div className="sticky -bottom-8 z-10 -mx-8 -mb-8 flex flex-wrap items-center justify-between gap-3 border-t border-line-subtle bg-surface px-8 py-4">
-            <Button variant="outline" leadingIcon={<CloseCircleIcon />} onClick={() => (touched ? setConfirm('discard') : setStatus('discarded'))}>Discard</Button>
+            <Button variant="destructive" leadingIcon={<CloseCircleIcon />} onClick={() => (touched ? setConfirm('discard') : setStatus('discarded'))}>Discard</Button>
                 <div className="flex flex-wrap items-center gap-3">
                   <span className="mr-2 font-sans text-sm text-fg-muted">Balance due <strong className="text-fg-ink">{money(totals.total, currency)}</strong></span>
                   <Button variant="secondary" leadingIcon={<SaveIcon />} onClick={() => { setStatus('saved'); setTouched(false); }}>Save draft</Button>
@@ -591,7 +591,7 @@ function NewInvoicePage({ filled = false, currency: startCurrency = 'NGN' }: Inv
         title={confirm === 'clear' ? 'Clear all lines?' : 'Discard this invoice?'}
         description={confirm === 'clear' ? `This removes all ${realLines.length} lines. You can add them again.` : 'Everything you entered is lost. This can’t be undone.'}
         footer={<>
-          <Button variant="outline" leadingIcon={<CloseCircleIcon />} onClick={() => setConfirm(null)}>{confirm === 'clear' ? 'Keep lines' : 'Keep editing'}</Button>
+          <Button variant="secondary" onClick={() => setConfirm(null)}>{confirm === 'clear' ? 'Keep lines' : 'Keep editing'}</Button>
           <Button variant="destructive" leadingIcon={<TrashIcon />} onClick={() => { if (confirm === 'clear') { setLines([blankLine()]); touch(); } else { reset(); setStatus('discarded'); } setConfirm(null); }}>
             {confirm === 'clear' ? 'Clear all lines' : 'Discard invoice'}
           </Button>
@@ -604,7 +604,7 @@ function NewInvoicePage({ filled = false, currency: startCurrency = 'NGN' }: Inv
         title={locked ? `Invoice ${INVOICE_NO}` : 'Preview'}
         description={locked ? undefined : 'This is how the customer will see the invoice. Nothing is sent until you issue it.'}
         footer={<>
-          <Button variant="outline" leadingIcon={<CloseCircleIcon />} onClick={() => setPreview(false)}>Close</Button>
+          <Button variant="destructive" leadingIcon={<CloseCircleIcon />} onClick={() => setPreview(false)}>Close</Button>
           <Button variant="secondary" leadingIcon={<DownloadIcon />}>Download PDF</Button>
           {!locked && <Button leadingIcon={<SendIcon />} onClick={issue}>Issue Invoice</Button>}
         </>}
@@ -643,7 +643,7 @@ function BulkAdd({ catalog, onAdd, onClose }: { catalog: CatalogItem[]; onAdd: (
       title="Add multiple items"
       description="Tick the products and services to add. Each becomes a line with quantity 1."
       footer={<>
-        <Button variant="outline" leadingIcon={<CloseCircleIcon />} onClick={onClose}>Cancel</Button>
+        <Button variant="destructive" leadingIcon={<CloseCircleIcon />} onClick={onClose}>Cancel</Button>
         <Button leadingIcon={<PlusIcon />} disabled={!picked.length} onClick={() => onAdd(catalog.filter((c) => picked.includes(c.value)))}>
           {picked.length ? `Add ${picked.length} item${picked.length === 1 ? '' : 's'}` : 'Add items'}
         </Button>
