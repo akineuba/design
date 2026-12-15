@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "gen": "python3 ../src/onboarding_prototype.py --storybook src/generated",
+    "gen": "python3 ../src/onboarding_prototype.py --storybook src/generated && python3 ../src/more_flows.py --storybook src/generated",
     "storybook": "npm run gen && storybook dev -p 6006",
     "build": "npm run gen && storybook build -o storybook-static --disable-telemetry && node scripts/postbuild.mjs"
   },

@@ -1,0 +1,391 @@
+{
+ "inv": {
+  "id": "inv",
+  "steps": [
+   {
+    "id": "up",
+    "title": "Upload your item list",
+    "group": "items"
+   },
+   {
+    "id": "map",
+    "title": "Match your columns",
+    "group": "items"
+   },
+   {
+    "id": "fix",
+    "title": "Fix the rows that need attention",
+    "group": "items"
+   },
+   {
+    "id": "imp",
+    "title": "Import your items",
+    "group": "items"
+   },
+   {
+    "id": "stock",
+    "title": "Check your stock levels",
+    "group": "check"
+   }
+  ],
+  "groups": [
+   {
+    "id": "items",
+    "label": "Bring in your items"
+   },
+   {
+    "id": "check",
+    "label": "Check your stock"
+   }
+  ],
+  "scenes": [
+   {
+    "label": "First visit",
+    "at": "up",
+    "cls": "rail-inv nav-inv pg-inv-empty at-inv-items k-i1"
+   },
+   {
+    "label": "Upload",
+    "at": "up",
+    "cls": "rail-inv nav-inv pg-inv-empty at-inv-items panel v-up stg-1 k-i2"
+   },
+   {
+    "label": "Match columns",
+    "at": "map",
+    "cls": "rail-inv nav-inv pg-inv-empty at-inv-items panel v-map stg-2 k-i3 hl-sh"
+   },
+   {
+    "label": "Column matched",
+    "at": "fix",
+    "cls": "rail-inv nav-inv pg-inv-empty at-inv-items panel v-map stg-2 set-shelf"
+   },
+   {
+    "label": "Review",
+    "at": "fix",
+    "cls": "rail-inv nav-inv pg-inv-empty at-inv-items panel v-rev stg-3 set-shelf k-i4 hl-rv"
+   },
+   {
+    "label": "Fixed",
+    "at": "imp",
+    "cls": "rail-inv nav-inv pg-inv-empty at-inv-items panel v-rev stg-4 set-shelf fixed k-i5"
+   },
+   {
+    "label": "Imported",
+    "at": "stock",
+    "cls": "rail-inv nav-inv pg-inv-items at-inv-items hl-it"
+   },
+   {
+    "label": "Complete",
+    "complete": true,
+    "cls": "rail-inv nav-inv pg-inv-inq at-inv-inventory-inquiry hl-lo"
+   }
+  ]
+ },
+ "pay": {
+  "id": "pay",
+  "steps": [
+   {
+    "id": "q",
+    "title": "Tell us what you pay",
+    "group": "ask"
+   },
+   {
+    "id": "grades",
+    "title": "Set up salary grades",
+    "group": "pay"
+   },
+   {
+    "id": "allow",
+    "title": "Add allowances",
+    "group": "pay",
+    "opt": "allow"
+   },
+   {
+    "id": "pen",
+    "title": "Add pension",
+    "group": "pay",
+    "opt": "pen"
+   },
+   {
+    "id": "hmo",
+    "title": "Add health cover",
+    "group": "pay",
+    "opt": "hmo"
+   },
+   {
+    "id": "loan",
+    "title": "Set up staff loans",
+    "group": "pay",
+    "opt": "loan"
+   },
+   {
+    "id": "tax",
+    "title": "Check PAYE tax",
+    "group": "run"
+   },
+   {
+    "id": "run",
+    "title": "Run a test payroll",
+    "group": "run"
+   }
+  ],
+  "groups": [
+   {
+    "id": "ask",
+    "label": "About your staff"
+   },
+   {
+    "id": "pay",
+    "label": "Pay and deductions"
+   },
+   {
+    "id": "run",
+    "label": "Tax and first run"
+   }
+  ],
+  "autotick": [
+   "allow",
+   "pen",
+   "loan"
+  ],
+  "scenes": [
+   {
+    "label": "Questions",
+    "at": "q",
+    "crumb": "Dashboard",
+    "cls": "rail-hr nav-pay pg-pay-dash at-pay-dashboard",
+    "autotick": true
+   },
+   {
+    "label": "Salary grades",
+    "at": "grades",
+    "crumb": "Salary Setup",
+    "cls": "rail-hr nav-pay pg-pay-grades at-pay-salary-setup k-p2 hl-pg"
+   },
+   {
+    "label": "Allowances",
+    "at": "allow",
+    "need": "allow",
+    "crumb": "Salary Additions",
+    "cls": "rail-hr nav-pay pg-pay-add at-pay-salary-additions k-p3 hl-pa"
+   },
+   {
+    "label": "Pension",
+    "at": "pen",
+    "need": "pen",
+    "crumb": "Salary Deductions",
+    "cls": "rail-hr nav-pay pg-pay-ded at-pay-salary-deductions k-p4 hl-pd"
+   },
+   {
+    "label": "Health cover",
+    "at": "hmo",
+    "need": "hmo",
+    "crumb": "Recurring Benefits",
+    "cls": "rail-hr nav-pay pg-pay-ben at-pay-recurring-benefits k-p5 hl-pb"
+   },
+   {
+    "label": "Staff loans",
+    "at": "loan",
+    "need": "loan",
+    "crumb": "Loan Types",
+    "cls": "rail-hr nav-loan pg-pay-loan at-loan-loan-types k-p6 hl-pl"
+   },
+   {
+    "label": "PAYE",
+    "at": "tax",
+    "crumb": "Tax Config",
+    "cls": "rail-hr nav-pay pg-pay-tax at-pay-tax-config k-p7"
+   },
+   {
+    "label": "Test run",
+    "at": "run",
+    "crumb": "Payroll Runs",
+    "cls": "rail-hr nav-pay pg-pay-runs at-pay-payroll-runs k-p8 r-norun"
+   },
+   {
+    "label": "Complete",
+    "complete": true,
+    "crumb": "Payroll Runs",
+    "cls": "rail-hr nav-pay pg-pay-runs at-pay-payroll-runs r-run hl-pr"
+   }
+  ]
+ },
+ "exp": {
+  "id": "exp",
+  "steps": [
+   {
+    "id": "policy",
+    "title": "Set your spending limits",
+    "group": "rules"
+   },
+   {
+    "id": "flow",
+    "title": "Choose who approves",
+    "group": "rules"
+   },
+   {
+    "id": "claim",
+    "title": "Send a test claim",
+    "group": "try"
+   },
+   {
+    "id": "mgr",
+    "title": "Your manager approves",
+    "group": "try"
+   },
+   {
+    "id": "paid",
+    "title": "Finance pays it",
+    "group": "try"
+   }
+  ],
+  "groups": [
+   {
+    "id": "rules",
+    "label": "Set the rules"
+   },
+   {
+    "id": "try",
+    "label": "Try a real claim"
+   }
+  ],
+  "scenes": [
+   {
+    "label": "First visit",
+    "at": "policy",
+    "crumb": "Dashboard",
+    "bell": "3",
+    "unread": "3",
+    "cls": "rail-hr nav-exp pg-exp-dash at-exp-dashboard"
+   },
+   {
+    "label": "Limits",
+    "at": "policy",
+    "crumb": "Policies",
+    "bell": "3",
+    "unread": "3",
+    "cls": "rail-hr nav-exp pg-exp-pol at-exp-policies k-e1 hl-ep"
+   },
+   {
+    "label": "Approvers",
+    "at": "flow",
+    "crumb": "Settings",
+    "bell": "3",
+    "unread": "3",
+    "cls": "rail-hr nav-exp pg-exp-set at-exp-settings k-e2 stg-1"
+   },
+   {
+    "label": "Test claim",
+    "at": "claim",
+    "crumb": "New Claim",
+    "bell": "3",
+    "unread": "3",
+    "cls": "rail-hr nav-exp pg-exp-new at-exp-new-claim k-e3"
+   },
+   {
+    "label": "Waiting",
+    "at": "mgr",
+    "wait": true,
+    "crumb": "My Expenses",
+    "bell": "3",
+    "unread": "3",
+    "cls": "rail-hr nav-exp pg-exp-mine at-exp-my-expenses r-claim st-wait hl-em k-e4"
+   },
+   {
+    "label": "Approved",
+    "at": "paid",
+    "wait": true,
+    "crumb": "My Expenses",
+    "bell": "4",
+    "unread": "4",
+    "cls": "rail-hr nav-exp pg-exp-mine at-exp-my-expenses r-claim st-appr ntf ping r-n1 k-e5"
+   },
+   {
+    "label": "Paid",
+    "complete": true,
+    "crumb": "My Expenses",
+    "bell": "5",
+    "unread": "5",
+    "cls": "rail-hr nav-exp pg-exp-mine at-exp-my-expenses r-claim st-paid ping r-n1 r-n2 hl-em"
+   }
+  ]
+ },
+ "wel": {
+  "id": "wel",
+  "steps": [
+   {
+    "id": "hi",
+    "title": "Welcome",
+    "group": "w"
+   },
+   {
+    "id": "biz",
+    "title": "Your business",
+    "group": "w"
+   },
+   {
+    "id": "mods",
+    "title": "What you need",
+    "group": "w"
+   },
+   {
+    "id": "team",
+    "title": "Your team",
+    "group": "w"
+   },
+   {
+    "id": "plan",
+    "title": "Your plan",
+    "group": "w"
+   }
+  ],
+  "groups": [
+   {
+    "id": "w",
+    "label": ""
+   }
+  ],
+  "defaults": [
+   "acc",
+   "sales",
+   "inv"
+  ],
+  "autotick": [
+   "pay",
+   "exp"
+  ],
+  "scenes": [
+   {
+    "label": "Welcome",
+    "at": "hi",
+    "cls": "wl-on v-wel0"
+   },
+   {
+    "label": "Your business",
+    "at": "biz",
+    "cls": "wl-on v-wel1 stg-1"
+   },
+   {
+    "label": "What you need",
+    "at": "mods",
+    "cls": "wl-on v-wel2 stg-2",
+    "autotick": true
+   },
+   {
+    "label": "Your team",
+    "at": "team",
+    "cls": "wl-on v-wel3 stg-3"
+   },
+   {
+    "label": "Your plan",
+    "at": "plan",
+    "cls": "wl-on v-wel4 stg-4"
+   },
+   {
+    "label": "Home",
+    "complete": true,
+    "cls": "rail-home pg-wel-home"
+   }
+  ]
+ }
+}

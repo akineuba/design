@@ -1,0 +1,12 @@
+import { mountFlow } from './player.js';
+
+// Import an item list, match its columns and fix the rows that fail, all in one side panel.
+// Prototype: click through the flow in the screen (guide tips, highlighted actions, or the
+// arrow keys). Autoplay: the flow plays itself and loops until you click in the screen.
+export default {
+  title: 'Import and fix setup/Inventory items',
+  parameters: { docs: { disable: true } },
+};
+
+export const Prototype = { name: 'Prototype', render: () => mountFlow('inv', 0) };
+export const Autoplay = { name: 'Autoplay', render: () => mountFlow('inv', 0, { autoplay: true }) };

@@ -4,23 +4,28 @@ import { Meta } from '@storybook/blocks';
 
 # wBizManager onboarding flows
 
-Setup scenarios for the Accounting module, shown on wBizManager screens built from the component library. They are grouped in the sidebar by the kind of setup they show.
+Onboarding for wBizManager, shown on screens built from the component library. The sidebar groups the flows by the kind of setup they show.
 
+- **First login › Welcome**: what a new user sees before any module. A welcome, three quick questions (the business, what they need first, their team), then a setup plan built from the answers. It ends on Home, where the plan waits. Tick or untick a module and the plan changes. 6 scenes.
 - **Regular setup › Accounting**: the user stays where they are and works down the checklist, from an empty chart of accounts to a finished setup, in 5 scenes.
 - **Leave and return setup › VAT**: a first-time setup that needs something from another page. Steps 1–3 are in Chart of Accounts, step 4 sends the user to Settings › Taxes, and steps 5–7 bring them back to Accounting. While away the checklist shrinks to a slim bar that leads them back. 7 scenes.
+- **Import and fix setup › Inventory items**: Inventory › Items. Upload the item list, match one column the import could not place, fix 3 rows that fail, import all 120, then check stock in Inventory Inquiry. 8 scenes.
+- **Branching setup › Payroll**: Human Resources › Payroll Management. The first step asks what the company pays. Each answer adds a step (allowances, pension, health cover, staff loans) and unticking it takes the step away again. Prototype starts with nothing ticked; Autoplay ticks three answers. 5 to 9 scenes.
+- **Waiting on others setup › Expense claims**: Human Resources › Expense Management. Set limits and approvers, send a test claim, then wait for the line manager and Finance. The waiting step glows amber, and a notification moves the checklist on. 7 scenes.
 
 ## Moving through a flow
 
 - **Prototype** is clickable. Move on with the **Got it** buttons on the guide tips and the highlighted actions in the screen, or with the left and right arrow keys. At the end it starts again.
 - **Autoplay** plays the whole flow on its own and loops. Click in the screen to take over.
-- In both, the screen's own controls work too: collapse the side menu with the arrow beside the logo, switch to dark mode with the moon in the top bar, and open the account menu from the profile picture.
+- In both, the screen's own controls work too. The bell opens notifications in Expense claims, and the module cards and payroll answers can be ticked. Also: collapse the side menu with the arrow beside the logo, switch to dark mode with the moon in the top bar, and open the account menu from the profile picture.
 
 ## What moves
 
 - Steps: the finished step ticks off and closes, and the next one opens with a blue glow. Finished groups fold into one line, and the progress bar fills.
 - Pages: the page slides and fades in. The menu on the left and the breadcrumb change with it.
 - Checklist: in Settings the panel collapses and the slim bar rises. After saving, the bar grows into a card that leads back, and the panel opens again in Accounting.
-- Side panel: Create New Tax slides in from the right over a dimmed page, and out again on Save.
+- Side panel: Create New Tax and Import items slide in from the right over a dimmed page. Import items moves through its stages inside the panel.
+- Welcome: each question slides in, the stage bar at the top fills, and plan rows grow or fold as modules are ticked.
 - Tables: rows come in one after another, new rows grow into place, and the accounts a step is about light up in blue. Guide tips appear once the page has settled.
 
 Motion is reduced for people who turn on reduced motion in their system settings.

@@ -1,8 +1,19 @@
-// Mounts one onboarding flow: the prototype markup from src/generated, bound to scene state.
+// Mounts one onboarding flow: a 1440×900 wBizManager screen from src/generated, bound to scene state.
 // Holes ({{ path }}) in text and attributes update in place, so CSS transitions play
 // between scenes instead of the page being rebuilt.
+//
+// Two kinds of flow:
+// - 'acc' and 'vat' share frame.html and scenes.json (the Accounting flows).
+// - 'inv', 'pay', 'exp' and 'wel' each have frame-<id>.html, described in flows.json. Their steps can be
+//   optional (shown only for an answer the user ticked), scenes can need an answer, and a step can
+//   wait on someone else.
 import frameHtml from './generated/frame.html?raw';
+import frameInv from './generated/frame-inv.html?raw';
+import framePay from './generated/frame-pay.html?raw';
+import frameExp from './generated/frame-exp.html?raw';
+import frameWel from './generated/frame-wel.html?raw';
 import data from './generated/scenes.json';
+import flows from './generated/flows.json';
 import logo from './generated/wbizmanager-logo.png';
 import logoDark from './generated/wbizmanager-logo-dark.png';
 import mark from './generated/wbizmanager-mark.png';
@@ -11,10 +22,13 @@ import markDark from './generated/wbizmanager-mark-dark.png';
 const W = 1440;
 const H = 900; // the ERP screen alone, no player header
 const HOLE = /\{\{\s*([\w.]+)\s*\}\}/g;
+const FRAMES = { acc: frameHtml, vat: frameHtml, inv: frameInv, pay: framePay, exp: frameExp, wel: frameWel };
 const get = (o, path) => path.split('.').reduce((v, k) => (v == null ? v : v[k]), o);
 
-function sceneVals(flow, i, go) {
+// ---------------------------------------------------------------- Accounting and VAT
+function accVals(flow, state, go) {
   const list = data.scenes[flow];
+  const i = state.i;
   const sc = list[i];
   const p = flow === 'acc' ? 'a' : 'v';
   const st = {};
@@ -28,16 +42,12 @@ function sceneVals(flow, i, go) {
     }
   }
   return {
+    count: list.length,
     rootCls: (flow === 'acc' ? 'fa ' : 'fv ') + sc.cls,
-    title: sc.title,
-    cap: sc.cap,
     st,
     gr,
     pct: ((sc.done / 7) * 100).toFixed(1) + '%',
     progText: sc.done + ' of 7 done',
-    countText: i + 1 + ' / ' + list.length,
-    atStart: i === 0,
-    atEnd: i === list.length - 1,
     next: () => go(i === list.length - 1 ? 0 : i + 1),
     prev: () => go(i - 1),
     // Add New on a page only moves the flow on in the scene that points at it.
@@ -46,18 +56,64 @@ function sceneVals(flow, i, go) {
   };
 }
 
+// ---------------------------------------------------------------- Inventory, Payroll, Expenses
+function scenesFor(cfg, ans) {
+  return cfg.scenes.filter((s) => !s.need || ans.has(s.need));
+}
+
+function flowVals(cfg, state, go) {
+  const ans = state.ans;
+  const list = scenesFor(cfg, ans);
+  const i = Math.min(state.i, list.length - 1);
+  const sc = list[i];
+  const vis = cfg.steps.filter((s) => !s.opt || ans.has(s.opt));
+  const at = sc.complete ? vis.length : vis.findIndex((s) => s.id === sc.at);
+  const st = {};
+  const num = {};
+  const gr = {};
+  const gspan = {};
+  for (const s of cfg.steps) {
+    const k = vis.indexOf(s);
+    num[s.id] = k < 0 ? '' : k + 1;
+    st[s.id] = k < 0 ? 'hide' : k < at ? 'done' : k === at ? (sc.wait ? 'now wait' : 'now') : 'todo';
+  }
+  for (const g of cfg.groups) {
+    const ks = vis.filter((s) => s.group === g.id).map((s) => vis.indexOf(s) + 1);
+    gr[g.id] = !ks.length ? 'gone' : ks.every((k) => k <= at) ? 'fold' : '';
+    gspan[g.id] = ks.length === 1 ? `Step ${ks[0]} done` : ks.length ? `Steps ${ks[0]}–${ks[ks.length - 1]} done` : '';
+  }
+  const answers = [...ans].map((a) => 'ans-' + a).join(' ');
+  return {
+    count: list.length,
+    scene: sc,
+    rootCls: `fx fx-${cfg.id} ${sc.cls}${sc.complete ? ' complete' : ''} ${answers}`,
+    st,
+    num,
+    gr,
+    gspan,
+    pct: ((at / vis.length) * 100).toFixed(1) + '%',
+    progText: `${at} of ${vis.length} done`,
+    stepOf: `${Math.min(at + 1, vis.length)} of ${vis.length}`,
+    crumb: sc.crumb ?? '',
+    bell: sc.bell ?? '3',
+    unread: sc.unread ?? '3',
+    next: () => go(i === list.length - 1 ? 0 : i + 1),
+    prev: () => go(i - 1),
+    last: () => go(list.length - 1),
+  };
+}
+
 /**
- * @param {'acc'|'vat'} flow
+ * @param {'acc'|'vat'|'inv'|'pay'|'exp'|'wel'} flow
  * @param {number} scene index to land on
- * @param {{playIn?: boolean, autoplay?: boolean}} opts playIn starts one scene earlier and
- *   animates into `scene`; autoplay steps through the whole flow until someone clicks.
+ * @param {{autoplay?: boolean}} opts autoplay steps through the whole flow until someone clicks.
  */
 export function mountFlow(flow, scene = 0, opts = {}) {
-  const list = data.scenes[flow];
+  const cfg = flows[flow];
   const outer = document.createElement('div');
   outer.className = 'sb-fit';
   const tpl = document.createElement('template');
-  tpl.innerHTML = frameHtml
+  tpl.innerHTML = FRAMES[flow]
     .replaceAll('__LOGO_DARK__', logoDark)
     .replaceAll('__MARK_DARK__', markDark)
     .replaceAll('__MARK__', mark)
@@ -65,7 +121,16 @@ export function mountFlow(flow, scene = 0, opts = {}) {
   const root = tpl.content.firstElementChild;
   outer.appendChild(root);
 
-  const state = { i: 0, vals: {} };
+  const state = { i: 0, vals: {}, ans: new Set(cfg?.defaults ?? []) };
+  // Classes the chrome adds (collapsed menu, open menus). Scene changes rewrite the root's class
+  // attribute, so these are kept here and put back after every render.
+  const chrome = new Set();
+  const setChrome = (c, on) => {
+    if (on) chrome.add(c);
+    else chrome.delete(c);
+    root.classList.toggle(c, on);
+    return on;
+  };
   const binds = [];
   const walker = document.createTreeWalker(root, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT);
   for (let n = root; n; n = walker.nextNode()) {
@@ -93,36 +158,65 @@ export function mountFlow(flow, scene = 0, opts = {}) {
     }
   }
 
-  // Chrome that works in every scene: menu collapse, light/dark theme, user menu.
+  // Chrome that works in every scene: menu collapse, light/dark theme, user menu, notifications.
   const btn = (act) => root.querySelector(`[data-act="${act}"]`);
   const closeMenu = () => {
-    root.classList.remove('sb-umenu');
+    setChrome('sb-umenu', false);
     btn('profile')?.setAttribute('aria-expanded', 'false');
   };
+  const notifOpen = () => (root.classList.contains('ntf') && !root.classList.contains('sb-ntfoff')) || root.classList.contains('sb-ntf');
+  const closeNotif = () => {
+    if (root.classList.contains('ntf')) setChrome('sb-ntfoff', true);
+    setChrome('sb-ntf', false);
+    btn('notif')?.setAttribute('aria-expanded', 'false');
+  };
   btn('collapse')?.addEventListener('click', () => {
-    const on = root.classList.toggle('sb-collapsed');
+    const on = setChrome('sb-collapsed', !chrome.has('sb-collapsed'));
     btn('collapse').setAttribute('aria-expanded', String(!on));
     btn('collapse').setAttribute('aria-label', on ? 'Expand menu' : 'Collapse menu');
   });
-  btn('theme')?.addEventListener('click', () => {
-    const dark = root.dataset.theme !== 'dark';
-    root.classList.add('sb-theming');
-    if (dark) root.dataset.theme = 'dark';
-    else delete root.dataset.theme;
-    btn('theme').setAttribute('aria-label', dark ? 'Switch to light theme' : 'Switch to dark theme');
-    setTimeout(() => root.classList.remove('sb-theming'), 400);
-  });
+  // The welcome screens have their own theme toggle, so there can be two.
+  const themeBtns = root.querySelectorAll('[data-act="theme"]');
+  themeBtns.forEach((t) =>
+    t.addEventListener('click', () => {
+      const dark = root.dataset.theme !== 'dark';
+      root.classList.add('sb-theming');
+      if (dark) root.dataset.theme = 'dark';
+      else delete root.dataset.theme;
+      themeBtns.forEach((b) => b.setAttribute('aria-label', dark ? 'Switch to light theme' : 'Switch to dark theme'));
+      setTimeout(() => root.classList.remove('sb-theming'), 400);
+    }),
+  );
   btn('profile')?.addEventListener('click', (e) => {
     e.stopPropagation();
-    const open = root.classList.toggle('sb-umenu');
+    closeNotif();
+    const open = setChrome('sb-umenu', !chrome.has('sb-umenu'));
     btn('profile').setAttribute('aria-expanded', String(open));
     if (open) root.querySelector('.onb-umenu [role="menuitem"]')?.focus({ preventScroll: true });
   });
+  btn('notif')?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    closeMenu();
+    if (notifOpen()) closeNotif();
+    else {
+      setChrome('sb-ntfoff', false);
+      if (!root.classList.contains('ntf')) setChrome('sb-ntf', true);
+      btn('notif').setAttribute('aria-expanded', 'true');
+    }
+  });
+  // Answers (Payroll): ticking one adds its step to the checklist, unticking removes it.
+  root.querySelectorAll('[data-act="ans"]').forEach((b) =>
+    b.addEventListener('click', () => {
+      stopAuto();
+      toggleAnswer(b.dataset.k);
+    }),
+  );
   root.querySelector('.onb-umenu')?.addEventListener('click', (e) => {
     if (e.target.closest('[role="menuitem"]')) closeMenu();
   });
   root.addEventListener('click', (e) => {
     if (!e.target.closest('.onb-user')) closeMenu();
+    if (!e.target.closest('.onb-ntf, [data-act="notif"]') && notifOpen()) closeNotif();
   });
   root.querySelector('.onb-umenu')?.addEventListener('keydown', (e) => {
     const items = [...root.querySelectorAll('.onb-umenu [role="menuitem"]')];
@@ -138,6 +232,9 @@ export function mountFlow(flow, scene = 0, opts = {}) {
     if (e.key === 'Escape' && root.classList.contains('sb-umenu')) {
       closeMenu();
       btn('profile')?.focus();
+    } else if (e.key === 'Escape' && notifOpen()) {
+      closeNotif();
+      btn('notif')?.focus();
     } else if (e.key === 'ArrowRight' && !e.target.closest('.onb-umenu')) {
       stopAuto();
       state.vals.next?.();
@@ -149,7 +246,7 @@ export function mountFlow(flow, scene = 0, opts = {}) {
   document.addEventListener('keydown', onKey);
 
   function render() {
-    const v = sceneVals(flow, state.i, go);
+    const v = cfg ? flowVals(cfg, state, go) : accVals(flow, state, go);
     state.vals = v;
     for (const b of binds) {
       if (b.kind === 'bool') {
@@ -160,14 +257,35 @@ export function mountFlow(flow, scene = 0, opts = {}) {
         const x = get(v, path);
         return x == null ? '' : String(x);
       });
-      if (b.kind === 'text') b.n.nodeValue = s;
-      else b.n.setAttribute(b.name, s);
+      if (b.kind === 'text') {
+        if (b.n.nodeValue !== s) b.n.nodeValue = s;
+      } else if (b.n.getAttribute(b.name) !== s) b.n.setAttribute(b.name, s);
     }
+    for (const c of chrome) root.classList.add(c);
+    root.querySelectorAll('[data-act="ans"]').forEach((b) => b.setAttribute('aria-checked', String(state.ans.has(b.dataset.k))));
+  }
+  function toggleAnswer(k) {
+    if (state.ans.has(k)) state.ans.delete(k);
+    else state.ans.add(k);
+    render();
   }
 
+  let ticks = [];
   function go(i) {
-    state.i = Math.max(0, Math.min(i, list.length - 1));
+    const n = cfg ? scenesFor(cfg, state.ans).length : data.scenes[flow].length;
+    state.i = Math.max(0, Math.min(i, n - 1));
+    chrome.delete('sb-ntf');
+    chrome.delete('sb-ntfoff');
+    btn('notif')?.setAttribute('aria-expanded', 'false');
     render();
+    // Autoplay ticks the answers one by one on the question scene, so the checklist grows.
+    ticks.forEach(clearTimeout);
+    ticks = [];
+    if (timer && cfg?.autotick && state.vals.scene?.autotick) {
+      state.ans = new Set(cfg.defaults ?? []);
+      render();
+      cfg.autotick.forEach((k, j) => ticks.push(setTimeout(() => timer && toggleAnswer(k), 1100 + j * 650)));
+    }
   }
 
   // Fill the canvas (and Storybook's Fullscreen): scale so the 1440×900 design fits the
@@ -190,23 +308,19 @@ export function mountFlow(flow, scene = 0, opts = {}) {
   function stopAuto() {
     clearInterval(timer);
     timer = 0;
+    ticks.forEach(clearTimeout);
+    ticks = [];
   }
   if (opts.autoplay) {
     root.addEventListener('pointerdown', (e) => {
-      if (!e.target.closest('[data-act], .onb-umenu')) stopAuto();
+      if (!e.target.closest('[data-act]:not([data-act="ans"]), .onb-umenu, .onb-ntf')) stopAuto();
     });
     timer = setInterval(() => {
       if (!outer.isConnected) return stopAuto();
-      go(state.i === list.length - 1 ? 0 : state.i + 1);
+      go(state.i === state.vals.count - 1 ? 0 : state.i + 1);
     }, 4200);
   }
 
-  const target = Math.max(0, Math.min(scene, list.length - 1));
-  if (opts.playIn && target > 0) {
-    go(target - 1);
-    setTimeout(() => outer.isConnected && go(target), 900);
-  } else {
-    go(target);
-  }
+  go(Math.max(0, scene));
   return outer;
 }
