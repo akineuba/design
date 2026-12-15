@@ -1,3 +1,30 @@
 .sb-fit{width:100%;overflow:hidden;background:var(--wbiz-color-surface-sunken)}
 .sb-fit>.proto{transform-origin:0 0}
 .sb-fit .onb-frame{height:auto;flex:1;min-height:0}
+/* clickable chrome (Storybook only) */
+.proto [data-act]{cursor:pointer}
+/* logos follow the theme; the mark shows when the menu is collapsed */
+.onb-logos img{display:none}
+.proto:not([data-theme=dark]) .onb-logo.lg-l,.proto[data-theme=dark] .onb-logo.lg-d{display:block}
+.proto.sb-collapsed:not([data-theme=dark]) .onb-logo.lg-l,.proto.sb-collapsed[data-theme=dark] .onb-logo.lg-d{display:none}
+.proto.sb-collapsed:not([data-theme=dark]) .onb-mark.lg-l,.proto.sb-collapsed[data-theme=dark] .onb-mark.lg-d{display:block;animation:sbpop .3s cubic-bezier(.2,.8,.2,1)}
+/* collapse: rail only, panel and search slide away */
+.onb-subs{width:var(--wbiz-size-nav-panel);transition:width .35s cubic-bezier(.2,.8,.2,1),opacity .25s}
+.sb-collapsed .onb-subs{width:0;opacity:0;pointer-events:none}
+.onb-search{transition:height .3s,opacity .2s,margin .3s,border-width .3s;overflow:hidden}
+.sb-collapsed .onb-search{height:0;opacity:0;margin-top:-12px;border-width:0}
+.sb-collapsed .onb-sbhead{flex-direction:column;justify-content:center}
+.onb-collapse>span{transition:transform .25s}
+.sb-collapsed .onb-collapse>span{transform:rotate(180deg)}
+/* theme toggle swaps moon and sun */
+.onb-theme .th-sun,.proto[data-theme=dark] .onb-theme .th-moon{display:none}
+.proto[data-theme=dark] .onb-theme .th-sun{display:inline-flex;animation:sbspin .4s cubic-bezier(.2,.8,.2,1)}
+.proto:not([data-theme=dark]) .onb-theme .th-moon{animation:sbspin .4s cubic-bezier(.2,.8,.2,1)}
+.sb-theming,.sb-theming *{transition:background-color .3s,border-color .3s,color .3s,fill .3s!important}
+/* user menu */
+.onb-umenu{opacity:0;visibility:hidden;transform:translateY(-6px) scale(.98);transform-origin:top right;transition:opacity .18s,transform .22s cubic-bezier(.2,.8,.2,1),visibility 0s .22s}
+.sb-umenu .onb-umenu{opacity:1;visibility:visible;transform:none;transition:opacity .18s,transform .22s cubic-bezier(.2,.8,.2,1),visibility 0s}
+.onb-uchev>svg,.onb-uchev{transition:transform .2s}
+.sb-umenu .onb-uchev{transform:rotate(180deg)}
+@keyframes sbpop{from{opacity:0;transform:scale(.8)}}
+@keyframes sbspin{from{opacity:0;transform:rotate(-90deg) scale(.6)}}

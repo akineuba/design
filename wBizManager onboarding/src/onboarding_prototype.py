@@ -73,7 +73,7 @@ def sel(text, attn=None, after=None, extra=''):
 
 
 # ---------------------------------------------------------------- frame chrome
-def sidebar(logo):
+def sidebar(logo, sb=False):
     rail_ids = {'Accounts': 'acc', 'Settings': 'set'}
 
     def rail_item(label, icon):
@@ -99,7 +99,7 @@ def sidebar(logo):
         return (f'<nav class="onb-sub sub-{key} flex w-nav-panel min-w-0 flex-col gap-3 overflow-hidden rounded-xl border border-line-subtle bg-surface-nav p-2" aria-label="{title}">'
                 f'<h2 class="px-2 pt-1 font-sans text-15 font-semibold text-fg-ink">{title}</h2><ul class="flex flex-col gap-1.5">{rows}</ul></nav>')
     on = 'bg-primary-muted font-medium text-primary'
-    return f'''<aside class="flex h-full w-fit shrink-0 flex-col gap-3 bg-surface-sunken px-2 py-4">
+    out = f'''<aside class="flex h-full w-fit shrink-0 flex-col gap-3 bg-surface-sunken px-2 py-4">
   <div class="flex gap-2 px-1 items-center justify-between"><div class="min-w-0"><img src="{logo}" alt="wBizManager" class="h-6 w-auto block"></div>
     <button type="button" aria-label="Collapse menu" class="inline-flex size-6 shrink-0 items-center justify-center rounded-md border border-fg-strong text-fg-strong">{ic('chevron-left', 'size-icon-xs')}</button></div>
   <label class="flex h-control-xs items-center gap-2 rounded-lg border border-line-subtle bg-surface px-2.5">{ic('search', 'size-icon-sm', 'text-icon-muted')}
@@ -110,9 +110,21 @@ def sidebar(logo):
     <div class="onb-subs">{submenu('acc', 'Accounts', 'Chart of Accounts', on)}{submenu('set', 'Settings', 'Taxes', on)}</div>
   </div>
 </aside>'''
+    if sb:  # Storybook: the collapse button works (rail only, mark for logo) and logos follow the theme
+        out = out.replace('<div class="flex gap-2 px-1 items-center justify-between"><div class="min-w-0">'
+                          f'<img src="{logo}" alt="wBizManager" class="h-6 w-auto block"></div>',
+                          '<div class="onb-sbhead flex gap-2 px-1 items-center justify-between"><div class="onb-logos min-w-0">'
+                          '<img src="__LOGO__" alt="wBizManager" class="onb-logo lg-l h-6 w-auto">'
+                          '<img src="__LOGO_DARK__" alt="wBizManager" class="onb-logo lg-d h-6 w-auto">'
+                          '<img src="__MARK__" alt="wBizManager" class="onb-mark lg-l h-6 w-auto">'
+                          '<img src="__MARK_DARK__" alt="wBizManager" class="onb-mark lg-d h-6 w-auto"></div>')
+        out = out.replace('<button type="button" aria-label="Collapse menu" class="inline-flex',
+                          '<button type="button" data-act="collapse" aria-label="Collapse menu" aria-expanded="true" class="onb-collapse inline-flex hover:bg-surface-muted')
+        out = out.replace('<label class="flex h-control-xs', '<label class="onb-search flex h-control-xs', 1)
+    return out
 
 
-def topbar():
+def topbar(sb=False):
     def crumbs(key, items):
         out = ''
         for i, c in enumerate(items):
@@ -120,7 +132,7 @@ def topbar():
             txt = f'<span class="truncate font-semibold text-primary">{c}</span>' if i == len(items) - 1 else f'<span class="truncate">{c}</span>'
             out += f'<li class="flex min-w-0 items-center gap-1.5">{sep}{txt}</li>'
         return f'<ol class="onb-crumb cr-{key} flex min-w-0 items-center gap-1.5 font-sans text-13 text-fg-muted">{out}</ol>'
-    return f'''<header class="flex h-topbar w-full shrink-0 items-center justify-between gap-6 border-b border-line-subtle bg-surface px-6">
+    out = f'''<header class="flex h-topbar w-full shrink-0 items-center justify-between gap-6 border-b border-line-subtle bg-surface px-6">
   <nav class="onb-crumbs min-w-0" aria-label="Breadcrumb">{crumbs('coa', ['Accounting', 'Chart of Accounts'])}{crumbs('map', ['Accounting', 'Chart of Accounts', 'Statement Mapping'])}{crumbs('tax', ['Settings', 'Taxes'])}</nav>
   <div class="flex shrink-0 items-center gap-3">
     <button type="button" class="{BTN} h-control-2xs px-2.5 gap-1.5 text-13 border-transparent bg-transparent text-fg-muted">{ic('compass', 'size-icon-sm')}Tour</button>
@@ -133,6 +145,36 @@ def topbar():
       {ic('chevron-down', 'size-icon-xs', 'ml-1 text-fg-muted')}</button>
   </div>
 </header>'''
+    if sb:  # Storybook: theme toggle and the user menu work
+        out = out.replace(f'''<button type="button" aria-label="Dark mode" class="inline-flex shrink-0 items-center justify-center text-fg-subtle rounded-lg size-control-2xs bg-surface-control">{ic('moon', 'size-icon-sm')}</button>''',
+                          f'''<button type="button" data-act="theme" aria-label="Switch to dark theme" class="onb-theme inline-flex shrink-0 items-center justify-center text-fg-subtle transition-colors hover:text-fg-strong rounded-lg size-control-2xs bg-surface-control">'''
+                          f'''{ic('moon', 'size-icon-sm', 'th-moon')}{ic('sun', 'size-icon-sm', 'th-sun')}</button>''')
+        out = out.replace('<button type="button" class="flex items-center gap-2 rounded-lg text-left">',
+                          '<div class="onb-user relative"><button type="button" data-act="profile" aria-haspopup="menu" aria-expanded="false" class="flex items-center gap-2 rounded-lg text-left">')
+        out = out.replace(f"{ic('chevron-down', 'size-icon-xs', 'ml-1 text-fg-muted')}</button>\n  </div>",
+                          f"{ic('chevron-down', 'size-icon-xs', 'onb-uchev ml-1 text-fg-muted')}</button>{user_menu()}</div>\n  </div>")
+    return out
+
+
+def user_menu():
+    """The library's UserMenu, opened by the profile button in the top bar."""
+    item = 'flex h-control-sm w-full items-center gap-3 rounded-md px-2.5 text-left font-sans text-sm transition-colors focus-visible:outline-hidden'
+    def mi(label, icon, ext=False):
+        e = ic('external-link', 'size-3.5', 'text-fg-subtle') if ext else ''
+        return (f'<button type="button" role="menuitem" tabindex="-1" class="{item} text-fg hover:bg-surface-muted focus-visible:bg-surface-muted">'
+                f'{ic(icon, "size-icon-sm", "text-icon-muted")}<span class="flex-1 truncate">{label}</span>{e}</button>')
+    return f'''<div class="onb-umenu absolute right-0 top-full z-50 mt-2.5"><div role="menu" aria-label="Account menu for Ada Obi" class="w-user-menu overflow-hidden rounded-xl border border-line-subtle bg-surface shadow-md">
+  <div class="flex items-center gap-3 px-4 pb-3 pt-4"><span class="inline-flex size-avatar-topbar shrink-0 items-center justify-center rounded-full bg-avatar-neutral font-sans text-11 font-semibold text-fg-inverse">AO</span>
+    <div class="flex min-w-0 flex-col"><span class="truncate font-sans text-sm font-semibold text-fg-ink">Ada Obi</span><span class="truncate font-sans text-xs text-fg-muted">ada.obi@example.com</span></div></div>
+  <div class="mx-4 mb-3 flex flex-col gap-2 rounded-lg bg-surface-muted px-3 py-2.5">
+    <div class="flex items-center justify-between font-sans text-xs"><span class="text-fg-muted">Role</span><span class="font-medium text-fg-strong">Super User</span></div>
+    <div class="flex items-center justify-between gap-3 font-sans text-xs"><span class="flex items-center gap-1.5 text-fg-muted">{ic('clock', 'size-3.5', 'text-success')}Session ends 16:01</span><span class="font-medium text-fg-strong">3h 36m left</span></div>
+    <div role="progressbar" aria-label="Session time left" aria-valuemin="0" aria-valuemax="100" aria-valuenow="90" class="h-0.5 overflow-hidden rounded-full bg-line"><div class="h-full rounded-full bg-primary" style="width: 90%"></div></div>
+  </div>
+  <div role="group" class="flex flex-col border-t border-line-subtle p-1.5">{mi('View profile', 'user-round')}{mi('Manage account', 'circle-user-round', True)}{mi('Change password', 'key-round')}{mi('Settings', 'settings')}</div>
+  <div role="group" class="flex flex-col border-t border-line-subtle p-1.5">{mi('Help &amp; support', 'life-buoy')}</div>
+  <div class="border-t border-line-subtle p-1.5"><button type="button" role="menuitem" tabindex="-1" class="{item} text-error hover:bg-error-subtle focus-visible:bg-error-subtle">{ic('log-out', 'size-icon-sm')}Log out</button></div>
+</div></div>'''
 
 
 # ---------------------------------------------------------------- pages
@@ -205,10 +247,10 @@ def mapping_page(key, rows, mkey, coach_html):
   {card(toolbar(stmt, ''), table(['Code', 'Name', 'Statement line', 'Comes from'], out))}</div></section>'''
 
 
-def taxes_page():
+def taxes_page(add_attrs=NEXT):
     c = coach('v3', 'Add the tax here', 'Click <b>Add New</b>. The panel asks for four things, and the bar below keeps them in view.', 'Step 4 of 7', 'up r',
               'top:calc(100% + 14px);right:0')
-    add = f'<span class="onb-anchor">{button("Add New", "primary", icon="plus", attrs=NEXT)}{c}</span>'
+    add = f'<span class="onb-anchor">{button("Add New", "primary", icon="plus", attrs=add_attrs)}{c}</span>'
     tb = toolbar(f'<button type="button" class="{TOOL}">{ic("list-filter")}Filters</button>', add)
     rows = [{'cells': ['<span class="inline-flex items-center gap-2"><span class="text-primary">VAT</span>' + pill('New', 'info') + '</span>',
                        '7.50', 'Sales tax', '201200 · VAT Payable', switch_sm(), kebab()], 'cls': 'rowx rx-vat hlrow hlg-tx'},
@@ -295,6 +337,17 @@ def complete_block():
   <section class="onb-group"><p class="onb-glabel">We checked your books</p><ol class="onb-steps">{checks}</ol></section>
   <section class="onb-group"><p class="onb-glabel">Up next, if you need them</p><ul class="onb-steps">{nxt}</ul></section>
   <div>{button("Done, hide the checklist", "primary", "sm")}</div></div></div></div>'''
+
+
+def dock_sb():
+    """Storybook's dock: the last step of each flow has a way on (back to the start)."""
+    d = dock()
+    for label, icon in (('Open Cash Flow Mapping', 'arrow-right'), ('Done, hide the checklist', None)):
+        plain = button(label, 'primary', 'sm', icon=icon) if icon else button(label, 'primary', 'sm')
+        linked = button(label, 'primary', 'sm', icon=icon, attrs=NEXT) if icon else button(label, 'primary', 'sm', attrs=NEXT)
+        assert plain in d, label
+        d = d.replace(plain, linked)
+    return d
 
 
 def dock():
@@ -641,13 +694,15 @@ def markup(logo, sb=False):
                      'Step 3 of 7', 'up r', 'top:calc(100% + 14px);right:0')
     coach_v6 = coach('v6', 'Set it once on the group', 'Choose <b>Current liabilities</b> for 201000 Tax Liabilities. VAT Payable under it follows.',
                      'Step 5 of 7', 'up', 'top:calc(100% + 12px);left:0')
-    add_vat = f'<span class="onb-anchor">{button("Add New", "primary", icon="plus", attrs=NEXT)}{coach_v1}</span>'
+    # In Storybook, Add New only moves the flow on in the scene that asks for it.
+    add_acc = 'onClick="[[ addAcc ]]"' if sb else NEXT
+    add_vat = f'<span class="onb-anchor">{button("Add New", "primary", icon="plus", attrs=add_acc)}{coach_v1}</span>'
     pages = (empty_page()
              + coa_page('coa-acc', coa_rows(COA_ACC, hl=('102100', '102110', '102120'), hlg='ca', coach_at=('102100', coach_a2)),
                         button('Add New', 'primary', icon='plus'))
              + mapping_page('map-acc', MAP_ACC, 'ma', coach_a3)
              + coa_page('coa-vat', coa_rows(COA_VAT, new=('102250', '201000', '201200'), hl=('102250', '201000', '201200'), hlg='cv', rx=('102250',)), add_vat)
-             + taxes_page()
+             + taxes_page('onClick="[[ addTax ]]"' if sb else NEXT)
              + mapping_page('map-vat', MAP_VAT, 'mv', coach_v6))
     chev_l, chev_r = 'chevron-left', 'chevron-right'
     head = header().replace('{SEG}', '' if sb else SEG).replace('{CHIPS}', '' if sb else CHIPS)
@@ -656,12 +711,12 @@ def markup(logo, sb=False):
     return f'''<div class="proto [[ rootCls ]]" style="width: {W}px; height: {FRAME_H if sb else H}px">
 {head}
   <div class="onb-frame">
-    {sidebar(logo)}
+    {sidebar(logo, sb)}
     <div class="flex min-w-0 flex-1 flex-col">
-      {topbar()}
+      {topbar(sb)}
       <div class="flex min-h-0 flex-1">
         <main class="pvs">{pages}</main>
-        {dock()}
+        {dock_sb() if sb else dock()}
       </div>
     </div>
     <div class="onb-dim"></div>
@@ -773,7 +828,7 @@ def export_storybook(out):
     (out / 'onboarding.css').write_text(css())
     (out / 'scenes.json').write_text(json.dumps({'scenes': SCENES, 'groups': GROUPS_JS}, ensure_ascii=False, indent=1))
     lib = pathlib.Path(__file__).parent / 'library'
-    for name in ('wbiz-library.css', 'wbizmanager-logo.png'):
+    for name in ('wbiz-library.css', 'wbizmanager-logo.png', 'wbizmanager-logo-dark.png', 'wbizmanager-mark.png', 'wbizmanager-mark-dark.png'):
         (out / name).write_bytes((lib / name).read_bytes())
     print('wrote', out)
 

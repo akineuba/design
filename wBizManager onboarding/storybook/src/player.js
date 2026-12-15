@@ -4,6 +4,9 @@
 import frameHtml from './generated/frame.html?raw';
 import data from './generated/scenes.json';
 import logo from './generated/wbizmanager-logo.png';
+import logoDark from './generated/wbizmanager-logo-dark.png';
+import mark from './generated/wbizmanager-mark.png';
+import markDark from './generated/wbizmanager-mark-dark.png';
 
 const W = 1440;
 const H = 900; // the ERP screen alone, no player header
@@ -35,8 +38,11 @@ function sceneVals(flow, i, go) {
     countText: i + 1 + ' / ' + list.length,
     atStart: i === 0,
     atEnd: i === list.length - 1,
-    next: () => go(i + 1),
+    next: () => go(i === list.length - 1 ? 0 : i + 1),
     prev: () => go(i - 1),
+    // Add New on a page only moves the flow on in the scene that points at it.
+    addAcc: () => sc.cls.includes('k-v1') && go(i + 1),
+    addTax: () => sc.cls.includes('k-v3') && go(i + 1),
   };
 }
 
@@ -51,7 +57,11 @@ export function mountFlow(flow, scene = 0, opts = {}) {
   const outer = document.createElement('div');
   outer.className = 'sb-fit';
   const tpl = document.createElement('template');
-  tpl.innerHTML = frameHtml.replaceAll('__LOGO__', logo);
+  tpl.innerHTML = frameHtml
+    .replaceAll('__LOGO_DARK__', logoDark)
+    .replaceAll('__MARK_DARK__', markDark)
+    .replaceAll('__MARK__', mark)
+    .replaceAll('__LOGO__', logo);
   const root = tpl.content.firstElementChild;
   outer.appendChild(root);
 
@@ -68,6 +78,7 @@ export function mountFlow(flow, scene = 0, opts = {}) {
       const key = a.value.replace(HOLE, '$1').trim();
       if (a.name === 'onclick') {
         n.removeAttribute(a.name);
+        n.dataset.flow = key;
         n.addEventListener('click', (e) => {
           e.preventDefault();
           stopAuto();
@@ -81,6 +92,61 @@ export function mountFlow(flow, scene = 0, opts = {}) {
       }
     }
   }
+
+  // Chrome that works in every scene: menu collapse, light/dark theme, user menu.
+  const btn = (act) => root.querySelector(`[data-act="${act}"]`);
+  const closeMenu = () => {
+    root.classList.remove('sb-umenu');
+    btn('profile')?.setAttribute('aria-expanded', 'false');
+  };
+  btn('collapse')?.addEventListener('click', () => {
+    const on = root.classList.toggle('sb-collapsed');
+    btn('collapse').setAttribute('aria-expanded', String(!on));
+    btn('collapse').setAttribute('aria-label', on ? 'Expand menu' : 'Collapse menu');
+  });
+  btn('theme')?.addEventListener('click', () => {
+    const dark = root.dataset.theme !== 'dark';
+    root.classList.add('sb-theming');
+    if (dark) root.dataset.theme = 'dark';
+    else delete root.dataset.theme;
+    btn('theme').setAttribute('aria-label', dark ? 'Switch to light theme' : 'Switch to dark theme');
+    setTimeout(() => root.classList.remove('sb-theming'), 400);
+  });
+  btn('profile')?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const open = root.classList.toggle('sb-umenu');
+    btn('profile').setAttribute('aria-expanded', String(open));
+    if (open) root.querySelector('.onb-umenu [role="menuitem"]')?.focus({ preventScroll: true });
+  });
+  root.querySelector('.onb-umenu')?.addEventListener('click', (e) => {
+    if (e.target.closest('[role="menuitem"]')) closeMenu();
+  });
+  root.addEventListener('click', (e) => {
+    if (!e.target.closest('.onb-user')) closeMenu();
+  });
+  root.querySelector('.onb-umenu')?.addEventListener('keydown', (e) => {
+    const items = [...root.querySelectorAll('.onb-umenu [role="menuitem"]')];
+    const at = items.indexOf(document.activeElement);
+    const to = { ArrowDown: (at + 1) % items.length, ArrowUp: (at - 1 + items.length) % items.length, Home: 0, End: items.length - 1 }[e.key];
+    if (to !== undefined) {
+      e.preventDefault();
+      items[to].focus();
+    }
+  });
+  const onKey = (e) => {
+    if (!outer.isConnected) return document.removeEventListener('keydown', onKey);
+    if (e.key === 'Escape' && root.classList.contains('sb-umenu')) {
+      closeMenu();
+      btn('profile')?.focus();
+    } else if (e.key === 'ArrowRight' && !e.target.closest('.onb-umenu')) {
+      stopAuto();
+      state.vals.next?.();
+    } else if (e.key === 'ArrowLeft' && !e.target.closest('.onb-umenu')) {
+      stopAuto();
+      state.vals.prev?.();
+    }
+  };
+  document.addEventListener('keydown', onKey);
 
   function render() {
     const v = sceneVals(flow, state.i, go);
@@ -126,7 +192,9 @@ export function mountFlow(flow, scene = 0, opts = {}) {
     timer = 0;
   }
   if (opts.autoplay) {
-    root.addEventListener('pointerdown', stopAuto);
+    root.addEventListener('pointerdown', (e) => {
+      if (!e.target.closest('[data-act], .onb-umenu')) stopAuto();
+    });
     timer = setInterval(() => {
       if (!outer.isConnected) return stopAuto();
       go(state.i === list.length - 1 ? 0 : state.i + 1);
