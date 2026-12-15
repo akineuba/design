@@ -27,6 +27,7 @@ Budget, Reports, admin settings (users, pipelines, stage templates, categories a
 ## Notes
 
 - Data is sample data stored in the browser's `localStorage` under `wcrm-bd-v1`. To start over, clear that key (or the site data) in the browser.
+- Dark mode uses the colours from the wCRM Component Library's dark theme tokens (canvas `#151521`, surfaces `#1E1E2E` and `#24243A`, borders `#2E2E45`, text `#F4F5FA` and `#A3A6BC`).
 - The theme choice is stored under `wcrm-bd-theme`. Switching theme plays a circular reveal from the button you tapped.
 - Amounts are in naira (₦).
 - All animations switch off when the device's reduced-motion setting is on.
