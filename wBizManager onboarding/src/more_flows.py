@@ -14,7 +14,7 @@ Run: python3 more_flows.py --storybook <out_dir>
 """
 import json, pathlib, re, sys
 from onb_kit import ic, button, pill, switch_sm, kebab, BTN, TOOL, SEL, FIELD, LABEL, REQ, RAIL, ROW, ROW_OFF, tabs, toolbar
-from onboarding_prototype import topbar as acc_topbar, coach, table, card, NEXT, PREV
+from onboarding_prototype import topbar as acc_topbar, coach, table, card, NEXT
 
 W, H = 1440, 900
 
@@ -33,7 +33,7 @@ NAV = {
                                                        'Team Expenses', 'Approval Inbox', 'Finance Workspace', 'Policies',
                                                        'Settings', 'Reports']),
 }
-RAIL_KEYS = {'Home': 'home', 'Inventory': 'inv', 'HR': 'hr', 'Settings': 'set', 'Accounts': 'acc'}
+RAIL_KEYS = {'Inventory': 'inv', 'HR': 'hr', 'Settings': 'set', 'Accounts': 'acc'}
 
 
 def slug(s):
@@ -622,155 +622,13 @@ EXP = dict(id='exp', steps=EXP_STEPS, groups=[dict(id=g, label=l) for g, l in EX
     dict(label='Paid', complete=True, crumb='My Expenses', bell='5', unread='5', cls=EB + 'pg-exp-mine at-exp-my-expenses r-claim st-paid ping r-n1 r-n2 hl-em'),
 ])
 
-# ================================================================ 4. First login: welcome
-WEL_STEPS = [dict(id='hi', title='Welcome', group='w'), dict(id='biz', title='Your business', group='w'), dict(id='mods', title='What you need', group='w'),
-             dict(id='team', title='Your team', group='w'), dict(id='plan', title='Your plan', group='w')]
-MODS = [('acc', 'calculator', 'Keep the books', 'Accounts, opening balances and reports', True),
-        ('sales', 'shopping-cart', 'Send invoices and get paid', 'Customers, quotes, invoices and receipts', True),
-        ('inv', 'package', 'Track your stock', 'Items, stores, stock counts and reorder levels', True),
-        ('pur', 'shopping-bag', 'Buy from suppliers', 'Suppliers, purchase orders and bills', False),
-        ('pay', 'wallet', 'Pay your staff', 'Salary grades, PAYE, pension and payslips', False),
-        ('exp', 'receipt-text', 'Staff expense claims', 'Claims, advances and who approves them', False)]
-PLAN = [('acc', 'calculator', 'Set up your books', 'Accounting › Chart of Accounts', '20 min', 'You picked Keep the books'),
-        ('vat', 'landmark', 'Turn on VAT', 'Settings › Tax', '5 min', 'You charge VAT'),
-        ('sales', 'shopping-cart', 'Add customers and send a first invoice', 'Sales › Customers', '10 min', 'You picked Send invoices'),
-        ('inv', 'package', 'Bring in your items', 'Inventory › Items', '10 min', 'You picked Track your stock'),
-        ('pur', 'shopping-bag', 'Add your suppliers', 'Purchases › Suppliers', '10 min', 'You picked Buy from suppliers'),
-        ('pay', 'wallet', 'Set up payroll', 'Human Resources › Payroll', '15 min', 'You picked Pay your staff'),
-        ('exp', 'receipt-text', 'Set up expense claims', 'Human Resources › Expenses', '10 min', 'You picked Expense claims')]
-TEAM = [('Tunde Bakare', 'tunde.bakare@northwindfoods.ng', 'Sales Manager'), ('Ngozi Eze', 'ngozi.eze@northwindfoods.ng', 'Finance'),
-        ('Kemi Adeyemi', 'kemi.adeyemi@northwindfoods.ng', 'Accountant')]
-LAST = 'onClick="[[ last ]]"'
-
-
-def tile(icon, color='blue', size=''):
-    return (f'<span class="inline-flex {"wl-t9 rounded-lg" if size else "size-tile rounded-xl"} shrink-0 items-center justify-center bg-tile-{color}-bg text-tile-{color}-fg" aria-hidden="true">{ic(icon, "size-icon-sm" if size else "size-icon")}</span>')
-
-
-def chip(label, on=False):
-    return f'<span class="wl-chip{" on" if on else ""}">{label}</span>'
-
-
-def radio_card(title, text, on=False):
-    return (f'<div class="wl-opt{" on" if on else ""}"><span class="wl-radio" aria-hidden="true"></span><span class="flex min-w-0 flex-col gap-0.5">'
-            f'<span class="font-sans text-sm font-medium text-fg-ink">{title}</span><span class="font-sans text-13 text-fg-muted">{text}</span></span></div>')
-
-
-def mod_card(key, icon, title, text, sug):
-    tick = ('<svg viewBox="0 0 20 20" class="pointer-events-none absolute inset-0 text-fg-inverse" aria-hidden="true">'
-            '<path d="m5.5 10.5 3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>')
-    badge = pill('Suggested', 'info') if sug else ''
-    return (f'<button type="button" role="checkbox" aria-checked="false" data-act="ans" data-k="{key}" class="wl-mod cb-{key}">'
-            f'<span class="flex items-start justify-between gap-3">{tile(icon)}<span class="flex items-center gap-2">{badge}'
-            f'<span class="mf-cb relative inline-flex size-checkbox shrink-0 rounded-md border border-line bg-surface">{tick}</span></span></span>'
-            f'<span class="flex flex-col gap-1 text-left"><span class="font-sans text-md font-semibold text-fg-ink">{title}</span>'
-            f'<span class="font-sans text-13 text-fg-muted">{text}</span></span></button>')
-
-
-def plan_rows(home=False):
-    out = ''
-    for k, icon, title, where, mins, why in PLAN:
-        right = f'<span class="font-sans text-13 text-fg-muted">{mins}</span>'
-        sub = where if home else f'{where} · {why}'
-        out += (f'<li class="wl-pl pl-{k}"><div class="wl-plin"><div class="wl-plrow"><span class="wl-num"></span>{tile(icon, "blue", "size-9")}'
-                f'<span class="flex min-w-0 flex-1 flex-col gap-0.5"><span class="truncate font-sans text-sm font-semibold text-fg-ink">{title}</span>'
-                f'<span class="truncate font-sans text-xs text-fg-muted">{sub}</span></span>{right}</div></div></li>')
-    return f'<ol class="wl-plan{" home" if home else ""}">{out}</ol>'
-
-
-def wl_head(n, title, text):
-    return (f'<div class="flex flex-col gap-2"><span class="font-sans text-13 font-medium text-primary">Step {n} of 4</span>'
-            f'<h1 class="font-data text-28 font-bold text-fg-strong">{title}</h1><p class="font-sans text-md text-fg-muted">{text}</p></div>')
-
-
-def wl_foot(right, note=''):
-    n = f'<span class="font-sans text-13 text-fg-muted">{note}</span>' if note else ''
-    return f'<div class="wl-foot">{button("Back", icon="chevron-left", attrs=PREV)}<div class="flex items-center gap-4">{n}{right}</div></div>'
-
-
-def wel_frame():
-    theme = re.search(r'<button[^>]*data-act="theme".*?</button>', acc_topbar(True), re.S).group(0)
-    logos = ('<div class="onb-logos"><img src="__LOGO__" alt="wBizManager" class="onb-logo lg-l h-7 w-auto"><img src="__LOGO_DARK__" alt="wBizManager" class="onb-logo lg-d h-7 w-auto"></div>')
-    top = (f'<header class="wl-top">{logos}<div class="wl-stp">{stage_progress("wel", ["Your business", "What you need", "Your team", "Your plan"])}</div>'
-           f'<div class="flex items-center justify-end gap-3">{theme}<span class="wl-skip">{button("Skip for now", extra="wl-tert", attrs=LAST)}</span></div></header>')
-    # 0 welcome
-    nxt = ''.join(f'<li class="flex items-center gap-3">{tile(i, c, "size-9")}<span class="flex flex-col"><span class="font-sans text-sm font-semibold text-fg-ink">{t}</span>'
-                  f'<span class="font-sans text-13 text-fg-muted">{x}</span></span></li>'
-                  for i, c, t, x in [('building-complex', 'blue', 'Tell us about your business', 'Name, industry, size and VAT'),
-                                     ('layout-grid', 'teal', 'Pick what you need first', 'Everything else stays in the menu'),
-                                     ('users', 'amber', 'Invite your team', 'Optional, and you can do it later'),
-                                     ('list-ordered', 'green', 'Get your setup plan', 'Short checklists, in a sensible order')])
-    mini = ''.join(f'<li class="wl-mrow{" now" if j == 0 else ""}"><span class="wl-mdot">{j + 1}</span><span class="flex-1">{t}</span><span class="font-sans text-xs font-normal text-fg-muted">{m}</span></li>'
-                   for j, (t, m) in enumerate([('Set up your books', '20 min'), ('Turn on VAT', '5 min'), ('Bring in your items', '10 min'), ('Add customers', '10 min')]))
-    hero = f'''<div class="wl-hero"><div class="wl-intro">
-  <div class="flex flex-col gap-3"><span class="inline-flex items-center gap-2 self-start rounded-full bg-primary-muted px-3 py-1 font-sans text-13 font-medium text-primary">{ic("star", "size-icon-xs")}Northwind Foods Ltd is ready</span>
-    <h1 class="wl-h1 font-data font-bold text-fg-strong">Welcome to wBizManager, Ada</h1>
-    <p class="font-sans text-md text-fg-muted">You are the first person here from Northwind Foods. Answer a few quick questions and we will open the right places for you. It takes about 2 minutes.</p></div>
-  <ul class="flex flex-col gap-4">{nxt}</ul>
-  <div class="flex items-center gap-4">{button("Get started", "primary", icon="arrow-right", attrs=NEXT)}{button("Skip, take me to Home", extra="wl-tert", attrs=LAST)}</div></div>
-  <div class="wl-art" aria-hidden="true"><div class="wl-card wl-c1"><div class="flex items-center gap-3"><span class="onb-tile">{ic("clipboard-list", "size-icon-sm")}</span>
-    <span class="font-sans text-md font-semibold text-fg-ink">Your setup plan</span></div><div class="onb-track"><i style="width:25%"></i></div><ol class="flex flex-col gap-2">{mini}</ol></div>
-    <div class="wl-card wl-c2">{person("Tunde Bakare", "Joined your team")}{pill("Joined", "success")}</div>
-    <div class="wl-card wl-c3">{tile("trending-up", "green", "size-9")}<span class="flex flex-col"><span class="font-sans text-xs text-fg-muted">Sales this month</span><span class="font-sans text-lg font-bold text-fg-ink">₦4,820,000</span></span></div></div></div>'''
-    # 1 business
-    biz = f'''<div class="wl-col">{wl_head(1, "Tell us about your business", "We use this to suggest a plan. You can change all of it later in Settings.")}
-  <div class="flex flex-col gap-6">
-    <div class="grid grid-cols-2 gap-4">{field("Business name", "Northwind Foods Ltd", True)}{select("Industry", "Food and drink distribution")}</div>
-    <div class="flex flex-col gap-2"><span class="{LABEL}">How many people work here?</span><div class="flex flex-wrap gap-2">{chip("Just me")}{chip("2–10")}{chip("11–50", True)}{chip("51–200")}{chip("More than 200")}</div></div>
-    <div class="flex flex-col gap-2"><span class="{LABEL}">Do you charge VAT?</span><div class="grid grid-cols-2 gap-3">{radio_card("Yes, we are VAT-registered", "We add VAT to your plan, at 7.5%", True)}{radio_card("Not yet", "Turn it on any time in Settings")}</div></div>
-    <div class="grid grid-cols-2 gap-4">{select("Currency", "Nigerian Naira (₦)")}{select("Financial year starts", "January")}</div></div>
-  {wl_foot(button("Continue", "primary", icon="arrow-right", attrs=NEXT))}</div>'''
-    # 2 modules
-    mods = f'''<div class="wl-col wide">{wl_head(2, "What do you want to do first?", "Pick as many as you like. We suggested three that most distributors start with.")}
-  <div class="wl-mods">{"".join(mod_card(*m) for m in MODS)}</div>
-  {wl_foot(button("Continue", "primary", icon="arrow-right", attrs=NEXT), note="Everything else stays in the menu.")}</div>'''
-    # 3 team
-    rows = ''.join(f'<li class="wl-inv">{avatar(n, "md")}<div class="{FIELD} flex-1"><span class="min-w-0 flex-1 truncate font-sans text-sm text-fg-strong">{e}</span></div>'
-                   f'<div class="wl-role">{select("", r)}</div><span class="inline-flex size-8 shrink-0 items-center justify-center rounded-md text-fg-muted">{ic("x", "size-icon-sm")}</span></li>'
-                   for n, e, r in TEAM)
-    team = f'''<div class="wl-col">{wl_head(3, "Who else will use wBizManager?", "Invite the people who will help you set up. Each gets an email to join.")}
-  <div class="flex flex-col gap-3"><div class="wl-inv wl-invh"><span class="w-10 shrink-0"></span><span class="{LABEL} flex-1">Email</span><span class="{LABEL} wl-role">Role</span><span class="w-8 shrink-0"></span></div>
-    <ul class="flex flex-col gap-3">{rows}</ul>
-    <span class="wl-add inline-flex items-center gap-2 self-start font-sans text-sm font-medium text-primary">{ic("circle-plus", "size-icon-sm")}Add another person</span></div>
-  {alert("info", "Roles decide what people can see", "Finance sees money but not payroll. Change roles any time in Settings › Users.")}
-  {wl_foot(button("Skip for now", extra="wl-tert", attrs=NEXT) + button("Send 3 invites", "primary", icon="send", attrs=NEXT))}</div>'''
-    # 4 plan
-    plan = f'''<div class="wl-col wide">{wl_head(4, "Your setup plan is ready", "Built from your answers. Do them in this order, or start anywhere.")}
-  <div class="wl-plangrid"><div class="rounded-xl border border-line-subtle bg-surface p-2">{plan_rows()}</div>
-    <div class="flex flex-col gap-3 rounded-xl bg-surface-muted p-5"><span class="onb-tile">{ic("clipboard-list", "size-icon-sm")}</span>
-      <p class="font-sans text-sm font-semibold text-fg-ink">How setup works</p>
-      <p class="font-sans text-13 text-fg">Each setup has a short checklist that sits beside the page you are on, and shows you where to click.</p>
-      <p class="font-sans text-13 text-fg">Leave any time. We keep your place, and your plan waits for you on Home.</p></div></div>
-  {wl_foot(button("Go to Home", attrs=NEXT) + button("Start with your books", "primary", icon="arrow-right", attrs=NEXT))}</div>'''
-    wl = (f'<div class="wl">{top}<div class="wl-body">' + views([('wel0', hero), ('wel1', biz), ('wel2', mods), ('wel3', team), ('wel4', plan)]) + '</div></div>')
-    # Home, after the welcome
-    invited = ''.join(f'<li class="flex items-center justify-between gap-3">{person(n, r)}{pill("Invited", "info")}</li>' for n, e, r in TEAM)
-    home = page('wel-home', page_header('Good morning, Ada', 'Here is where Northwind Foods Ltd stands today.')
-                + f'''<div class="wl-homegrid">
-  <div class="flex flex-col gap-4 rounded-xl border border-line-subtle bg-surface p-6"><div class="flex items-center justify-between gap-3"><div class="flex items-center gap-3"><span class="onb-tile">{ic("clipboard-list", "size-icon-sm")}</span>
-    <h2 class="font-sans text-md font-semibold text-fg-ink">Your setup plan</h2></div>{button("Start with your books", "primary", "sm", icon="arrow-right", attrs=NEXT)}</div>{plan_rows(True)}</div>
-  <div class="flex flex-col gap-6"><div class="flex flex-col gap-4 rounded-xl border border-line-subtle bg-surface p-5"><p class="font-sans text-sm font-semibold text-fg-ink">Your team</p><ul class="flex flex-col gap-3">{invited}</ul></div>
-    <div class="flex flex-col gap-2 rounded-xl bg-surface-muted p-5"><p class="font-sans text-sm font-semibold text-fg-ink">Need a hand?</p><p class="font-sans text-13 text-fg">Book a free 30-minute setup call with our team.</p>
-      <span class="inline-flex items-center gap-1.5 font-sans text-sm font-medium text-primary">Book a call{ic("arrow-right", "size-4")}</span></div></div></div>''')
-    return frame('wel', [], {'wel': ['Home']}, home, '', wl)
-
-
-WEL = dict(id='wel', steps=WEL_STEPS, groups=[dict(id='w', label='')], defaults=['acc', 'sales', 'inv'], autotick=['pay', 'exp'], scenes=[
-    dict(label='Welcome', at='hi', cls='wl-on v-wel0'),
-    dict(label='Your business', at='biz', cls='wl-on v-wel1 stg-1'),
-    dict(label='What you need', at='mods', cls='wl-on v-wel2 stg-2', autotick=True),
-    dict(label='Your team', at='team', cls='wl-on v-wel3 stg-3'),
-    dict(label='Your plan', at='plan', cls='wl-on v-wel4 stg-4'),
-    dict(label='Home', complete=True, cls='rail-home pg-wel-home'),
-])
-
-FLOWS = [INV, PAY, EXP, WEL]
+FLOWS = [INV, PAY, EXP]
 
 
 # ---------------------------------------------------------------- CSS
 def css():
     pages, crumbs, rails, navs, ats, coaches, hls, rows, sws, mss, vws = (set() for _ in range(11))
-    crumb_of = {'wel-home': 'wel', 'inv-empty': 'items', 'inv-items': 'items', 'inv-inq': 'inq', 'pay-loan': 'loan'}
+    crumb_of = {'inv-empty': 'items', 'inv-items': 'items', 'inv-inq': 'inq', 'pay-loan': 'loan'}
     for f in FLOWS:
         for sc in f['scenes']:
             for t in sc['cls'].split():
@@ -847,7 +705,7 @@ def css():
     A('.onb-body-in .mf-cbs{margin:0 -8px}')
     # answers (library Checkbox look)
     A('.mf-cbrow{transition:background-color .2s}.mf-cbrow:hover{background:var(--wbiz-color-surface-muted)}.mf-cb{transition:background-color .2s,border-color .2s}.mf-cb svg{opacity:0;transform:scale(.6);transition:opacity .2s,transform .25s cubic-bezier(.34,1.56,.64,1)}')
-    for k, *_ in PAY_OPTS + MODS:
+    for k, *_ in PAY_OPTS:
         A(f'.ans-{k} .cb-{k} .mf-cb{{border-color:var(--wbiz-color-primary);background:var(--wbiz-color-primary)}}.ans-{k} .cb-{k} .mf-cb svg{{opacity:1;transform:none}}')
     # notifications
     A('.onb-ntf{opacity:0;visibility:hidden;transform:translateY(-6px) scale(.98);transform-origin:top right;transition:opacity .2s,transform .25s cubic-bezier(.2,.8,.2,1),visibility 0s .25s}')
@@ -857,41 +715,6 @@ def css():
     A('.mf-ntfcoach{top:44px!important;right:calc(var(--wbiz-size-notifications-panel) + 16px)!important}')
     A('.proto:not(.ntf) .mf-ntfcoach,.sb-ntfoff .mf-ntfcoach{opacity:0!important;visibility:hidden!important}')
     A('.mf-form .onb-anchor{display:inline-flex}')
-    # first-login welcome
-    A('.wl{position:absolute;inset:0;z-index:70;display:flex;flex-direction:column;background:var(--wbiz-color-surface-page);transition:opacity .5s,visibility 0s .5s}')
-    A('.proto:not(.wl-on) .wl{opacity:0;visibility:hidden}.wl-on .wl{transition:opacity .4s,visibility 0s}')
-    A('.wl-top{display:grid;grid-template-columns:240px minmax(0,1fr) 240px;align-items:center;gap:24px;height:76px;padding:0 32px;border-bottom:1px solid var(--wbiz-color-line-subtle);background:var(--wbiz-color-surface)}')
-    A('.wl-top .onb-logos img{display:none}.proto:not([data-theme=dark]) .wl-top .lg-l,.proto[data-theme=dark] .wl-top .lg-d{display:block}')
-    A('.wl-stp{max-width:620px;width:100%;justify-self:center;transition:opacity .35s,transform .45s cubic-bezier(.2,.8,.2,1)}.v-wel0 .wl-stp{opacity:0;transform:translateY(-6px)}')
-    A('.wl-skip{transition:opacity .3s}.v-wel0 .wl-skip,.v-wel4 .wl-skip{opacity:0;pointer-events:none}')
-    A('.wl-tert{border-color:transparent!important;background:transparent!important;color:var(--wbiz-color-fg-muted)!important;box-shadow:none!important}.wl-tert:hover{background:var(--wbiz-color-surface-muted)!important}')
-    A('.wl-body{position:relative;flex:1;min-height:0;display:flex}.wl-body>.mf-vws{flex:1}')
-    A('.wl .mf-vw{overflow:auto;align-items:center;justify-content:center;padding:40px 32px}')
-    A('.wl-col{width:640px;max-width:100%;display:flex;flex-direction:column;gap:32px}.wl-col.wide{width:920px}')
-    A('.wl-foot{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:24px;border-top:1px solid var(--wbiz-color-line-subtle)}.wl-foot>div{display:flex;gap:12px}')
-    A('.wl-chip{display:inline-flex;align-items:center;height:36px;padding:0 16px;border-radius:999px;border:1px solid var(--wbiz-color-line);background:var(--wbiz-color-surface);font:400 14px/1 var(--wbiz-fontFamily-sans);color:var(--wbiz-color-fg)}')
-    A('.wl-chip.on{border-color:var(--wbiz-color-primary);background:var(--wbiz-color-primary-muted);color:var(--wbiz-color-primary);font-weight:500}')
-    A('.wl-opt{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border-radius:12px;border:1px solid var(--wbiz-color-line);background:var(--wbiz-color-surface)}.wl-opt.on{border-color:var(--wbiz-color-primary);background:var(--wbiz-color-primary-subtle)}')
-    A('.wl-radio{width:18px;height:18px;margin-top:1px;flex:none;border-radius:999px;border:1.5px solid var(--wbiz-color-line);background:var(--wbiz-color-surface)}.wl-opt.on .wl-radio{border:5px solid var(--wbiz-color-primary)}')
-    A('.wl-mods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}')
-    A('.wl-mod{display:flex;flex-direction:column;gap:14px;padding:18px;border-radius:14px;border:1px solid var(--wbiz-color-line-subtle);background:var(--wbiz-color-surface);cursor:pointer;transition:border-color .25s,background-color .25s,box-shadow .25s,transform .2s}')
-    A('.wl-mod:hover{border-color:var(--wbiz-color-line);transform:translateY(-1px)}')
-    A(','.join(f'.ans-{k} .cb-{k}.wl-mod' for k, *_ in MODS) + '{border-color:var(--wbiz-color-primary);background:var(--wbiz-color-primary-subtle);box-shadow:0 0 0 3px color-mix(in srgb,var(--wbiz-color-primary) 12%,transparent)}')
-    A('.wl-plan{counter-reset:pl;display:flex;flex-direction:column}')
-    A('.wl-pl{display:grid;grid-template-rows:1fr;transition:grid-template-rows .45s cubic-bezier(.2,.8,.2,1),opacity .3s}.wl-plin{min-height:0;overflow:hidden}.wl-plrow{display:flex;align-items:center;gap:14px;padding:10px 14px}')
-    A('.wl-pl+.wl-pl .wl-plrow{border-top:1px solid var(--wbiz-color-line-subtle)}.wl-plan.home .wl-plrow{padding:12px 4px}.wl-t9{width:36px;height:36px}.wl-top .onb-logos img{height:30px;width:auto}')
-    A('.wl-num{counter-increment:pl;width:20px;flex:none;text-align:center;font:600 13px/1 var(--wbiz-fontFamily-sans);color:var(--wbiz-color-fg-muted)}.wl-num::before{content:counter(pl)}')
-    A(''.join(f'.proto:not(.ans-{k}) .pl-{k}{{grid-template-rows:0fr;opacity:0}}.proto:not(.ans-{k}) .pl-{k} .wl-num{{counter-increment:none}}.proto:not(.ans-{k}) .pl-{k} .wl-plrow{{border-top-width:0}}' for k, *_ in MODS))
-    A('.wl-plangrid{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:24px;align-items:start}.wl-homegrid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:24px;align-items:start}')
-    A('.wl-hero{width:100%;max-width:1200px;display:grid;grid-template-columns:minmax(0,1fr) 500px;gap:72px;align-items:center}.wl-intro{display:flex;flex-direction:column;gap:32px;max-width:600px}')
-    A('.wl-h1{font-size:40px;line-height:48px}')
-    A('.wl-art{position:relative;height:540px;border-radius:24px;background:linear-gradient(160deg,var(--wbiz-color-primary-subtle),var(--wbiz-color-primary-muted))}')
-    A('.wl-card{position:absolute;display:flex;gap:12px;border-radius:16px;border:1px solid var(--wbiz-color-line-subtle);background:var(--wbiz-color-surface);box-shadow:var(--wbiz-shadow-md);padding:16px 18px}')
-    A('.wl-c1{left:44px;right:44px;top:56px;flex-direction:column;gap:14px;padding:20px}.wl-c2{left:-32px;bottom:132px;align-items:center;gap:28px}.wl-c3{right:-28px;bottom:44px;align-items:center}')
-    A('.v-wel0 .wl-card{animation:wlfloat .7s cubic-bezier(.2,.8,.2,1) backwards}.v-wel0 .wl-c1{animation-delay:.25s}.v-wel0 .wl-c2{animation-delay:.5s}.v-wel0 .wl-c3{animation-delay:.7s}@keyframes wlfloat{from{opacity:0;transform:translateY(16px)}}')
-    A('.wl-mrow{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:10px;font:500 14px/1.3 var(--wbiz-fontFamily-sans);color:var(--wbiz-color-fg-ink)}.wl-mrow.now{background:var(--wbiz-color-primary-subtle);box-shadow:inset 0 0 0 1px var(--wbiz-color-primary)}')
-    A('.wl-mdot{display:inline-flex;width:22px;height:22px;flex:none;align-items:center;justify-content:center;border-radius:999px;border:1.5px solid var(--wbiz-color-line);font-size:12px;color:var(--wbiz-color-fg-muted)}.wl-mrow.now .wl-mdot{border-color:var(--wbiz-color-primary);background:var(--wbiz-color-primary);color:var(--wbiz-color-fg-inverse)}')
-    A('.wl-inv{display:flex;align-items:center;gap:12px}.wl-role{width:190px;flex:none}.wl-add{margin-left:52px}')
     return '\n'.join(out) + '\n'
 
 
@@ -899,11 +722,11 @@ def css():
 def export_storybook(out):
     out = pathlib.Path(out)
     out.mkdir(parents=True, exist_ok=True)
-    for fid, fn in (('inv', inv_frame), ('pay', pay_frame), ('exp', exp_frame), ('wel', wel_frame)):
+    for fid, fn in (('inv', inv_frame), ('pay', pay_frame), ('exp', exp_frame)):
         (out / f'frame-{fid}.html').write_text(fn().replace('[[', '{{').replace(']]', '}}'))
     (out / 'flows.css').write_text(css())
     (out / 'flows.json').write_text(json.dumps({f['id']: f for f in FLOWS}, ensure_ascii=False, indent=1))
-    print('wrote', out, '(inv, pay, exp, wel)')
+    print('wrote', out, '(inv, pay, exp)')
 
 
 if __name__ == '__main__' and sys.argv[1:2] == ['--storybook']:

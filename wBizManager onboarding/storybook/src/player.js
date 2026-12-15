@@ -4,14 +4,13 @@
 //
 // Two kinds of flow:
 // - 'acc' and 'vat' share frame.html and scenes.json (the Accounting flows).
-// - 'inv', 'pay', 'exp' and 'wel' each have frame-<id>.html, described in flows.json. Their steps can be
+// - 'inv', 'pay' and 'exp' each have frame-<id>.html, described in flows.json. Their steps can be
 //   optional (shown only for an answer the user ticked), scenes can need an answer, and a step can
 //   wait on someone else.
 import frameHtml from './generated/frame.html?raw';
 import frameInv from './generated/frame-inv.html?raw';
 import framePay from './generated/frame-pay.html?raw';
 import frameExp from './generated/frame-exp.html?raw';
-import frameWel from './generated/frame-wel.html?raw';
 import data from './generated/scenes.json';
 import flows from './generated/flows.json';
 import logo from './generated/wbizmanager-logo.png';
@@ -22,7 +21,7 @@ import markDark from './generated/wbizmanager-mark-dark.png';
 const W = 1440;
 const H = 900; // the ERP screen alone, no player header
 const HOLE = /\{\{\s*([\w.]+)\s*\}\}/g;
-const FRAMES = { acc: frameHtml, vat: frameHtml, inv: frameInv, pay: framePay, exp: frameExp, wel: frameWel };
+const FRAMES = { acc: frameHtml, vat: frameHtml, inv: frameInv, pay: framePay, exp: frameExp };
 const get = (o, path) => path.split('.').reduce((v, k) => (v == null ? v : v[k]), o);
 
 // ---------------------------------------------------------------- Accounting and VAT
@@ -99,12 +98,11 @@ function flowVals(cfg, state, go) {
     unread: sc.unread ?? '3',
     next: () => go(i === list.length - 1 ? 0 : i + 1),
     prev: () => go(i - 1),
-    last: () => go(list.length - 1),
   };
 }
 
 /**
- * @param {'acc'|'vat'|'inv'|'pay'|'exp'|'wel'} flow
+ * @param {'acc'|'vat'|'inv'|'pay'|'exp'} flow
  * @param {number} scene index to land on
  * @param {{autoplay?: boolean}} opts autoplay steps through the whole flow until someone clicks.
  */
@@ -121,7 +119,7 @@ export function mountFlow(flow, scene = 0, opts = {}) {
   const root = tpl.content.firstElementChild;
   outer.appendChild(root);
 
-  const state = { i: 0, vals: {}, ans: new Set(cfg?.defaults ?? []) };
+  const state = { i: 0, vals: {}, ans: new Set() };
   // Classes the chrome adds (collapsed menu, open menus). Scene changes rewrite the root's class
   // attribute, so these are kept here and put back after every render.
   const chrome = new Set();
@@ -175,7 +173,6 @@ export function mountFlow(flow, scene = 0, opts = {}) {
     btn('collapse').setAttribute('aria-expanded', String(!on));
     btn('collapse').setAttribute('aria-label', on ? 'Expand menu' : 'Collapse menu');
   });
-  // The welcome screens have their own theme toggle, so there can be two.
   const themeBtns = root.querySelectorAll('[data-act="theme"]');
   themeBtns.forEach((t) =>
     t.addEventListener('click', () => {
@@ -282,7 +279,7 @@ export function mountFlow(flow, scene = 0, opts = {}) {
     ticks.forEach(clearTimeout);
     ticks = [];
     if (timer && cfg?.autotick && state.vals.scene?.autotick) {
-      state.ans = new Set(cfg.defaults ?? []);
+      state.ans.clear();
       render();
       cfg.autotick.forEach((k, j) => ticks.push(setTimeout(() => timer && toggleAnswer(k), 1100 + j * 650)));
     }
