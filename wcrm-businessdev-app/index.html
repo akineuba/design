@@ -73,16 +73,9 @@ h1,h2,h3,h4,h5,p{margin:0}
 .ghost .rip,.chip .rip,.out .rip{background:#e31b2d26}
 
 /* app bar */
-.abar{flex:none;height:56px;background:var(--surf);border-bottom:1px solid var(--line2);display:flex;align-items:center;gap:12px;padding:0 16px}
-.abar img{width:36px;height:26px;object-fit:contain}
-.abar .ibtn{width:36px;height:36px}
-.abar .tt{flex:1;display:flex;flex-direction:column;gap:1px}
-.abar h1{font-size:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:700;color:var(--ink2);line-height:1.15}
 .ibtn{width:40px;height:40px;border-radius:20px;background:var(--chip);border:0;display:grid;place-items:center;color:var(--ink);transition:transform .2s var(--spring),background .2s}
 .ibtn:active{transform:scale(.9)}
 .ibtn.av{border:2px solid var(--line);font-weight:700;font-size:12px;color:var(--mut)}
-.ibtn.gear .i{transition:transform .6s var(--ease)}
-.ibtn.gear:hover .i{transform:rotate(90deg)}
 .sub{flex:none;height:64px;background:var(--surf);border-bottom:1px solid var(--line2);display:grid;grid-template-columns:48px 1fr 48px;align-items:center;padding:0 8px}
 .sub .tt{text-align:center;display:flex;flex-direction:column;gap:1px;overflow:hidden}
 .sub small{font-size:11px;color:var(--mut)}
@@ -236,11 +229,19 @@ details.more[open] summary .i{transform:rotate(180deg)}
 details.more .fs{padding-top:10px;animation:inF .3s}
 
 /* home */
-.welc{display:flex;justify-content:space-between;align-items:flex-end;gap:8px}
-.welc h2{font-size:22px;font-weight:700;line-height:1.2}
-.welc p{font-size:12px;color:var(--mut);margin-top:3px}
-.ychip{display:inline-flex;align-items:center;gap:5px;background:var(--bluebg);color:var(--blue);font-weight:600;font-size:11px;padding:5px 9px;border-radius:999px}
-.ychip::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--blue);animation:blink 1.6s infinite}
+.ptl{display:flex;align-items:center;gap:10px;min-height:44px}
+.ptl img{width:30px;height:22px;object-fit:contain;flex:none}
+.ptl .tx{flex:1;min-width:0}
+.ptl h1{font-size:24px;font-weight:800;line-height:1.15;letter-spacing:-.2px;color:var(--ink2);overflow-wrap:anywhere}
+.ptl p{font-size:12px;color:var(--mut);margin-top:3px}
+.ptl .av{width:38px;height:38px;flex:none}
+.minibar{position:absolute;left:0;right:0;top:0;height:44px;z-index:5;display:flex;flex-direction:row;align-items:center;justify-content:center;gap:8px;padding:0 56px;font-size:15px;color:var(--ink);background:color-mix(in srgb,var(--surf) 90%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--line2);opacity:0;transform:translateY(-6px);pointer-events:none;transition:opacity .22s,transform .3s var(--ease)}
+.minibar.on{opacity:1;transform:none;pointer-events:auto}
+.minibar img{width:22px;height:16px;object-fit:contain;flex:none}
+.minibar b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.minibar .av{position:absolute;right:12px;top:7px;width:30px;height:30px;font-size:10px}
+#app.tabscr .sbar{background:var(--bg)}
+#app.tabscr.minion .sbar{background:color-mix(in srgb,var(--surf) 90%,var(--bg))}
 @keyframes blink{50%{opacity:.25}}
 .kpis{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
 .kpi{position:relative;overflow:hidden;text-align:left;height:100px;border-radius:16px;padding:12px;background:var(--surf);border:1px solid var(--line);display:flex;flex-direction:column;gap:4px}
@@ -683,7 +684,10 @@ const uname=id=>U(id)?.name||'Unassigned';
 const log=(ev,o)=>{S.acts.unshift({id:'e'+uid(),kind:'event',ev,by:ME,at:Date.now(),...o})};
 
 /* ---------- shared pieces ---------- */
-const abar=t=>`<header class="abar"><img class="only-l" src="${IMG.mark}" alt="Wragby"><img class="only-d" src="${IMG.markD}" alt="Wragby"><div class="tt"><h1>${t}</h1></div><button class="ibtn gear" data-go="settings" aria-label="Settings">${ic('settings',20)}</button><button class="ibtn av" data-act="profile" aria-label="Profile">${esc(ini(meName()))}</button></header>`;
+const marks=(c='')=>`<img class="only-l ${c}" src="${IMG.mark}" alt="Wragby"><img class="only-d ${c}" src="${IMG.markD}" alt="Wragby">`;
+const avBtn=(x='')=>`<button class="ibtn av" data-act="profile" aria-label="Profile" ${x}>${esc(ini(meName()))}</button>`;
+const abar=t=>`<header class="minibar" inert>${marks()}<b>${esc(t)}</b>${avBtn()}</header>`;
+const ptl=(t,sub)=>`<div class="ptl rise">${marks()}<div class="tx"><h1>${t}</h1>${sub?`<p>${sub}</p>`:''}</div>${avBtn()}</div>`;
 const sub=(k,t,right='')=>`<header class="sub"><button class="ibtn" data-act="back" aria-label="Back">${ic('back',20)}</button><div class="tt"><small id="kick">${esc(k)}</small><h1>${esc(t)}</h1></div><div>${right}</div></header>`;
 const editBtn=(go,id)=>`<button class="ibtn" data-go="${go}" data-id="${id}" aria-label="Edit">${ic('edit',20)}</button>`;
 const empty=(t,s,btn='')=>`<div class="empty rise"><div class="eic">${ic('search',28)}</div><b>${t}</b><p>${s}</p>${btn}</div>`;
@@ -778,8 +782,7 @@ V.home=()=>{const d=S.deals,won=d.filter(x=>x.status==='won'),open=d.filter(x=>x
  const rec=[...S.acts].sort((a,b)=>b.at-a.at).slice(0,4);
  const C=2*Math.PI*49;
  const bar=(l,n,c)=>`<div class="bar"><div class="row"><span>${l}</span><b>${n}</b></div><div class="track"><i data-w="${n/tot*100}" style="background:${c}"></i></div></div>`;
- return {tab:'home',head:abar('Home'),body:`
- <div class="welc rise" style="--i:0"><div><h2>Welcome back, ${esc(S.me.first)}</h2><p>Here’s your business development pulse.</p></div><span class="ychip">${new Date().getFullYear()}</span></div>
+ return {tab:'home',head:abar('Home'),ttl:`Welcome back, ${esc(S.me.first)}`,tsub:'Here’s your business development pulse.',body:`
  <div class="kpis">
   <button class="kpi g rise" style="--i:1" data-tab="deals"><span>Total deals</span><b data-count="${d.length}">0</b><em>${open.length} open · ${won.length} won</em></button>
   <button class="kpi rise" style="--i:2" data-tab="contacts"><span>Contacts</span><b data-count="${S.contacts.length}">0</b><em>Across ${S.companies.length} companies</em></button>
@@ -811,7 +814,7 @@ LISTS.deals=()=>{const u=UI.deals,arr=dealsF();
 V.deals=()=>{const u=UI.deals,all=S.deals,open=all.filter(d=>d.status==='open');const fc=fCount(u);
  const chips=[];if(u.pipe)chips.push(['pipe','Pipeline: '+u.pipe]);if(u.status)chips.push(['status','Status: '+{open:'Open',won:'Won',lost:'Lost'}[u.status]]);if(u.close)chips.push(['close','Close: '+(u.close==='custom'?`${u.from?fD(u.from):'…'} – ${u.to?fD(u.to):'…'}`:CLOSES.find(c=>c[0]===u.close)[1])]);
  const [lh,n]=LISTS.deals();
- return {tab:'deals',head:abar('Deals'),fab:'new-deal',body:`
+ return {tab:'deals',head:abar('Deals'),ttl:'Deals',fab:'new-deal',body:`
  <div class="sums"><div class="sum rise" style="--i:0"><span>Total deals · ${all.length}</span><b data-count="${all.reduce((s,d)=>s+ +d.amount,0)}" data-f="nc">${NC(all.reduce((s,d)=>s+ +d.amount,0))}</b><em>Across all pipelines</em></div><div class="sum o rise" style="--i:1"><span>Open · ${open.length}</span><b data-count="${open.reduce((s,d)=>s+ +d.amount,0)}" data-f="nc">${NC(open.reduce((s,d)=>s+ +d.amount,0))}</b><em>Needs follow-up</em></div></div>
  <div class="sec-t rise" style="--i:2"><h3>Active deals<small id="cnt">${recs(n)}</small></h3><div class="mode" role="group" aria-label="View"><button class="${u.mode==='list'?'on':''}" data-act="dmode" data-v="list" aria-pressed="${u.mode==='list'}">${ic('list',14)}List</button><button class="${u.mode==='board'?'on':''}" data-act="dmode" data-v="board" aria-pressed="${u.mode==='board'}">${ic('board',14)}Pipeline</button></div></div>
  <div class="srch rise" style="--i:3"><label class="sbox">${ic('search',20)}<input id="q" type="search" data-q="deals" value="${esc(u.q)}" placeholder="Search deals or companies" aria-label="Search deals"></label><button class="fbtn" data-act="deal-filter" aria-label="Filter deals">${ic('filter',20)}${fc?`<span class="cnt">${fc}</span>`:''}</button></div>
@@ -821,7 +824,7 @@ V.deals=()=>{const u=UI.deals,all=S.deals,open=all.filter(d=>d.status==='open');
 
 LISTS.companies=()=>{const a=coF();return [a.length?`<div class="list">${a.map(coCard).join('')}</div>`:empty('No companies found','Try another name, email or website.'),a.length]};
 V.companies=()=>{const u=UI.companies,[lh,n]=LISTS.companies(),fc=(u.ind?1:0)+(u.type?1:0);
- return {tab:'companies',head:abar('Companies'),fab:'new-co',body:`
+ return {tab:'companies',head:abar('Companies'),ttl:'Companies',fab:'new-co',body:`
  <div class="sec-t rise"><h3>Company book<small id="cnt">${recs(n)}</small></h3></div>
  <div class="srch rise" style="--i:1"><label class="sbox">${ic('search',20)}<input id="q" type="search" data-q="companies" value="${esc(u.q)}" placeholder="Search name, email or website" aria-label="Search companies"></label><button class="fbtn" data-act="co-filter" aria-label="Filter companies">${ic('filter',20)}${fc?`<span class="cnt">${fc}</span>`:''}</button></div>
  <div class="chips rise" style="--i:2">${[['all','All',S.companies.length],['mine','My companies',S.companies.filter(c=>c.owner===ME).length],['un','Unassigned',S.companies.filter(c=>!c.owner).length]].map(([v,l,k])=>`<button class="chip ${u.seg===v?'on':''}" data-act="coseg" data-v="${v}">${l}<span class="n">${k}</span></button>`).join('')}</div>
@@ -829,7 +832,7 @@ V.companies=()=>{const u=UI.companies,[lh,n]=LISTS.companies(),fc=(u.ind?1:0)+(u
 
 LISTS.contacts=()=>{const a=ctF();return [a.length?`<div class="list">${a.map(ctCard).join('')}</div>`:empty('No contacts found','Try another name, email or company.'),a.length]};
 V.contacts=()=>{const u=UI.contacts,[lh,n]=LISTS.contacts();
- return {tab:'contacts',head:abar('Contacts'),fab:'new-ct',body:`
+ return {tab:'contacts',head:abar('Contacts'),ttl:'Contacts',fab:'new-ct',body:`
  <div class="sec-t rise"><h3>Active contacts<small id="cnt">${recs(n)}</small></h3></div>
  <div class="srch rise" style="--i:1"><label class="sbox">${ic('search',20)}<input id="q" type="search" data-q="contacts" value="${esc(u.q)}" placeholder="Search contacts" aria-label="Search contacts"></label></div>
  <div class="chips rise" style="--i:2"><button class="chip ${u.seg==='all'&&!u.co?'on':''}" data-act="ctseg" data-v="all">All contacts</button><button class="chip ${u.seg==='mine'?'on':''}" data-act="ctseg" data-v="mine">Owner: Me</button><button class="chip ${u.co?'on':''}" data-act="ctco">${u.co?esc(cname(u.co)):'Company'} ${ic('down',14)}</button>${u.co?`<button class="chip fchip" data-act="ctco-x" aria-label="Clear company filter">Clear<span>${ic('close',12)}</span></button>`:''}</div>
@@ -839,7 +842,7 @@ LISTS.activity=()=>{const u=UI.activity,a=actF();
  if(u.tab==='tasks'){const s=[...a].sort((x,y)=>(x.status==='Completed')-(y.status==='Completed')||x.due.localeCompare(y.due));return [s.length?`<div class="list">${s.map(taskCard).join('')}</div>`:empty('No tasks here','Create a task to keep the next step moving.','<button class="btn sm" data-act="new-task">New task</button>'),s.length]}
  return [a.length?`<div class="list">${timeline(a)}</div>`:empty('Nothing logged yet','Add a note after your next call or meeting.','<button class="btn sm" data-act="new-note">Add note</button>'),a.length]};
 V.activity=()=>{const u=UI.activity,[lh,n]=LISTS.activity(),fc=(u.co?1:0)+(u.range?1:0),tc=S.acts.filter(a=>dkey(a.at)===plus(0)).length;
- return {tab:'activity',head:abar('Activity'),fab:'act-new',body:`
+ return {tab:'activity',head:abar('Activity'),ttl:'Activity',fab:'act-new',body:`
  <div class="seg rise">${[['all','All'],['notes','Notes'],['tasks','Tasks'],['updates','Updates']].map(([v,l])=>`<button class="chip ${u.tab===v?'on':''}" data-act="atab" data-v="${v}">${l}</button>`).join('')}</div>
  <div class="srch rise" style="--i:1"><label class="sbox">${ic('search',20)}<input id="q" type="search" data-q="activity" value="${esc(u.q)}" placeholder="Search activity details" aria-label="Search activity"></label><button class="fbtn" data-act="act-filter" aria-label="Filter activity">${ic('filter',20)}${fc?`<span class="cnt">${fc}</span>`:''}</button></div>
  ${u.tab==='tasks'?`<div class="chips rise" style="--i:2">${[['all','All'],['mine','My tasks'],['Pending','Pending'],['In progress','In progress'],['Completed','Completed']].map(([v,l])=>`<button class="chip ${u.tsub===v?'on':''}" data-act="tsub" data-v="${esc(v)}">${l}</button>`).join('')}</div>`:''}
@@ -968,14 +971,15 @@ V.meform=()=>{const m=S.me;
 
 /* ---------- render engine ---------- */
 const view=$('#view'),nav=$('#nav');
-function build(r){if(r.raw)return r.raw;return `${r.head||''}<div class="body">${r.body}</div>${r.foot?`<div class="foot">${r.foot}</div>`:''}${r.fab?`<button class="fab" data-act="${r.fab}" aria-label="Create new">${ic('plus',24)}</button>`:''}`}
+function build(r){if(r.raw)return r.raw;return `${r.head||''}<div class="body">${r.ttl?ptl(r.ttl,r.tsub):''}${r.body}</div>${r.foot?`<div class="foot">${r.foot}</div>`:''}${r.fab?`<button class="fab" data-act="${r.fab}" aria-label="Create new">${ic('plus',24)}</button>`:''}`}
 function show(dir='f'){const top=stack.at(-1),r=V[top.v](top);
  $$('.screen.out-l,.screen.out-r,.screen.out-f,.screen.out-z',view).forEach(x=>x.remove());
  const old=view.lastElementChild,el=document.createElement('section');el.className='screen '+(r.cls||'');el.innerHTML=build(r);el._r=r;view.append(el);
  if(old){if(RM)old.remove();else{el.classList.add('in-'+dir);old.classList.add('out-'+({r:'l',l:'r',f:'f',z:'z'})[dir]);old.style.pointerEvents='none';setTimeout(()=>old.remove(),420)}}
- nav.hidden=!r.tab;if(r.tab)setTab(r.tab);
+ nav.hidden=!r.tab;if(r.tab)setTab(r.tab);$('#app').classList.toggle('tabscr',!!r.tab);syncMini(el);
  r.after?.(el,false);if(top.flash){const f=$(`[data-key="${top.flash}"]`,el);f&&setTimeout(()=>f.classList.add('flash'),350);delete top.flash}}
-function refresh(flash){const el=view.lastElementChild,top=stack.at(-1);if(!el||!top)return;const r=V[top.v](top),st=$('.body',el)?.scrollTop||0;el.classList.add('static');el.innerHTML=build(r);el._r=r;const b=$('.body',el);if(b)b.scrollTop=st;r.after?.(el,true);if(flash){const f=$(`[data-key="${flash}"]`,el);if(f){f.classList.remove('flash');void f.offsetWidth;f.classList.add('flash')}}}
+function refresh(flash){const el=view.lastElementChild,top=stack.at(-1);if(!el||!top)return;const r=V[top.v](top),st=$('.body',el)?.scrollTop||0;el.classList.add('static');el.innerHTML=build(r);el._r=r;const b=$('.body',el);if(b)b.scrollTop=st;syncMini(el);r.after?.(el,true);if(flash){const f=$(`[data-key="${flash}"]`,el);if(f){f.classList.remove('flash');void f.offsetWidth;f.classList.add('flash')}}}
+function syncMini(el){const b=$('.body',el),m=$('.minibar',el),on=!!(m&&b&&b.scrollTop>52);if(m){m.classList.toggle('on',on);m.inert=!on}$('#app').classList.toggle('minion',on)}
 function relist(){const top=stack.at(-1),L=LISTS[top.v];if(!L)return;const[h,n]=L();const l=$('#list');if(l)l.innerHTML=h;const c=$('#cnt');if(c)c.textContent=top.v==='activity'?String(n):recs(n)}
 const go=(v,p={})=>{stack.push({v,...p});show('r')};
 const back=()=>{if(stack.length>1){stack.pop();show('l')}else tab('home')};
@@ -1048,9 +1052,10 @@ const A={
  back:(t)=>{const f=$('#frm');const st=f&&$('.steps',f);if(st&&st.dataset.step==='2'){setStep(f,1);return}back()},
  'close-sheet':()=>closeSheet(),
  profile:()=>openSheet(`<div class="prof"><span class="av xl">${esc(ini(meName()))}</span><div><b>${esc(meName())}</b><small>${esc(S.me.job||'')} · Wragby</small></div></div>
-  <div class="opts"><button class="mrow red" data-act="logout">${ic('logout',20)}Log out</button></div>`,'Profile'),
+  <div class="opts"><button class="mrow" data-act="open-settings">${ic('settings',20)}Settings</button><button class="mrow red" data-act="logout">${ic('logout',20)}Log out</button></div>`,'Profile'),
  'set-theme':t=>setTheme(t.dataset.v,t),
  'toggle-theme':t=>setTheme(isDark()?'light':'dark',t),
+ 'open-settings':()=>{closeSheet(true);go('settings')},
  logout:()=>{closeSheet();AUTH=false;try{localStorage.removeItem(AKEY)}catch(e){}stack=[{v:'login'}];show('f')},
  eye:t=>{const i=$('#f-pw');const sh=i.type==='password';i.type=sh?'text':'password';t.classList.toggle('on',sh);t.setAttribute('aria-label',sh?'Hide password':'Show password')},
  forgot:()=>openSheet(`<h3>Reset your password</h3><p class="c">Password resets are handled by your wCRM administrator. Ask them to send you a reset link.</p><button class="btn" data-act="close-sheet">Got it</button>`,'Reset password'),
@@ -1131,6 +1136,7 @@ app.addEventListener('click',e=>{
  if(t.dataset.act){const fn=A[t.dataset.act];if(fn){e.preventDefault();fn(t,e)}return}
  if(t.dataset.tab){closeSheet(true);const v=t.dataset.tab;if(t.classList.contains('nv')&&stack.length===1&&stack[0].v===v){$('.body',view.lastElementChild)?.scrollTo({top:0,behavior:'smooth'});return}tab(v);return}
  if(t.dataset.go){e.preventDefault();const p={};if(t.dataset.id)p.id=t.dataset.id;go(t.dataset.go,p)}});
+app.addEventListener('scroll',e=>{const b=e.target;if(b.classList?.contains('body')&&b.parentElement===view.lastElementChild)syncMini(b.parentElement)},true);
 app.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('[role=button]')){e.preventDefault();e.target.click()}if(e.key==='Escape'&&$('.sheet',layer))closeSheet()});
 app.addEventListener('pointerdown',e=>{const b=e.target.closest('.btn,.chip,.qa button');if(!b||RM)return;const r=b.getBoundingClientRect(),s=document.createElement('span');s.className='rip';s.style.left=e.clientX-r.left+'px';s.style.top=e.clientY-r.top+'px';if(getComputedStyle(b).position==='static')b.style.position='relative';b.style.overflow='hidden';b.append(s);setTimeout(()=>s.remove(),650)});
 app.addEventListener('input',e=>{const t=e.target;t.closest('.f')?.classList.remove('err');

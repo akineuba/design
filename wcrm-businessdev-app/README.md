@@ -17,7 +17,7 @@ Open `index.html` in a browser. It's self-contained: logo, icons and script are 
 | Move and close deals | Stage tracker, Move stage sheet, one-tap Next on the board, Close as won (with a celebration) or lost (with a reason), Reopen |
 | Tasks | Create with start and due dates and an assignee, change status, mark complete (with confirmation and undo), edit, delete |
 | Notes | Call, Meeting or General notes with takeaways and next steps, linked to a company, contact and deal, with an optional follow-up task |
-| Settings | Account details (name, email, phone, job title, department) that you can edit, app theme (Light, Dark or System, which follows the device), and Log out. Open it from the gear icon in the header. |
+| Settings | Account details (name, email, phone, job title, department) that you can edit, app theme (Light, Dark or System, which follows the device), and Log out. Open it from your profile picture (top right of each tab), then Settings. |
 | Activity history | Timeline grouped by day (All / Notes / Tasks / Updates), search, filter by company and period. Every create, move, close and link is logged automatically. |
 
 ## What was left out
