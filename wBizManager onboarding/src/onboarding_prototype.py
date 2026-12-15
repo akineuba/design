@@ -347,7 +347,24 @@ def dock_sb():
         linked = button(label, 'primary', 'sm', icon=icon, attrs=NEXT) if icon else button(label, 'primary', 'sm', attrs=NEXT)
         assert plain in d, label
         d = d.replace(plain, linked)
+    for label, act, new in (('Shrink to a bar', 'dock-min', 'Minimise checklist'), ('Hide', 'dock-close', 'Close checklist')):
+        old = f'<button type="button" class="onb-icobtn" aria-label="{label}">'
+        assert old in d, label
+        d = d.replace(old, f'<button type="button" class="onb-icobtn" data-act="{act}" aria-label="{new}" title="{new}">')
     return d
+
+
+def sb_bar():
+    """Storybook only: the slim bar a minimised checklist becomes, and the button a closed one
+    leaves behind. Text and progress follow the scene."""
+    return f'''<div class="onb-bar slim">
+  <span class="onb-tile">{ic("clipboard-list", "size-icon-sm")}</span>
+  <div class="flex min-w-0 flex-1 flex-col" title="[[ barSub ]]"><span class="font-sans text-13 font-semibold text-fg-ink">[[ barTitle ]]</span><span class="truncate font-sans text-xs text-fg-muted">[[ barSub ]]</span></div>
+  <div class="onb-minitrack"><i style="width: [[ pct ]]"></i></div>
+  <button type="button" data-act="dock-open" class="{BTN} h-control-2xs px-2.5 gap-1.5 text-13 border-transparent bg-transparent text-primary">{ic("chevron-up", "size-icon-sm")}Show steps</button>
+</div>
+<button type="button" data-act="dock-open" class="sb-launch" aria-label="Open the setup checklist"><span class="onb-tile">{ic("clipboard-list", "size-icon-sm")}</span>
+  <span class="flex flex-col items-start"><span class="font-sans text-13 font-semibold text-fg-ink">[[ setupName ]]</span><span class="font-sans text-xs text-fg-muted">[[ progText ]]</span></span></button>'''
 
 
 def dock():
@@ -370,7 +387,9 @@ def dock():
 </div></aside>'''
 
 
-def bar_and_card():
+def bar_and_card(sb=False):
+    if sb:
+        return sb_bar() + bar_and_card().split('</div>\n<div class="onb-bar card">', 1)[1].join(['<div class="onb-bar card">', ''])
     return f'''<div class="onb-bar slim">
   <span class="onb-tile">{ic("clipboard-list", "size-icon-sm")}</span>
   <div class="flex min-w-0 flex-1 flex-col"><span class="font-sans text-13 font-semibold text-fg-ink">VAT setup · Step 4 of 7</span><span class="truncate font-sans text-xs text-fg-muted">Create the VAT tax</span></div>
@@ -721,7 +740,7 @@ def markup(logo, sb=False):
     </div>
     <div class="onb-dim"></div>
     {tax_panel()}
-    {bar_and_card()}
+    {bar_and_card(sb)}
   </div>
 </div>'''
 
@@ -824,9 +843,10 @@ def export_storybook(out):
     plus copies of the library stylesheet and logo."""
     out = pathlib.Path(out)
     out.mkdir(parents=True, exist_ok=True)
-    (out / 'frame.html').write_text(markup('__LOGO__', sb=True).replace('[[', '{{').replace(']]', '}}'))
+    (out / 'frame.html').write_text(markup('__LOGO__', sb=True).replace('[[', '{{').replace(']]', '}}')
+                                  .replace('the bar below keeps', 'the bar at the top keeps'))  # Storybook pins the bar top right
     (out / 'onboarding.css').write_text(css())
-    (out / 'scenes.json').write_text(json.dumps({'scenes': SCENES, 'groups': GROUPS_JS}, ensure_ascii=False, indent=1))
+    (out / 'scenes.json').write_text(json.dumps({'scenes': SCENES, 'groups': GROUPS_JS, 'titles': {'a': [t for _, t, _ in ACC_STEPS], 'v': [t for _, t, _ in VAT_STEPS]}}, ensure_ascii=False, indent=1))
     lib = pathlib.Path(__file__).parent / 'library'
     for name in ('wbiz-library.css', 'wbizmanager-logo.png', 'wbizmanager-logo-dark.png', 'wbizmanager-mark.png', 'wbizmanager-mark-dark.png'):
         (out / name).write_bytes((lib / name).read_bytes())

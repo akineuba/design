@@ -47,11 +47,22 @@ function accVals(flow, state, go) {
     gr,
     pct: ((sc.done / 7) * 100).toFixed(1) + '%',
     progText: sc.done + ' of 7 done',
+    ...barVals(flow === 'acc' ? 'Accounting setup' : 'VAT setup', sc.cur ? sc.cur - 1 : 7, 7, data.titles[p]),
     next: () => go(i === list.length - 1 ? 0 : i + 1),
     prev: () => go(i - 1),
     // Add New on a page only moves the flow on in the scene that points at it.
     addAcc: () => sc.cls.includes('k-v1') && go(i + 1),
     addTax: () => sc.cls.includes('k-v3') && go(i + 1),
+  };
+}
+
+// The slim bar a minimised checklist becomes, and the button a closed one leaves behind.
+function barVals(name, at, n, titles) {
+  const done = at >= n;
+  return {
+    setupName: name,
+    barTitle: done ? name : `${name} · Step ${at + 1} of ${n}`,
+    barSub: done ? 'All done' : titles[at],
   };
 }
 
@@ -92,6 +103,7 @@ function flowVals(cfg, state, go) {
     gspan,
     pct: ((at / vis.length) * 100).toFixed(1) + '%',
     progText: `${at} of ${vis.length} done`,
+    ...barVals(cfg.title, at, vis.length, vis.map((s) => s.title)),
     stepOf: `${Math.min(at + 1, vis.length)} of ${vis.length}`,
     crumb: sc.crumb ?? '',
     bell: sc.bell ?? '3',
@@ -201,6 +213,14 @@ export function mountFlow(flow, scene = 0, opts = {}) {
       btn('notif').setAttribute('aria-expanded', 'true');
     }
   });
+  // The checklist: minimise it to a slim bar, close it to a small button, open it again from either.
+  // The choice stays as scenes change, until the user opens the checklist again.
+  const dock = (mode) => {
+    for (const m of ['sb-dmin', 'sb-dclosed', 'sb-dopen']) setChrome(m, m === mode);
+  };
+  root.querySelectorAll('[data-act="dock-min"]').forEach((b) => b.addEventListener('click', () => dock('sb-dmin')));
+  root.querySelectorAll('[data-act="dock-close"]').forEach((b) => b.addEventListener('click', () => dock('sb-dclosed')));
+  root.querySelectorAll('[data-act="dock-open"]').forEach((b) => b.addEventListener('click', () => dock('sb-dopen')));
   // Answers (Payroll): ticking one adds its step to the checklist, unticking removes it.
   root.querySelectorAll('[data-act="ans"]').forEach((b) =>
     b.addEventListener('click', () => {
@@ -273,6 +293,7 @@ export function mountFlow(flow, scene = 0, opts = {}) {
     state.i = Math.max(0, Math.min(i, n - 1));
     chrome.delete('sb-ntf');
     chrome.delete('sb-ntfoff');
+    chrome.delete('sb-dopen'); // "open" only overrides a scene that shows the bar; the next scene decides again
     btn('notif')?.setAttribute('aria-expanded', 'false');
     render();
     // Autoplay ticks the answers one by one on the question scene, so the checklist grows.

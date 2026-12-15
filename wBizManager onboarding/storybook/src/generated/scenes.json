@@ -130,5 +130,25 @@
     7
    ]
   }
+ },
+ "titles": {
+  "a": [
+   "Start your chart of accounts",
+   "Group your bank and cash accounts",
+   "Mark your retained earnings account",
+   "Map your financial statements",
+   "Map your cash flow",
+   "Enter opening balances",
+   "Reconcile your first bank statement"
+  ],
+  "v": [
+   "Add a Tax Liabilities group",
+   "Add your VAT Payable account",
+   "Add your VAT Receivable account",
+   "Create the VAT tax",
+   "Map VAT on your statements",
+   "Map VAT on your cash flow",
+   "Preview a test sale"
+  ]
  }
 }

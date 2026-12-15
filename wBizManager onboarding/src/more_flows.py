@@ -14,7 +14,7 @@ Run: python3 more_flows.py --storybook <out_dir>
 """
 import json, pathlib, re, sys
 from onb_kit import ic, button, pill, switch_sm, kebab, BTN, TOOL, SEL, FIELD, LABEL, REQ, RAIL, ROW, ROW_OFF, tabs, toolbar
-from onboarding_prototype import topbar as acc_topbar, coach, table, card, NEXT
+from onboarding_prototype import topbar as acc_topbar, coach, table, card, NEXT, sb_bar
 
 W, H = 1440, 900
 
@@ -268,8 +268,8 @@ def dock(fid, title, steps, groups, bodies, done_html, foot):
     return f'''<aside class="onb-dock" aria-label="Setup checklist"><div class="onb-dock-in">
   <div class="onb-dhead"><span class="onb-tile">{ic("clipboard-list", "size-icon-sm")}</span>
     <h2 class="flex-1 font-sans text-md font-semibold text-fg-ink">{title}</h2>
-    <button type="button" class="onb-icobtn" aria-label="Shrink to a bar">{ic("chevron-down", "size-icon-sm")}</button>
-    <button type="button" class="onb-icobtn" aria-label="Hide">{ic("x", "size-icon-sm")}</button></div>
+    <button type="button" class="onb-icobtn" data-act="dock-min" aria-label="Minimise checklist" title="Minimise checklist">{ic("chevron-down", "size-icon-sm")}</button>
+    <button type="button" class="onb-icobtn" data-act="dock-close" aria-label="Close checklist" title="Close checklist">{ic("x", "size-icon-sm")}</button></div>
   <div class="onb-prog"><span>[[ progText ]]</span><div class="onb-track"><i style="width: [[ pct ]]"></i></div></div>
   <div class="onb-dbody"><div class="onb-lists"><div><div class="onb-lists-in"><div class="onb-flow">{lists}</div></div></div></div>{done_html}</div>
   <div class="onb-dfoot">{foot}</div>
@@ -305,6 +305,7 @@ def frame(fid, panels, crumbs, pages, dock_html, layer='', notif=False):
     </div>
     <div class="onb-dim"></div>
     {layer}
+    {sb_bar()}
   </div>
 </div>'''
 
@@ -428,7 +429,7 @@ def inv_frame():
 
 
 INV_BASE = 'rail-inv nav-inv '
-INV = dict(id='inv', steps=INV_STEPS, groups=[dict(id=g, label=l) for g, l in INV_GROUPS], scenes=[
+INV = dict(id='inv', title='Inventory setup', steps=INV_STEPS, groups=[dict(id=g, label=l) for g, l in INV_GROUPS], scenes=[
     dict(label='First visit', at='up', cls=INV_BASE + 'pg-inv-empty at-inv-items k-i1'),
     dict(label='Upload', at='up', cls=INV_BASE + 'pg-inv-empty at-inv-items panel v-up stg-1 k-i2'),
     dict(label='Match columns', at='map', cls=INV_BASE + 'pg-inv-empty at-inv-items panel v-map stg-2 k-i3 hl-sh'),
@@ -527,7 +528,7 @@ def pay_frame():
 
 
 PB = 'rail-hr '
-PAY = dict(id='pay', steps=PAY_STEPS, groups=[dict(id=g, label=l) for g, l in PAY_GROUPS], autotick=['allow', 'pen', 'loan'], scenes=[
+PAY = dict(id='pay', title='Payroll setup', steps=PAY_STEPS, groups=[dict(id=g, label=l) for g, l in PAY_GROUPS], autotick=['allow', 'pen', 'loan'], scenes=[
     dict(label='Questions', at='q', crumb='Dashboard', cls=PB + 'nav-pay pg-pay-dash at-pay-dashboard', autotick=True),
     dict(label='Salary grades', at='grades', crumb='Salary Setup', cls=PB + 'nav-pay pg-pay-grades at-pay-salary-setup k-p2 hl-pg'),
     dict(label='Allowances', at='allow', need='allow', crumb='Salary Additions', cls=PB + 'nav-pay pg-pay-add at-pay-salary-additions k-p3 hl-pa'),
@@ -612,7 +613,7 @@ def exp_frame():
 
 
 EB = 'rail-hr nav-exp '
-EXP = dict(id='exp', steps=EXP_STEPS, groups=[dict(id=g, label=l) for g, l in EXP_GROUPS], scenes=[
+EXP = dict(id='exp', title='Expense setup', steps=EXP_STEPS, groups=[dict(id=g, label=l) for g, l in EXP_GROUPS], scenes=[
     dict(label='First visit', at='policy', crumb='Dashboard', bell='3', unread='3', cls=EB + 'pg-exp-dash at-exp-dashboard'),
     dict(label='Limits', at='policy', crumb='Policies', bell='3', unread='3', cls=EB + 'pg-exp-pol at-exp-policies k-e1 hl-ep'),
     dict(label='Approvers', at='flow', crumb='Settings', bell='3', unread='3', cls=EB + 'pg-exp-set at-exp-settings k-e2 stg-1'),

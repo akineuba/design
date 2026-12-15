@@ -1,6 +1,7 @@
 {
  "inv": {
   "id": "inv",
+  "title": "Inventory setup",
   "steps": [
    {
     "id": "up",
@@ -83,6 +84,7 @@
  },
  "pay": {
   "id": "pay",
+  "title": "Payroll setup",
   "steps": [
    {
     "id": "q",
@@ -212,6 +214,7 @@
  },
  "exp": {
   "id": "exp",
+  "title": "Expense setup",
   "steps": [
    {
     "id": "policy",
