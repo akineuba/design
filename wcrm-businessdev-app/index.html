@@ -232,7 +232,7 @@ details.more .fs{padding-top:10px;animation:inF .3s}
 .ptl{display:flex;align-items:center;gap:10px;min-height:44px}
 .ptl img{width:30px;height:22px;object-fit:contain;flex:none}
 .ptl .tx{flex:1;min-width:0}
-.ptl h1{font-size:20px;font-weight:700;line-height:1.15;letter-spacing:-.2px;color:var(--ink2);overflow-wrap:anywhere}
+.ptl h1{font-size:18px;font-weight:700;line-height:1.15;letter-spacing:-.2px;color:var(--ink2);overflow-wrap:anywhere}
 .ptl p{font-size:12px;color:var(--mut);margin-top:3px}
 .ptl .av{width:38px;height:38px;flex:none}
 .minibar{position:absolute;left:0;right:0;top:0;height:44px;z-index:5;display:flex;flex-direction:row;align-items:center;justify-content:center;gap:8px;padding:0 56px;font-size:15px;color:var(--ink);background:color-mix(in srgb,var(--surf) 90%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--line2);opacity:0;transform:translateY(-6px);pointer-events:none;transition:opacity .22s,transform .3s var(--ease)}
@@ -782,7 +782,7 @@ V.home=()=>{const d=S.deals,won=d.filter(x=>x.status==='won'),open=d.filter(x=>x
  const rec=[...S.acts].sort((a,b)=>b.at-a.at).slice(0,4);
  const C=2*Math.PI*49;
  const bar=(l,n,c)=>`<div class="bar"><div class="row"><span>${l}</span><b>${n}</b></div><div class="track"><i data-w="${n/tot*100}" style="background:${c}"></i></div></div>`;
- return {tab:'home',head:abar('Home'),ttl:'Welcome back',tsub:'Here’s your business development pulse.',body:`
+ return {tab:'home',head:abar('Home'),ttl:`Welcome back, ${esc(S.me.first)}`,tsub:'Here’s your business development pulse.',body:`
  <div class="kpis">
   <button class="kpi g rise" style="--i:1" data-tab="deals"><span>Total deals</span><b data-count="${d.length}">0</b><em>${open.length} open · ${won.length} won</em></button>
   <button class="kpi rise" style="--i:2" data-tab="contacts"><span>Contacts</span><b data-count="${S.contacts.length}">0</b><em>Across ${S.companies.length} companies</em></button>
