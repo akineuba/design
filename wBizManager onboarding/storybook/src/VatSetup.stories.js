@@ -3,7 +3,7 @@ import { mountFlow } from './player.js';
 // Prototype: click through the flow in the screen (guide tips, highlighted actions, or the
 // arrow keys). Autoplay: the flow plays itself and loops until you click in the screen.
 export default {
-  title: 'VAT setup',
+  title: 'Leave and return setup/VAT',
   parameters: { docs: { disable: true } },
 };
 
