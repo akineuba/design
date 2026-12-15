@@ -28,7 +28,6 @@ h1,h2,h3,h4,h5,p{margin:0}
 #app.dark .tst{background:#2E2E45}
 #app.dark .kpi.g,#app.dark .sum{box-shadow:none}
 #app.dark .fab{box-shadow:0 10px 24px #0008}
-#app.dark .av.lg{box-shadow:none}
 #app:not(.dark) .only-d,#app.dark .only-l{display:none!important}
 ::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
 #app::after{content:"";position:absolute;left:50%;bottom:6px;width:134px;height:5px;border-radius:3px;background:var(--homebar);transform:translateX(-50%);z-index:80;pointer-events:none}
@@ -119,7 +118,6 @@ small{font-size:12px;color:var(--mut);display:block}
 .lnk{border:0;background:none;color:var(--red);font-weight:600;font-size:13px;padding:6px 0;min-height:32px}
 .av{width:40px;height:40px;border-radius:20px;background:var(--chip);border:2px solid var(--line);display:grid;place-items:center;font-weight:700;font-size:12px;color:var(--mut);flex:none}
 .av.xl{width:52px;height:52px;border-radius:26px;font-size:15px}
-.av.lg{width:64px;height:64px;border-radius:20px;font-size:20px;color:#fff;border:0;background:linear-gradient(135deg,#e31b2d,#9b1020);box-shadow:0 8px 18px #e31b2d40}
 .sec-t{display:flex;align-items:baseline;justify-content:space-between}
 .sec-t h3{font-size:16px;font-weight:700}
 .sec-t h3 small{display:inline;font-weight:500;margin-left:6px}
@@ -880,7 +878,7 @@ const ptabs=(tabs,cur)=>`<div class="ptabs" role="tablist">${tabs.map(([v,l])=>`
 const moveUl=el=>{const b=$('.ptabs button.on',el),u=$('.ptabs .ul',el);if(b&&u){u.style.width=b.offsetWidth*.5+'px';u.style.transform=`translateX(${b.offsetLeft+b.offsetWidth*.25}px)`}};
 V.company=p=>{const c=CO(p.id);if(!c)return nf();p.t=p.t||'overview';const ds=S.deals.filter(d=>d.co===c.id),ov=ds.filter(d=>d.status==='open').reduce((s,d)=>s+ +d.amount,0),wv=ds.filter(d=>d.status==='won').reduce((s,d)=>s+ +d.amount,0);
  return {head:sub('Company profile',c.name,editBtn('coform',c.id)),body:`
- <section class="card hero rise" data-key="hero"><div class="row"><span class="av lg">${esc(ini(c.name))}</span><div class="grow"><h2>${esc(c.name)}</h2><small>${esc([c.industry,c.type].filter(Boolean).join(' · '))}</small><span class="own ${c.owner?'':'un'}" style="align-self:flex-start;margin-top:6px;display:inline-flex">${esc(c.owner?uname(c.owner):'Unassigned')}</span></div></div>
+ <section class="card hero rise" data-key="hero"><div class="row"><span class="av xl">${esc(ini(c.name))}</span><div class="grow"><h2>${esc(c.name)}</h2><small>${esc([c.industry,c.type].filter(Boolean).join(' · '))}</small><span class="own ${c.owner?'':'un'}" style="align-self:flex-start;margin-top:6px;display:inline-flex">${esc(c.owner?uname(c.owner):'Unassigned')}</span></div></div>
   <div class="qa"><button data-act="new-note" data-co="${c.id}">${ic('note',20)}Add note</button><button data-act="new-deal" data-co="${c.id}">${ic('deals',20)}New deal</button><button data-act="new-ct" data-co="${c.id}">${ic('useradd',18)}Contact</button><button data-act="new-task" data-co="${c.id}">${ic('calclock',18)}Task</button></div></section>
  <div class="stats rise" style="--i:1"><div class="stat"><b>${NC(ov)}</b><span>Open pipeline</span></div><div class="stat"><b class="gr">${NC(wv)}</b><span>Won</span></div><div class="stat"><b>${S.contacts.filter(x=>x.co===c.id).length}</b><span>Contacts</span></div></div>
  <div class="rise" style="--i:2">${ptabs([['overview','Overview'],['contacts','Contacts'],['deals','Deals'],['activity','Activity']],p.t)}</div>
@@ -889,7 +887,7 @@ V.company=p=>{const c=CO(p.id);if(!c)return nf();p.t=p.t||'overview';const ds=S.
 /* detail: contact */
 V.contact=p=>{const c=CT(p.id);if(!c)return nf();const co=CO(c.co),ds=S.deals.filter(d=>d.contacts.includes(c.id)),acts=S.acts.filter(a=>a.ct===c.id);
  return {head:sub('Contact profile',pname(c),editBtn('ctform',c.id)),body:`
- <section class="card hero rise" data-key="hero"><div class="row"><span class="av lg">${esc(ini(pname(c)))}</span><div class="grow"><h2>${esc(pname(c))}</h2><small>${esc(c.job||'')}</small></div></div>
+ <section class="card hero rise" data-key="hero"><div class="row"><span class="av xl">${esc(ini(pname(c)))}</span><div class="grow"><h2>${esc(pname(c))}</h2><small>${esc(c.job||'')}</small></div></div>
   <div class="qa"><button data-act="new-note" data-ct="${c.id}" data-co="${c.co}">${ic('note',20)}Add note</button><button data-act="new-task" data-ct="${c.id}" data-co="${c.co}">${ic('calclock',18)}Task</button><button data-act="new-deal" data-co="${c.co}">${ic('deals',20)}New deal</button><button data-act="relink" data-id="${c.id}">${ic('company',18)}Link</button></div></section>
  <section class="card rise" style="--i:1"><div class="hd"><b>Company</b><button class="lnk" data-act="relink" data-id="${c.id}">Change</button></div>
   ${co?`<div class="lrow" style="margin-top:8px" role="button" tabindex="0" data-go="company" data-id="${co.id}" data-key="link"><span class="av">${esc(ini(co.name))}</span><div class="grow"><b>${esc(co.name)}</b><small>${esc([co.industry,co.city].filter(Boolean).join(' · '))}</small></div>${ic('arrow',18)}</div>`:'<p class="mut">Not linked to a company.</p>'}</section>
