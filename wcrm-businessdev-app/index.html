@@ -73,11 +73,11 @@ h1,h2,h3,h4,h5,p{margin:0}
 .ghost .rip,.chip .rip,.out .rip{background:#e31b2d26}
 
 /* app bar */
-.abar{flex:none;height:68px;background:var(--surf);border-bottom:1px solid var(--line2);display:flex;align-items:center;gap:12px;padding:0 16px}
-.abar img{width:42px;height:28px;object-fit:contain}
+.abar{flex:none;height:56px;background:var(--surf);border-bottom:1px solid var(--line2);display:flex;align-items:center;gap:12px;padding:0 16px}
+.abar img{width:36px;height:26px;object-fit:contain}
+.abar .ibtn{width:36px;height:36px}
 .abar .tt{flex:1;display:flex;flex-direction:column;gap:1px}
-.hi{font-size:11px;color:var(--mut2)}
-.abar h1{font-size:18px;font-weight:700;color:var(--ink2);line-height:1.15}
+.abar h1{font-size:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:700;color:var(--ink2);line-height:1.15}
 .ibtn{width:40px;height:40px;border-radius:20px;background:var(--chip);border:0;display:grid;place-items:center;color:var(--ink);transition:transform .2s var(--spring),background .2s}
 .ibtn:active{transform:scale(.9)}
 .ibtn.av{border:2px solid var(--line);font-weight:700;font-size:12px;color:var(--mut)}
@@ -683,7 +683,7 @@ const uname=id=>U(id)?.name||'Unassigned';
 const log=(ev,o)=>{S.acts.unshift({id:'e'+uid(),kind:'event',ev,by:ME,at:Date.now(),...o})};
 
 /* ---------- shared pieces ---------- */
-const abar=t=>`<header class="abar"><img class="only-l" src="${IMG.mark}" alt="Wragby"><img class="only-d" src="${IMG.markD}" alt="Wragby"><div class="tt"><span class="hi">Hi ${esc(S.me.first)}</span><h1>${t}</h1></div><button class="ibtn gear" data-go="settings" aria-label="Settings">${ic('settings',20)}</button><button class="ibtn av" data-act="profile" aria-label="Profile">${esc(ini(meName()))}</button></header>`;
+const abar=t=>`<header class="abar"><img class="only-l" src="${IMG.mark}" alt="Wragby"><img class="only-d" src="${IMG.markD}" alt="Wragby"><div class="tt"><h1>${t}</h1></div><button class="ibtn gear" data-go="settings" aria-label="Settings">${ic('settings',20)}</button><button class="ibtn av" data-act="profile" aria-label="Profile">${esc(ini(meName()))}</button></header>`;
 const sub=(k,t,right='')=>`<header class="sub"><button class="ibtn" data-act="back" aria-label="Back">${ic('back',20)}</button><div class="tt"><small id="kick">${esc(k)}</small><h1>${esc(t)}</h1></div><div>${right}</div></header>`;
 const editBtn=(go,id)=>`<button class="ibtn" data-go="${go}" data-id="${id}" aria-label="Edit">${ic('edit',20)}</button>`;
 const empty=(t,s,btn='')=>`<div class="empty rise"><div class="eic">${ic('search',28)}</div><b>${t}</b><p>${s}</p>${btn}</div>`;
@@ -778,7 +778,7 @@ V.home=()=>{const d=S.deals,won=d.filter(x=>x.status==='won'),open=d.filter(x=>x
  const rec=[...S.acts].sort((a,b)=>b.at-a.at).slice(0,4);
  const C=2*Math.PI*49;
  const bar=(l,n,c)=>`<div class="bar"><div class="row"><span>${l}</span><b>${n}</b></div><div class="track"><i data-w="${n/tot*100}" style="background:${c}"></i></div></div>`;
- return {tab:'home',head:abar('Welcome'),body:`
+ return {tab:'home',head:abar('Home'),body:`
  <div class="welc rise" style="--i:0"><div><h2>Welcome back, ${esc(S.me.first)}</h2><p>Here’s your business development pulse.</p></div><span class="ychip">${new Date().getFullYear()}</span></div>
  <div class="kpis">
   <button class="kpi g rise" style="--i:1" data-tab="deals"><span>Total deals</span><b data-count="${d.length}">0</b><em>${open.length} open · ${won.length} won</em></button>
