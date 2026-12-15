@@ -1,4 +1,6 @@
-import { mountFlow } from './player.js';
+// Draft: not in the Storybook until the design is approved. To show it, move this file back to src/
+// and change the import to './player.js'.
+import { mountFlow } from '../src/player.js';
 
 // First login, before any module: a welcome, three quick questions, a setup plan built from the
 // answers, then Home with the plan waiting. Ticking or unticking a module changes the plan.
