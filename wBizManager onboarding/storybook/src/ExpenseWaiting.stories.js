@@ -4,7 +4,7 @@ import { mountFlow } from './player.js';
 // Prototype: click through the flow in the screen (guide tips, highlighted actions, or the
 // arrow keys). Autoplay: the flow plays itself and loops until you click in the screen.
 export default {
-  title: 'Waiting on others setup/Expense claims',
+  title: 'Waiting on approval setup/Expense claims',
   parameters: { docs: { disable: true } },
 };
 

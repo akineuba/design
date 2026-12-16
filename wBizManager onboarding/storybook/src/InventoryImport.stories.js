@@ -4,7 +4,8 @@ import { mountFlow } from './player.js';
 // Prototype: click through the flow in the screen (guide tips, highlighted actions, or the
 // arrow keys). Autoplay: the flow plays itself and loops until you click in the screen.
 export default {
-  title: 'Import and fix setup/Inventory items',
+  title: 'Import∕bulk upload setup/Inventory items', // ∕ is a look-alike slash: a plain / would nest the group
+  id: 'import-bulk-upload-setup-inventory-items',
   parameters: { docs: { disable: true } },
 };
 

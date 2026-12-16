@@ -1,8 +1,8 @@
 """Three more onboarding scenarios for the Storybook, outside Accounting:
 
-- Import and fix setup  -> Inventory › Items: import the item list, match columns, fix 3 rows.
+- Import/bulk upload setup -> Inventory › Items: import the item list, match columns, fix 3 rows.
 - Branching setup       -> Human Resources › Payroll Management: answers add or remove steps.
-- Waiting on others     -> Human Resources › Expense Management: a step waits for a manager and Finance.
+- Waiting on approval setup -> Human Resources › Expense Management: a step waits for a manager and Finance.
 
 Each flow is its own 1440×900 screen (frame-<id>.html) bound to scene state by the Storybook
 player, like the Accounting and VAT flows. The screens reuse the component library's markup
@@ -327,7 +327,7 @@ def panel_foot(left, right):
     return f'<div class="flex flex-wrap justify-end gap-5 px-7.5 pb-7.5 pt-2.5">{left}{right}</div>'
 
 
-# ================================================================ 1. Import and fix: Inventory items
+# ================================================================ 1. Import/bulk upload: Inventory items
 INV_STEPS = [dict(id='up', title='Upload your item list', group='items'), dict(id='map', title='Match your columns', group='items'),
              dict(id='fix', title='Fix the rows that need attention', group='items'), dict(id='imp', title='Import your items', group='items'),
              dict(id='stock', title='Check your stock levels', group='check')]
@@ -541,7 +541,7 @@ PAY = dict(id='pay', title='Payroll setup', steps=PAY_STEPS, groups=[dict(id=g, 
 ])
 
 
-# ================================================================ 3. Waiting on others: Expense claims
+# ================================================================ 3. Waiting on approval: Expense claims
 EXP_STEPS = [dict(id='policy', title='Set your spending limits', group='rules'), dict(id='flow', title='Choose who approves', group='rules'),
              dict(id='claim', title='Send a test claim', group='try'), dict(id='mgr', title='Your manager approves', group='try'),
              dict(id='paid', title='Finance pays it', group='try')]
