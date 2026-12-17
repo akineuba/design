@@ -39,6 +39,8 @@
   from { opacity: 1; }
   to { opacity: 0; }
 }
+/* Enter animations fill backwards only: once they finish the element holds no transform, so it
+   doesn't keep its own stacking layer and dropdowns from the row above can open over it. */
 @keyframes wbiz-fade-up {
   from { opacity: 0; transform: translateY(10px); }
   to { opacity: 1; transform: none; }
@@ -120,7 +122,7 @@
 }
 /* A new item joining a list (a timeline event, a row of activity). */
 @utility animate-fade-up {
-  animation: wbiz-fade-up var(--wbiz-duration-enter) var(--wbiz-ease-out) both;
+  animation: wbiz-fade-up var(--wbiz-duration-enter) var(--wbiz-ease-out) backwards;
 }
 
 @utility animate-pop {
@@ -131,32 +133,32 @@
   animation: wbiz-drop var(--wbiz-duration-base) var(--wbiz-ease-spring) both;
 }
 @utility animate-fade-in {
-  animation: wbiz-fade-in var(--wbiz-duration-base) var(--wbiz-ease-out) both;
+  animation: wbiz-fade-in var(--wbiz-duration-base) var(--wbiz-ease-out) backwards;
 }
 @utility animate-fade-out {
   animation: wbiz-fade-out var(--wbiz-duration-exit) var(--wbiz-ease-in) both;
 }
 @utility animate-slide-in-right {
-  animation: wbiz-slide-in-right var(--wbiz-duration-base) var(--wbiz-ease-out) both;
+  animation: wbiz-slide-in-right var(--wbiz-duration-base) var(--wbiz-ease-out) backwards;
 }
 @utility animate-slide-out-right {
   animation: wbiz-slide-out-right var(--wbiz-duration-exit) var(--wbiz-ease-in) both;
 }
 @utility animate-scale-in {
-  animation: wbiz-scale-in var(--wbiz-duration-base) var(--wbiz-ease-out) both;
+  animation: wbiz-scale-in var(--wbiz-duration-base) var(--wbiz-ease-out) backwards;
 }
 @utility animate-scale-out {
   animation: wbiz-scale-out var(--wbiz-duration-exit) var(--wbiz-ease-in) both;
 }
 @utility animate-enter-from-right {
-  animation: wbiz-enter-from-right var(--wbiz-duration-base) var(--wbiz-ease-out) both;
+  animation: wbiz-enter-from-right var(--wbiz-duration-base) var(--wbiz-ease-out) backwards;
 }
 @utility animate-enter-from-left {
-  animation: wbiz-enter-from-left var(--wbiz-duration-base) var(--wbiz-ease-out) both;
+  animation: wbiz-enter-from-left var(--wbiz-duration-base) var(--wbiz-ease-out) backwards;
 }
 @utility animate-tick {
   stroke-dasharray: 1;
-  animation: wbiz-draw 220ms var(--wbiz-ease-out) both;
+  animation: wbiz-draw 220ms var(--wbiz-ease-out) backwards;
 }
 @utility animate-row-flash {
   animation: wbiz-row-flash 1600ms var(--wbiz-ease-in-out) both;
@@ -190,31 +192,31 @@
 @media (prefers-reduced-motion: no-preference) {
   [data-entrance] > :not(.wbiz-grid),
   [data-entrance] > .wbiz-grid > * {
-    animation: wbiz-fade-up var(--wbiz-duration-enter) var(--wbiz-ease-out) both;
+    animation: wbiz-fade-up var(--wbiz-duration-enter) var(--wbiz-ease-out) backwards;
     animation-delay: calc(var(--wbiz-offset, 0ms) + var(--wbiz-row, 0) * 70ms + var(--wbiz-col, 0) * var(--wbiz-duration-stagger));
   }
   /* Charts and meters start once their card has mostly arrived. */
   [data-entrance] .wbiz-grow-y {
     transform-box: fill-box;
     transform-origin: bottom;
-    animation: wbiz-grow-y var(--wbiz-duration-slow) var(--wbiz-ease-out) both;
+    animation: wbiz-grow-y var(--wbiz-duration-slow) var(--wbiz-ease-out) backwards;
     animation-delay: calc(var(--wbiz-offset, 0ms) + var(--wbiz-row, 0) * 70ms + var(--wbiz-col, 0) * var(--wbiz-duration-stagger) + 180ms + var(--wbiz-i, 0) * 40ms);
   }
   [data-entrance] .wbiz-grow-x {
     transform-origin: left;
-    animation: wbiz-grow-x var(--wbiz-duration-slow) var(--wbiz-ease-out) both;
+    animation: wbiz-grow-x var(--wbiz-duration-slow) var(--wbiz-ease-out) backwards;
     animation-delay: calc(var(--wbiz-offset, 0ms) + var(--wbiz-row, 0) * 70ms + var(--wbiz-col, 0) * var(--wbiz-duration-stagger) + 180ms + var(--wbiz-i, 0) * 40ms);
   }
   [data-entrance] .wbiz-reveal-x {
-    animation: wbiz-reveal-x calc(var(--wbiz-duration-slow) * 1.5) var(--wbiz-ease-in-out) both;
+    animation: wbiz-reveal-x calc(var(--wbiz-duration-slow) * 1.5) var(--wbiz-ease-in-out) backwards;
     animation-delay: calc(var(--wbiz-offset, 0ms) + var(--wbiz-row, 0) * 70ms + var(--wbiz-col, 0) * var(--wbiz-duration-stagger) + 180ms);
   }
   [data-entrance] .wbiz-sweep {
-    animation: wbiz-sweep var(--wbiz-duration-slow) var(--wbiz-ease-out) both;
+    animation: wbiz-sweep var(--wbiz-duration-slow) var(--wbiz-ease-out) backwards;
     animation-delay: calc(var(--wbiz-offset, 0ms) + var(--wbiz-row, 0) * 70ms + var(--wbiz-col, 0) * var(--wbiz-duration-stagger) + 180ms + var(--wbiz-i, 0) * 40ms);
   }
   [data-entrance] .wbiz-fade-late {
-    animation: wbiz-fade-in var(--wbiz-duration-slow) var(--wbiz-ease-out) both;
+    animation: wbiz-fade-in var(--wbiz-duration-slow) var(--wbiz-ease-out) backwards;
     animation-delay: calc(var(--wbiz-offset, 0ms) + var(--wbiz-row, 0) * 70ms + var(--wbiz-col, 0) * var(--wbiz-duration-stagger) + 260ms + var(--wbiz-i, 0) * 30ms);
   }
 }

@@ -19,6 +19,9 @@ export interface ActionMenuProps {
   /** Custom trigger; defaults to a 24px "⋯" button. */
   trigger?: ReactNode;
   align?: 'start' | 'end';
+  /** row: the small 24px "⋯" for table rows and cards. header: a secondary-button-sized "⋯" that
+   * sits level with the other buttons in a PageHeader or panel header. */
+  variant?: 'row' | 'header';
   className?: string;
 }
 
@@ -26,7 +29,7 @@ export interface ActionMenuProps {
  * The "⋯" menu at the end of a table row or card. Order: View, Edit, related actions, then
  * destructive actions last in red.
  */
-export function ActionMenu({ items, label = 'Actions', trigger, align = 'end', className }: ActionMenuProps) {
+export function ActionMenu({ items, label = 'Actions', trigger, align = 'end', variant = 'row', className }: ActionMenuProps) {
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
   const close = useCallback(() => setOpen(false), []);
@@ -40,12 +43,17 @@ export function ActionMenu({ items, label = 'Actions', trigger, align = 'end', c
         aria-haspopup="menu"
         aria-expanded={open}
         onClick={() => setOpen((o) => !o)}
-        className={cx('flex size-control-xs items-center justify-center rounded-md text-fg-muted hover:bg-surface-panel hover:text-fg', open && 'bg-surface-panel text-fg')}
+        className={cx(
+          'flex items-center justify-center',
+          variant === 'header'
+            ? cx('size-control rounded-lg border bg-surface text-fg transition-[background-color,border-color,transform] duration-instant ease-out active:scale-[0.97]', open ? 'border-line-strong bg-surface-hover' : 'border-line hover:border-line-strong hover:bg-surface-hover')
+            : cx('size-control-xs rounded-md text-fg-muted hover:bg-surface-panel hover:text-fg', open && 'bg-surface-panel text-fg'),
+        )}
       >
         {trigger ?? <span className="size-icon"><MoreHorizontalIcon /></span>}
       </button>
       {open && (
-        <div role="menu" className={cx('animate-pop absolute top-full z-40 mt-1 w-menu rounded-lg border border-line bg-surface p-1 shadow-md', align === 'end' ? 'right-0' : 'left-0')}>
+        <div role="menu" className={cx('animate-pop absolute top-full z-40 mt-1 w-menu min-w-max rounded-lg border border-line bg-surface p-1 shadow-md', align === 'end' ? 'right-0' : 'left-0')}>
           {items.map((it, i) => (
             <div key={it.label}>
               {i === firstDanger && i > 0 && <div className="my-1 h-px bg-line-subtle" />}

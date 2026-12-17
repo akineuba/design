@@ -291,7 +291,7 @@ function MyAttendance({ speed }: { speed: number }) {
           description="Thursday, 17 December 2026 · Shift 08:00 – 17:00 · Lagos HQ"
           actions={<>
             <HowItWorks />
-            <ActionMenu label="My attendance" items={[
+            <ActionMenu variant="header" label="More actions" items={[
               { label: 'Privacy & consent', icon: <ShieldIcon />, onSelect: () => setPrivacy(true) },
               { label: 'Download my records', icon: <DownloadIcon />, onSelect: () => toast({ title: 'Preparing your records', description: 'December 2026 · CSV' }) },
             ]} />
@@ -757,7 +757,7 @@ function Timesheets({ fix9Sent, submitted, flash, onSubmit, onFix, onViewRequest
  * ---------------------------------------------------------------------------------------------- */
 
 function Requests({ rows: all, flash, onNew, onView, onWithdraw }: { rows: RequestRow[]; flash: string[]; onNew: () => void; onView: (r: RequestRow) => void; onWithdraw: (id: string) => void }) {
-  const [tab, setTab] = useState('pending');
+  const [tab, setTab] = useState('all');
   const [confirm, setConfirm] = useState<RequestRow | null>(null);
   const rows = tab === 'all' ? all : all.filter((r) => r.status === tab);
   const cols: Column<RequestRow>[] = [
@@ -771,7 +771,7 @@ function Requests({ rows: all, flash, onNew, onView, onWithdraw }: { rows: Reque
   return (
     <>
       <TableCard
-        tabs={<Tabs value={tab} onChange={setTab} items={[{ id: 'pending', label: 'Pending' }, { id: 'approved', label: 'Approved' }, { id: 'rejected', label: 'Rejected' }, { id: 'all', label: 'All' }]} />}
+        tabs={<Tabs value={tab} onChange={setTab} items={[{ id: 'all', label: 'All' }, { id: 'pending', label: 'Pending' }, { id: 'approved', label: 'Approved' }, { id: 'rejected', label: 'Rejected' }]} />}
         toolbar={<TableToolbar start={<FilterChip label="Type" />} end={<Button size="sm" leadingIcon={<PlusIcon />} onClick={onNew}>New request</Button>} />}
         footer={<Pagination page={1} pageSize={10} total={rows.length} noun="requests" />}
       >
