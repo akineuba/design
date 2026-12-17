@@ -1,5 +1,5 @@
 ## When to use
-A short confirmation **after** an action ("Invoice INV-0418 sent", "Pay run approved"), bottom right. Wrap the app in `ToastProvider` and call `useToast()`.
+A short confirmation **after** an action ("Invoice INV-0418 sent", "Pay run approved"), **top centre of the page, 12px under the top bar**, so it sits where people are already looking after saving. Newest on top, at most three. Wrap the app in `ToastProvider` and call `useToast()`.
 
 ## Rules
 - The title is past tense and names the record. Add one action at most: View or Undo.

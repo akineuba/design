@@ -22,7 +22,7 @@ import { Input } from '../components/Input/Input';
 import { Select } from '../components/Select/Select';
 import { MultiSelect } from '../components/MultiSelect/MultiSelect';
 import { DateRangePicker } from '../components/DatePicker/DatePicker';
-import { Toast } from '../components/Toast/Toast';
+import { Toast, toastRegion } from '../components/Toast/Toast';
 import { ViewToggle } from '../components/ViewToggle/ViewToggle';
 import { CustomerForm, CustomerView, BillForm } from './demo-forms';
 import { DownloadIcon, EditIcon, EyeIcon, GridIcon, ListIcon, PenIcon, PlusIcon, SaveIcon, TickCircleIcon, TrashIcon } from '../icons';
@@ -86,7 +86,7 @@ function CustomersPage({ panel, filtersOpen, columnsOpen, overlay, toast }: { pa
       </Page>
       {panel}
       {overlay}
-      {toast && <div className="fixed bottom-5 right-5 z-[60]">{toast}</div>}
+      {toast && <div className={toastRegion}><div className="pointer-events-auto">{toast}</div></div>}
     </Screen>
   );
 }

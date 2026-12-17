@@ -35,6 +35,18 @@
   to { opacity: 1; transform: none; }
 }
 
+@keyframes wbiz-drop {
+  from { opacity: 0; transform: translateY(-8px); }
+  to { opacity: 1; transform: none; }
+}
+
+@utility animate-drop {
+  animation: wbiz-drop 180ms ease-out;
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
 @utility animate-pop {
   animation: wbiz-pop 140ms ease-out;
   @media (prefers-reduced-motion: reduce) {

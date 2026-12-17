@@ -68,7 +68,7 @@ Pick the type first; it decides the header, the summary pattern and the layout.
 36. **Side panel sizes:** `sm` 400px for short flat forms, `md` 460px for most records, `lg` 600px for two-column forms and line items. Long forms are split into `Accordion` sections, with the first open. A panel opened from a panel replaces it and shows a back arrow.
 37. **Popups (`Popover`) are for settings and pickers**: Filters, Columns, date pickers, report options. They have Cancel (red) and Apply, changes are a draft until Apply, and only one is open at a time. Lists of actions use `ActionMenu`.
 38. **Confirmations use `ConfirmDialog`**: verb + noun on the confirm button ("Delete customer"), never "Yes". Reject and Void ask for a reason.
-39. **`Toast` confirms what just happened**, bottom right, with one action at most (View, Undo). Problems that need fixing stay on the page.
+39. **`Toast` confirms what just happened**, top centre just under the top bar, with one action at most (View, Undo). Problems that need fixing stay on the page.
 40. **Records move forward only through the current step's action** (Submit, Approve, Pay), shown with a `ProgressTimeline`. Completed steps record who and when; rejecting sends the record back with the reason.
 
 ## 9. Forms
