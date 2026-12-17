@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
 import { Screen, onPhone } from './shell';
-import { Page, Grid, Stack } from '../components/Grid/Grid';
+import { View, TabPanel, NotInSample, crumbsFor, useFlash, useBusy, useReplayEntrances, SkeletonDashboard, SkeletonList, SkeletonHeader, SkeletonTable } from './flow';
+import { Grid, Stack } from '../components/Grid/Grid';
 import { PageHeader } from '../components/PageHeader/PageHeader';
 import { DetailHeader } from '../components/DetailHeader/DetailHeader';
 import { PageTabs, Tabs } from '../components/Tabs/Tabs';
@@ -17,12 +18,12 @@ import { DayStrip, type Day } from '../components/Charts/DayStrip';
 import { BarChart } from '../components/Charts/BarChart';
 import { Legend } from '../components/Legend/Legend';
 import { DocumentTile } from '../components/DocumentTile/DocumentTile';
-import { ActivityTimeline } from '../components/Timeline/Timeline';
+import { ActivityTimeline, type ActivityEvent } from '../components/Timeline/Timeline';
 import { List, ListItem } from '../components/ListItem/ListItem';
 import { Select } from '../components/Select/Select';
-import { TableCard, TableToolbar } from '../components/TableCard/TableCard';
+import { TableCard, TableToolbar, BulkBar } from '../components/TableCard/TableCard';
 import { SearchInput } from '../components/SearchInput/SearchInput';
-import { FilterChip } from '../components/FilterChip/FilterChip';
+import { FilterPopover } from '../components/FilterPopover/FilterPopover';
 import { Table, type Column } from '../components/Table/Table';
 import { ActionMenu } from '../components/ActionMenu/ActionMenu';
 import { Pagination } from '../components/Pagination/Pagination';
@@ -31,183 +32,233 @@ import { SummaryStrip } from '../components/SummaryStrip/SummaryStrip';
 import { Heading } from '../components/Typography/Typography';
 import { Meter } from '../components/Meter/Meter';
 import { IconBadge } from '../components/IconBadge/IconBadge';
-import { FilterPopover } from '../components/FilterPopover/FilterPopover';
+import { SidePanel, PanelSection, PanelTiles } from '../components/SidePanel/SidePanel';
+import { ConfirmDialog } from '../components/ConfirmDialog/ConfirmDialog';
+import { Modal } from '../components/Modal/Modal';
+import { Input, Textarea } from '../components/Input/Input';
+import { DatePicker } from '../components/DatePicker/DatePicker';
+import { EmptyState } from '../components/EmptyState/EmptyState';
+import { SkeletonCard } from '../components/Skeleton/Skeleton';
+import { ToastProvider, useToast } from '../components/Toast/Toast';
 import type { Tone } from '../utils/tones';
-import { ActivityIcon, ClockIcon, DownloadIcon, EditIcon, EyeIcon, MailIcon, PhoneIcon, PlaneIcon, TickCircleIcon, UserCheckIcon, UsersIcon, WarningIcon, CalendarIcon, AwardIcon, ChevronLeftIcon, ChevronRightIcon, TrashIcon, BoxIcon, BriefcaseIcon, CalculatorIcon, TrendUpIcon } from '../icons';
+import {
+  ActivityIcon, ClockIcon, DownloadIcon, EditIcon, EyeIcon, MailIcon, PhoneIcon, PlaneIcon, TickCircleIcon, UserCheckIcon, UsersIcon, WarningIcon,
+  AwardIcon, ChevronLeftIcon, ChevronRightIcon, TrashIcon, BoxIcon, BriefcaseIcon, CalculatorIcon, TrendUpIcon, SearchIcon, UploadIcon, PlusIcon, SaveIcon, CalendarIcon,
+} from '../icons';
 
 const meta: Meta = { title: 'Sample Screens/HR', parameters: { layout: 'fullscreen' } };
 export default meta;
-type Story = StoryObj;
 
-const week: Day[] = (['present', 'present', 'late', 'present', 'leave', 'off', 'off'] as const).map((status, i) => ({ label: 'MTWTFSS'[i], status }));
-const month: Day[] = Array.from({ length: 23 }, (_, i) => ({ label: String(i + 1), status: ([5, 6, 12, 13, 19, 20].includes(i) ? 'off' : i === 8 ? 'late' : i === 15 ? 'absent' : i === 16 || i === 17 ? 'leave' : i > 21 ? 'upcoming' : 'present') as Day['status'] }));
+/*
+ * One interactive screen for HR. Ada Okafor is the HR admin; it's Thursday 24 October 2024.
+ * Overview, Employee records, Attendance Management and Timesheets are real pages (menu or links);
+ * an employee opens their profile, with its own tabs. Everything is live: approve or decline
+ * requests, open and edit a day's attendance, approve or query timesheets one by one or all at
+ * once, move between weeks, upload documents, request leave, deactivate someone.
+ */
 
-function EmployeeProfile() {
-  const [tab, setTab] = useState('overview');
-  return (
-    <Screen page="human-resources/employee-records" crumbs={[{ label: 'HR' }, { label: 'Employees', href: '#' }, { label: 'Tobi Adeyemi' }]}>
-      <Page entrance="human-resources/employee-records">
-        <DetailHeader
-          back={{ label: 'Employees' }}
-          leading={<Avatar name="Tobi Adeyemi" size="xl" color="sky" />}
-          title="Tobi Adeyemi"
-          status={<StatusPill kind="success">Active</StatusPill>}
-          meta={['EMP-0142', 'Senior Product Designer', 'Engineering', 'Joined 3 Feb 2021']}
-          actions={<><Button variant="secondary" leadingIcon={<MailIcon />}>Message</Button><Button variant="secondary" leadingIcon={<EditIcon />}>Edit</Button><ActionMenu label="More actions" items={[{ label: 'Download payslips', icon: <DownloadIcon /> }, { label: 'Terminate', icon: <TrashIcon />, tone: 'danger' }]} /></>}
-        />
-        <PageTabs value={tab} onChange={setTab} items={['Overview', 'Job & pay', 'Leave', 'Attendance', 'Documents', 'Performance'].map((l) => ({ id: l.toLowerCase(), label: l }))} />
-        <Grid cols="main-side">
-          <Card title="Details" actions={<CardLink>Edit</CardLink>}>
-            <DescriptionList
-              columns={2}
-              items={[
-                { label: 'Email', value: 'tobi.adeyemi@wragby.com' },
-                { label: 'Phone', value: '+234 803 555 0142' },
-                { label: 'Date of birth', value: '14 May 1992' },
-                { label: 'Address', value: 'Yaba, Lagos' },
-                { label: 'Manager', value: <AvatarLabel name="Ada Okafor" size="xs" /> },
-                { label: 'Department', value: 'Engineering' },
-                { label: 'Employment', value: 'Full time' },
-                { label: 'Location', value: 'Lagos HQ' },
-              ]}
-            />
-          </Card>
-          <Card title="Leave balance" caption="2024" actions={<CardLink>Request leave</CardLink>}>
-            <div className="flex flex-col gap-3">
-              <ProgressBar label="Annual" meta="12 of 20 days left" value={8} max={20} tone="sky" />
-              <ProgressBar label="Sick" meta="8 of 10 days left" value={2} max={10} tone="rose" />
-              <ProgressBar label="Compassionate" meta="5 of 5 days left" value={0} max={5} tone="violet" />
-            </div>
-          </Card>
-        </Grid>
-        <Grid cols="main-side">
-          <Card title="Attendance" caption="October · 18 of 19 working days" actions={<CardLink>View timesheet</CardLink>}>
-            <DayStrip days={month} />
-            <div className="mt-3 grid grid-cols-3 divide-x divide-line-subtle rounded-lg bg-surface-page py-2 text-center">
-              {[['Avg. clock-in', '08:52'], ['Hours this month', '142h'], ['Late arrivals', '1']].map(([l, v]) => <div key={l}><p className="text-caption text-fg-muted">{l}</p><p className="text-md font-semibold text-fg">{v}</p></div>)}
-            </div>
-          </Card>
-          <Card title="Documents" actions={<CardLink>Upload</CardLink>}>
-            <div className="flex flex-col gap-2">
-              <DocumentTile name="Employment contract.pdf" meta="PDF · 240 KB · 3 Feb 2021" />
-              <DocumentTile name="October payslip.pdf" meta="PDF · 88 KB · 28 Oct" />
-              <DocumentTile name="NIN slip.jpg" meta="JPG · 1.2 MB · 3 Feb 2021" />
-            </div>
-          </Card>
-        </Grid>
-      </Page>
-    </Screen>
-  );
-}
+const OVERVIEW = 'human-resources/overview';
+const EMPLOYEES = 'human-resources/employee-records';
+const ATTENDANCE = 'human-resources/attendance-management';
+const TIMESHEETS = 'human-resources/timesheets';
+const COVERED = [OVERVIEW, EMPLOYEES, ATTENDANCE, TIMESHEETS];
 
-interface Row { name: string; dept: string; in: string; out: string; hours: string; status: [StatusKind, string]; tag?: [Tone, string] }
-const today: Row[] = [
-  { name: 'Tobi Adeyemi', dept: 'Engineering', in: '08:47', out: '—', hours: '6h 12m', status: ['success', 'Present'] },
-  { name: 'Chioma Eze', dept: 'Finance', in: '09:24', out: '—', hours: '5h 35m', status: ['warning', 'Late'], tag: ['amber', 'Late 24m'] },
-  { name: 'Kunle Bello', dept: 'HR', in: '08:30', out: '—', hours: '6h 29m', status: ['success', 'Present'] },
-  { name: 'Halima Musa', dept: 'Sales', in: '—', out: '—', hours: '—', status: ['violet', 'On leave'], tag: ['sky', 'Annual leave'] },
-  { name: 'Emeka Obi', dept: 'Operations', in: '—', out: '—', hours: '—', status: ['danger', 'Absent'] },
-  { name: 'Grace Nwosu', dept: 'Engineering', in: '08:58', out: '—', hours: '6h 01m', status: ['success', 'Present'] },
+/* ------------------------------------------------------------------------------------------------
+ * Data
+ * ---------------------------------------------------------------------------------------------- */
+
+interface Emp { id: string; name: string; role: string; dept: string; email: string; phone: string; joined: string; manager: string; status: 'active' | 'leave' | 'inactive' }
+const initialPeople: Emp[] = [
+  { id: 'EMP-0142', name: 'Tobi Adeyemi', role: 'Senior Product Designer', dept: 'Engineering', email: 'tobi.adeyemi@wragby.com', phone: '803 555 0142', joined: '3 Feb 2021', manager: 'Ada Okafor', status: 'active' },
+  { id: 'EMP-0118', name: 'Chioma Eze', role: 'Accountant', dept: 'Finance', email: 'chioma.eze@wragby.com', phone: '810 555 0139', joined: '14 Jun 2020', manager: 'Ada Okafor', status: 'active' },
+  { id: 'EMP-0097', name: 'Kunle Bello', role: 'HR Business Partner', dept: 'HR', email: 'kunle.bello@wragby.com', phone: '802 555 0197', joined: '28 Oct 2019', manager: 'Ada Okafor', status: 'active' },
+  { id: 'EMP-0131', name: 'Halima Musa', role: 'Account Executive', dept: 'Sales', email: 'halima.musa@wragby.com', phone: '806 555 0131', joined: '2 Mar 2021', manager: 'Femi Ade', status: 'leave' },
+  { id: 'EMP-0156', name: 'Emeka Obi', role: 'Operations Officer', dept: 'Operations', email: 'emeka.obi@wragby.com', phone: '809 555 0156', joined: '9 Jan 2022', manager: 'Ngozi Okeke', status: 'active' },
+  { id: 'EMP-0163', name: 'Grace Nwosu', role: 'Front-end Engineer', dept: 'Engineering', email: 'grace.nwosu@wragby.com', phone: '817 555 0163', joined: '22 Aug 2022', manager: 'Tobi Adeyemi', status: 'active' },
+  { id: 'EMP-0088', name: 'Femi Ade', role: 'Sales Manager', dept: 'Sales', email: 'femi.ade@wragby.com', phone: '805 555 0188', joined: '1 Apr 2019', manager: 'Ada Okafor', status: 'leave' },
 ];
+const empStatus: Record<Emp['status'], [StatusKind, string]> = { active: ['success', 'Active'], leave: ['violet', 'On leave'], inactive: ['neutral', 'Inactive'] };
 
-function Attendance() {
-  const [tab, setTab] = useState('today');
-  const cols: Column<Row>[] = [
-    { key: 'name', header: 'Employee', primary: true, render: (r) => <AvatarLabel name={r.name} meta={r.dept} /> },
-    { key: 'in', header: 'Clock in', mobileBare: true, mobileRender: (r) => (r.in && r.in !== '—' ? <span className="tabular-nums">{r.in} – {r.out && r.out !== '—' ? r.out : 'now'}</span> : null) },
-    { key: 'out', header: 'Clock out', mobile: 'hide' },
-    { key: 'hours', header: 'Hours', align: 'right', mobileBare: true, mobileRender: (r) => (r.hours && r.hours !== '—' ? <span className="font-medium tabular-nums text-fg">{r.hours}</span> : null) },
-    { key: 'note', header: 'Note', mobileBare: true, render: (r) => (r.tag ? <Tag tone={r.tag[0]}>{r.tag[1]}</Tag> : null) },
-    { key: 'status', header: 'Status', render: (r) => <StatusPill kind={r.status[0]}>{r.status[1]}</StatusPill> },
-  ];
-  return (
-    <Screen page="human-resources/attendance-management" crumbs={[{ label: 'HR' }, { label: 'Attendance' }]}>
-      <Page entrance="human-resources/attendance-management">
-        <PageHeader title="Attendance" description="Thursday, 24 October 2024" actions={<><Button variant="secondary" leadingIcon={<CalendarIcon />}>24 Oct 2024</Button></>} />
-        <Grid cols="4">
-          <StatCard icon={<UserCheckIcon />} tone="green" label="Present today" value="212" context="of 248 employees" />
-          <StatCard icon={<ClockIcon />} tone="amber" label="Late arrivals" value="14" trend={{ value: '3', direction: 'down', label: 'vs yesterday' }} />
-          <StatCard icon={<PlaneIcon />} tone="sky" label="On leave" value="9" context="3 return tomorrow" />
-          <StatCard icon={<WarningIcon />} tone="rose" label="Absent" value="13" trend={{ value: '2', direction: 'up', good: 'down', label: 'vs yesterday' }} />
-        </Grid>
-        <Grid cols="2-1">
-          <Card title="This week" caption="Employees present per day" actions={<Legend items={[{ label: 'On time', color: 'chart-1' }, { label: 'Late', color: 'amber' }]} />}>
-            <BarChart height="sm" categories={['Mon', 'Tue', 'Wed', 'Thu', 'Fri']} highlight={3} series={[{ name: 'On time', color: 'chart-1', values: [221, 218, 204, 198, 0] }, { name: 'Late', color: 'amber', values: [9, 12, 17, 14, 0] }]} />
-          </Card>
-          <Card title="Who's out" caption="Today" actions={<CardLink>Leave calendar</CardLink>}>
-            <List>
-              <ListItem leading={<Avatar name="Halima Musa" size="sm" />} title="Halima Musa" subtitle="Annual leave · back 28 Oct" />
-              <ListItem leading={<Avatar name="Femi Ade" size="sm" />} title="Femi Ade" subtitle="Sick leave · back 25 Oct" />
-              <ListItem leading={<Avatar name="Ngozi Okeke" size="sm" />} title="Ngozi Okeke" subtitle="Maternity · back 6 Jan" />
-            </List>
-          </Card>
-        </Grid>
-        <TableCard
-          tabs={<Tabs value={tab} onChange={setTab} items={[{ id: 'today', label: 'Today' }, { id: 'late', label: 'Late' }, { id: 'absent', label: 'Absent' }, { id: 'leave', label: 'On leave' }]} />}
-          toolbar={<TableToolbar start={<><SearchInput placeholder="Search employees" /><FilterChip label="Department" /><FilterChip label="Location" value="Lagos HQ" /></>} end={<Button size="sm" variant="secondary" leadingIcon={<DownloadIcon />}>Export</Button>} />}
-          footer={<Pagination page={1} pageSize={6} total={248} noun="employees" />}
-        >
-          <Table columns={cols} rows={today} rowKey={(r) => r.name} selectable rowActions={() => <ActionMenu items={[{ label: 'View timesheet', icon: <EyeIcon /> }, { label: 'Edit entry', icon: <EditIcon /> }]} />} />
-        </TableCard>
-      </Page>
-    </Screen>
-  );
-}
+type AttKind = 'present' | 'late' | 'leave' | 'absent';
+interface AttRow { name: string; dept: string; in: string; out: string; hours: string; kind: AttKind; note?: [Tone, string] }
+const attKind: Record<AttKind, [StatusKind, string]> = { present: ['success', 'Present'], late: ['warning', 'Late'], leave: ['violet', 'On leave'], absent: ['danger', 'Absent'] };
+const initialAttendance: AttRow[] = [
+  { name: 'Tobi Adeyemi', dept: 'Engineering', in: '08:47', out: '—', hours: '6h 12m', kind: 'present' },
+  { name: 'Chioma Eze', dept: 'Finance', in: '09:24', out: '—', hours: '5h 35m', kind: 'late', note: ['amber', 'Late 24m'] },
+  { name: 'Kunle Bello', dept: 'HR', in: '08:30', out: '—', hours: '6h 29m', kind: 'present' },
+  { name: 'Halima Musa', dept: 'Sales', in: '—', out: '—', hours: '—', kind: 'leave', note: ['sky', 'Annual leave'] },
+  { name: 'Emeka Obi', dept: 'Operations', in: '—', out: '—', hours: '—', kind: 'absent' },
+  { name: 'Grace Nwosu', dept: 'Engineering', in: '08:58', out: '—', hours: '6h 01m', kind: 'present' },
+  { name: 'Femi Ade', dept: 'Sales', in: '—', out: '—', hours: '—', kind: 'leave', note: ['rose', 'Sick leave'] },
+];
 
 type Cell = { h: string; tag?: [Tone, string] } | null;
-const ts: { name: string; dept: string; cells: Cell[]; total: string; status: [StatusKind, string] }[] = [
-  { name: 'Tobi Adeyemi', dept: 'Engineering', cells: [{ h: '8h 05m' }, { h: '9h 40m', tag: ['violet', 'OT 1h40'] }, { h: '7h 36m', tag: ['amber', 'Late'] }, { h: '8h 12m' }, { h: '—', tag: ['sky', 'Leave'] }], total: '33h 33m', status: ['success', 'Approved'] },
-  { name: 'Chioma Eze', dept: 'Finance', cells: [{ h: '8h 00m' }, { h: '8h 10m' }, { h: '8h 02m' }, { h: '7h 20m', tag: ['amber', 'Late'] }, { h: '8h 00m' }], total: '39h 32m', status: ['warning', 'Submitted'] },
-  { name: 'Kunle Bello', dept: 'HR', cells: [{ h: '8h 30m' }, { h: '8h 15m' }, { h: '10h 05m', tag: ['violet', 'OT 2h05'] }, { h: '8h 00m' }, { h: '8h 10m' }], total: '43h 00m', status: ['warning', 'Submitted'] },
-  { name: 'Emeka Obi', dept: 'Operations', cells: [{ h: '8h 00m' }, { h: '—', tag: ['rose', 'Absent'] }, { h: '8h 04m' }, { h: '8h 00m' }, { h: '7h 58m' }], total: '32h 02m', status: ['danger', 'Queried'] },
-  { name: 'Grace Nwosu', dept: 'Engineering', cells: [{ h: '8h 11m' }, { h: '8h 00m' }, { h: '8h 25m' }, { h: '8h 06m' }, null], total: '32h 42m', status: ['neutral', 'Draft'] },
+type TsStatus = 'draft' | 'submitted' | 'approved' | 'queried';
+const tsStatus: Record<TsStatus, [StatusKind, string]> = { draft: ['neutral', 'Draft'], submitted: ['warning', 'Submitted'], approved: ['success', 'Approved'], queried: ['danger', 'Queried'] };
+interface Ts { name: string; dept: string; cells: Cell[]; total: string; status: TsStatus; query?: string }
+const weekOf = (w: number) => (w === 0 ? { label: 'Week of 21–25 October 2024', days: ['Mon 21', 'Tue 22', 'Wed 23', 'Thu 24', 'Fri 25'] } : { label: 'Week of 14–18 October 2024', days: ['Mon 14', 'Tue 15', 'Wed 16', 'Thu 17', 'Fri 18'] });
+const initialSheets: Ts[][] = [
+  [
+    { name: 'Tobi Adeyemi', dept: 'Engineering', cells: [{ h: '8h 05m' }, { h: '9h 40m', tag: ['violet', 'OT 1h40'] }, { h: '7h 36m', tag: ['amber', 'Late'] }, { h: '8h 12m' }, { h: '—', tag: ['sky', 'Leave'] }], total: '33h 33m', status: 'approved' },
+    { name: 'Chioma Eze', dept: 'Finance', cells: [{ h: '8h 00m' }, { h: '8h 10m' }, { h: '8h 02m' }, { h: '7h 20m', tag: ['amber', 'Late'] }, { h: '8h 00m' }], total: '39h 32m', status: 'submitted' },
+    { name: 'Kunle Bello', dept: 'HR', cells: [{ h: '8h 30m' }, { h: '8h 15m' }, { h: '10h 05m', tag: ['violet', 'OT 2h05'] }, { h: '8h 00m' }, { h: '8h 10m' }], total: '43h 00m', status: 'submitted' },
+    { name: 'Emeka Obi', dept: 'Operations', cells: [{ h: '8h 00m' }, { h: '—', tag: ['rose', 'Absent'] }, { h: '8h 04m' }, { h: '8h 00m' }, { h: '7h 58m' }], total: '32h 02m', status: 'queried', query: 'Tuesday is missing. Was this leave?' },
+    { name: 'Grace Nwosu', dept: 'Engineering', cells: [{ h: '8h 11m' }, { h: '8h 00m' }, { h: '8h 25m' }, { h: '8h 06m' }, null], total: '32h 42m', status: 'draft' },
+  ],
+  [
+    { name: 'Tobi Adeyemi', dept: 'Engineering', cells: [{ h: '8h 02m' }, { h: '8h 10m' }, { h: '8h 00m' }, { h: '8h 20m' }, { h: '8h 05m' }], total: '40h 37m', status: 'approved' },
+    { name: 'Chioma Eze', dept: 'Finance', cells: [{ h: '8h 00m' }, { h: '8h 00m' }, { h: '9h 15m', tag: ['violet', 'OT 1h15'] }, { h: '8h 00m' }, { h: '8h 00m' }], total: '41h 15m', status: 'approved' },
+    { name: 'Kunle Bello', dept: 'HR', cells: [{ h: '8h 12m' }, { h: '8h 00m' }, { h: '8h 00m' }, { h: '8h 05m' }, { h: '8h 00m' }], total: '40h 17m', status: 'approved' },
+    { name: 'Emeka Obi', dept: 'Operations', cells: [{ h: '7h 40m', tag: ['amber', 'Late'] }, { h: '8h 00m' }, { h: '8h 00m' }, { h: '8h 00m' }, { h: '8h 00m' }], total: '39h 40m', status: 'approved' },
+    { name: 'Grace Nwosu', dept: 'Engineering', cells: [{ h: '8h 00m' }, { h: '8h 00m' }, { h: '8h 10m' }, { h: '8h 00m' }, { h: '8h 00m' }], total: '40h 10m', status: 'approved' },
+  ],
 ];
 
-function Timesheets() {
-  const [tab, setTab] = useState('all');
-  const days = ['Mon 21', 'Tue 22', 'Wed 23', 'Thu 24', 'Fri 25'];
-  const cols: Column<(typeof ts)[number]>[] = [
-    { key: 'name', header: 'Employee', primary: true, render: (r) => <AvatarLabel name={r.name} meta={r.dept} /> },
-    ...days.map((d, i) => ({
-      key: d,
-      header: d,
-      // Phones: the five days collapse to their flags (overtime, late, leave); the total says the rest.
-      mobile: i === 0 ? ('meta' as const) : ('hide' as const),
-      mobileBare: true,
-      mobileRender: i === 0 ? (r: (typeof ts)[number]) => {
-        const tags = r.cells.flatMap((c, j) => (c?.tag ? [<Tag key={j} tone={c.tag[0]}>{days[j].slice(0, 3)} · {c.tag[1]}</Tag>] : []));
-        return tags.length ? <span className="flex flex-wrap gap-1">{tags}</span> : null;
-      } : undefined,
-      render: (r: (typeof ts)[number]) => {
-        const c = r.cells[i];
-        if (!c) return <span className="text-fg-faint">—</span>;
-        return <div className="flex flex-col items-start gap-0.5"><span className="tabular-nums">{c.h}</span>{c.tag && <Tag tone={c.tag[0]}>{c.tag[1]}</Tag>}</div>;
-      },
-    })),
-    { key: 'total', header: 'Total', align: 'right', mobileRender: (r) => <span className="font-semibold tabular-nums text-fg">{r.total}</span>, render: (r) => <span className="font-semibold text-fg">{r.total}</span> },
-    { key: 'status', header: 'Status', render: (r) => <StatusPill kind={r.status[0]}>{r.status[1]}</StatusPill> },
-  ];
+interface Approval { id: string; name: string; what: string }
+const initialApprovals: Approval[] = [
+  { id: 'a1', name: 'Tobi Adeyemi', what: 'Annual leave · 28–30 Oct' },
+  { id: 'a2', name: 'Chioma Eze', what: 'Expense claim · ₦48,000' },
+  { id: 'a3', name: 'Grace Nwosu', what: 'Training · React Advanced, ₦120,000' },
+];
+
+/* ------------------------------------------------------------------------------------------------
+ * The screen
+ * ---------------------------------------------------------------------------------------------- */
+
+function HRApp({ start = OVERVIEW }: { start?: string }) {
+  useReplayEntrances();
+  const toast = useToast();
+  const [view, setView] = useState(start);
+  const [person, setPerson] = useState<string | null>(null);
+  const [people, setPeople] = useState(initialPeople);
+  const [approvals, setApprovals] = useState(initialApprovals);
+  const [attendance, setAttendance] = useState(initialAttendance);
+  const [sheets, setSheets] = useState(initialSheets);
+  const [attTab, setAttTab] = useState('today');
+  const [editing, setEditing] = useState<string | null>(null);
+  const [sheetOpen, setSheetOpen] = useState<string | null>(null);
+  const [querying, setQuerying] = useState<string | null>(null);
+  const [week, setWeek] = useState(0);
+  const [confirmAll, setConfirmAll] = useState(false);
+  const [deactivate, setDeactivate] = useState<string | null>(null);
+  const [events, setEvents] = useState<ActivityEvent[]>([]);
+  const [attFlash, flashAtt] = useFlash();
+  const [tsFlash, flashTs] = useFlash();
+  const [empFlash, flashEmp] = useFlash();
+
+  const go = (id: string) => { setPerson(null); setView(id); };
+  const openPerson = (name: string) => { const e = people.find((p) => p.name === name); if (e) { setView(EMPLOYEES); setPerson(e.id); } };
+  const log = (e: ActivityEvent) => setEvents((l) => [e, ...l]);
+
+  const decide = (a: Approval, ok: boolean) => {
+    setApprovals((l) => l.filter((x) => x.id !== a.id));
+    log({ icon: ok ? <TickCircleIcon /> : <WarningIcon />, tone: ok ? 'green' : 'rose', title: `${ok ? 'Approved' : 'Declined'}: ${a.name}`, meta: a.what, time: 'Just now' });
+    toast({ title: `${a.what.split(' · ')[0]} ${ok ? 'approved' : 'declined'}`, description: `${a.name} has been told.`, action: { label: 'Undo', onClick: () => setApprovals((l) => [a, ...l]) } });
+  };
+  const setSheet = (name: string, p: Partial<Ts>) => setSheets((all) => all.map((w, i) => (i === week ? w.map((t) => (t.name === name ? { ...t, ...p } : t)) : w)));
+  const approveSheets = (names: string[]) => {
+    names.forEach((n) => setSheet(n, { status: 'approved', query: undefined }));
+    flashTs(...names);
+    toast({ title: names.length === 1 ? `${names[0]}’s timesheet approved` : `${names.length} timesheets approved`, description: 'Locked and sent to the November pay run' });
+  };
+
+  const emp = person ? people.find((p) => p.id === person) : undefined;
+  const sheetRows = sheets[week];
+  const crumbs = emp ? crumbsFor(EMPLOYEES, go, { label: emp.name }) : crumbsFor(view);
+
   return (
-    <Screen page="human-resources/timesheets" crumbs={[{ label: 'HR' }, { label: 'Timesheets' }]}>
-      <Page entrance="human-resources/timesheets">
-        <PageHeader
-          title="Timesheets"
-          description="Week of 21–25 October 2024"
-          actions={<><Button variant="secondary" iconOnly aria-label="Previous week"><ChevronLeftIcon /></Button><Button variant="secondary" iconOnly aria-label="Next week"><ChevronRightIcon /></Button><Button leadingIcon={<TickCircleIcon />}>Approve submitted</Button></>}
+    <Screen page={view} crumbs={crumbs} onNavigate={go} search="Search people">
+      {view === OVERVIEW && (
+        <Overview
+          first={start === OVERVIEW} approvals={approvals} events={events}
+          onDecide={decide} onGo={go} onPerson={openPerson} onAttendance={(t) => { setAttTab(t); go(ATTENDANCE); }}
         />
-        <Callout kind="info" title="2 timesheets are waiting for your approval" action={<Button size="sm" variant="tertiary">Review</Button>}>Submitted timesheets lock once approved and feed the November pay run.</Callout>
-        <TableCard
-          summary={<SummaryStrip segments={[{ label: 'Hours logged', value: '9,412h', context: '248 employees' }, { label: 'Overtime', value: '186h', context: '31 employees' }, { label: 'Awaiting approval', value: '42', context: 'timesheets', tone: 'amber' }, { label: 'Queried', value: '3', context: 'timesheets', tone: 'rose' }]} />}
-          tabs={<Tabs value={tab} onChange={setTab} items={[{ id: 'all', label: 'All' }, { id: 'submitted', label: 'Submitted' }, { id: 'approved', label: 'Approved' }, { id: 'queried', label: 'Queried' }]} />}
-          toolbar={<TableToolbar start={<><SearchInput placeholder="Search employees" /><FilterChip label="Department" /><FilterChip label="Tag" /></>} end={<Button size="sm" variant="secondary" leadingIcon={<DownloadIcon />}>Export</Button>} />}
-          footer={<Pagination page={1} pageSize={5} total={248} noun="timesheets" />}
-        >
-          <Table columns={cols} rows={ts} rowKey={(r) => r.name} selectable rowActions={() => <ActionMenu items={[{ label: 'View', icon: <EyeIcon /> }, { label: 'Approve', icon: <TickCircleIcon /> }, { label: 'Query', icon: <WarningIcon /> }]} />} />
-        </TableCard>
-      </Page>
+      )}
+      {view === EMPLOYEES && !emp && <Employees first={start === EMPLOYEES} rows={people} flash={empFlash} onOpen={(id) => setPerson(id)} onDeactivate={setDeactivate} />}
+      {view === EMPLOYEES && emp && (
+        <Profile
+          key={emp.id} emp={emp} onBack={() => setPerson(null)}
+          onDeactivate={() => setDeactivate(emp.id)}
+          onTimesheet={() => go(TIMESHEETS)}
+        />
+      )}
+      {view === ATTENDANCE && (
+        <Attendance
+          rows={attendance} tab={attTab} setTab={setAttTab} flash={attFlash}
+          onOpen={setEditing} onPerson={openPerson}
+          onRemind={(n) => toast({ title: `Reminder sent to ${n}`, description: 'By SMS and email' })}
+        />
+      )}
+      {view === TIMESHEETS && (
+        <Timesheets
+          rows={sheetRows} week={week} setWeek={setWeek} flash={tsFlash} active={sheetOpen ?? undefined}
+          onOpen={setSheetOpen} onApprove={approveSheets} onQuery={setQuerying} onApproveAll={() => setConfirmAll(true)}
+          onExport={(n) => toast({ title: 'Export ready', description: `${n} timesheets · CSV` })}
+        />
+      )}
+      {!COVERED.includes(view) && <NotInSample id={view} covered={COVERED} onGo={go} />}
+
+      <AttendanceEntry
+        row={attendance.find((r) => r.name === editing)}
+        onClose={() => setEditing(null)}
+        onSave={(r) => {
+          setAttendance((l) => l.map((x) => (x.name === r.name ? r : x)));
+          flashAtt(r.name);
+          setEditing(null);
+          toast({ title: `${r.name}’s entry updated`, description: 'The change is logged in their history.' });
+        }}
+        onPerson={(n) => { setEditing(null); openPerson(n); }}
+      />
+      <TimesheetPanel
+        ts={sheetRows.find((t) => t.name === sheetOpen)} days={weekOf(week).days}
+        onClose={() => setSheetOpen(null)}
+        onApprove={(n) => { approveSheets([n]); setSheetOpen(null); }}
+        onQuery={(n) => setQuerying(n)}
+      />
+      <QueryModal
+        name={querying}
+        onClose={() => setQuerying(null)}
+        onSend={(q) => {
+          setSheet(querying!, { status: 'queried', query: q });
+          flashTs(querying!);
+          toast({ title: `Query sent to ${querying}`, description: q });
+          setQuerying(null);
+          setSheetOpen(null);
+        }}
+      />
+      <ConfirmDialog
+        open={confirmAll}
+        onClose={() => setConfirmAll(false)}
+        onConfirm={() => { setConfirmAll(false); approveSheets(sheetRows.filter((t) => t.status === 'submitted').map((t) => t.name)); }}
+        title={`Approve ${sheetRows.filter((t) => t.status === 'submitted').length} submitted timesheets?`}
+        description="They lock once approved and feed the November pay run. Queried and draft timesheets aren’t included."
+        confirmLabel="Approve all"
+      />
+      <ConfirmDialog
+        open={!!deactivate}
+        onClose={() => setDeactivate(null)}
+        onConfirm={() => {
+          const e = people.find((p) => p.id === deactivate)!;
+          setPeople((l) => l.map((p) => (p.id === e.id ? { ...p, status: 'inactive' } : p)));
+          flashEmp(e.id);
+          setDeactivate(null);
+          toast({ title: `${e.name} deactivated`, description: 'They can no longer sign in. Their records are kept.', action: { label: 'Undo', onClick: () => setPeople((l) => l.map((p) => (p.id === e.id ? { ...p, status: e.status } : p))) } });
+        }}
+        tone="danger"
+        title={`Deactivate ${people.find((p) => p.id === deactivate)?.name ?? ''}?`}
+        description="They lose access straight away and drop off future pay runs. Their records, payslips and documents are kept."
+        confirmLabel="Deactivate"
+        cancelLabel="Keep active"
+      />
     </Screen>
   );
 }
+
+/* ------------------------------------------------------------------------------------------------
+ * Overview
+ * ---------------------------------------------------------------------------------------------- */
+
+const week: Day[] = (['present', 'present', 'late', 'present', 'leave', 'off', 'off'] as const).map((status, i) => ({ label: 'MTWTFSS'[i], status }));
 
 type TeamRow = { id: string; name: string; icon: JSX.Element; headcount: number; attendance: number; leave: number; overtime: string; payroll: [StatusKind, string] };
 const teamRows: TeamRow[] = [
@@ -216,83 +267,466 @@ const teamRows: TeamRow[] = [
   { id: 'fin', name: 'Finance', icon: <CalculatorIcon />, headcount: 26, attendance: 98, leave: 1, overtime: '40 h', payroll: ['success', 'Approved'] },
   { id: 'sales', name: 'Sales', icon: <TrendUpIcon />, headcount: 64, attendance: 91, leave: 3, overtime: '122 h', payroll: ['neutral', 'Draft'] },
 ];
-const teamCols: Column<TeamRow>[] = [
-  { key: 'name', header: 'Team', primary: true, render: (r) => <span className="flex items-center gap-2.5"><IconBadge icon={r.icon} /><span className="font-medium text-fg">{r.name}</span></span> },
-  { key: 'headcount', header: 'Headcount', align: 'right' },
-  { key: 'attendance', header: 'Attendance', align: 'center', render: (r) => <Meter value={r.attendance} aria-label={`${r.name} attendance`} /> },
-  { key: 'leave', header: 'On leave', align: 'right' },
-  { key: 'overtime', header: 'Overtime', align: 'right' },
-  { key: 'payroll', header: 'Payroll', render: (r) => <StatusPill kind={r.payroll[0]}>{r.payroll[1]}</StatusPill> },
-];
 
-function TeamsAtAGlance() {
-  const [month, setMonth] = useState('oct');
-  return (
-    <Stack>
-      <Heading level={3}>Teams at a glance</Heading>
-      <TableCard
-      toolbar={<TableToolbar start={<><SearchInput placeholder="Search teams" /><FilterPopover><Select label="Location" value="all" onChange={() => {}} options={[{ value: 'all', label: 'All locations' }, { value: 'lag', label: 'Lagos HQ' }]} /></FilterPopover></>} end={<><Select size="sm" value={month} onChange={setMonth} options={[{ value: 'oct', label: 'October 2024' }, { value: 'sep', label: 'September 2024' }]} /><Button size="sm" variant="secondary" leadingIcon={<DownloadIcon />}>Export</Button></>} />}
-      footer={<Pagination page={1} pageSize={4} total={12} noun="teams" />}
-    >
-      <Table columns={teamCols} rows={teamRows} rowKey={(r) => r.id} selectable rowActions={() => <Button size="sm" variant="tertiary">View</Button>} />
-      </TableCard>
-    </Stack>
-  );
-}
-
-function HROverview() {
+function Overview({ first, approvals, events, onDecide, onGo, onPerson, onAttendance }: {
+  first: boolean; approvals: Approval[]; events: ActivityEvent[]; onDecide: (a: Approval, ok: boolean) => void; onGo: (id: string) => void; onPerson: (name: string) => void; onAttendance: (tab: string) => void;
+}) {
   const [period, setPeriod] = useState('q');
+  const [teamQ, setTeamQ] = useState('');
+  const [month, setMonth] = useState('oct');
+  const head = period === 'q' ? { a: [78, 52, 44, 26, 12], b: [86, 55, 47, 28, 12], la: 'July', lb: 'October' } : { a: [64, 41, 40, 22, 10], b: [86, 55, 47, 28, 12], la: 'January', lb: 'October' };
+  const teams = teamRows.filter((t) => t.name.toLowerCase().includes(teamQ.toLowerCase())).map((t) => (month === 'sep' ? { ...t, attendance: Math.max(70, t.attendance - 3), payroll: ['success', 'Approved'] as [StatusKind, string] } : t));
+  const teamCols: Column<TeamRow>[] = [
+    { key: 'name', header: 'Team', primary: true, render: (r) => <span className="flex items-center gap-2.5"><IconBadge icon={r.icon} /><span className="font-medium text-fg">{r.name}</span></span> },
+    { key: 'headcount', header: 'Headcount', align: 'right' },
+    { key: 'attendance', header: 'Attendance', align: 'center', render: (r) => <Meter value={r.attendance} aria-label={`${r.name} attendance`} /> },
+    { key: 'leave', header: 'On leave', align: 'right' },
+    { key: 'overtime', header: 'Overtime', align: 'right' },
+    { key: 'payroll', header: 'Payroll', render: (r) => <StatusPill kind={r.payroll[0]}>{r.payroll[1]}</StatusPill> },
+  ];
   return (
-    <Screen page="human-resources/overview" crumbs={[{ label: 'HR' }, { label: 'Overview' }]}>
-      <Page entrance="human-resources/overview">
-        <PageHeader title="Human Resources" description="Good morning, Ada. Here's your team today." />
-        <Grid cols="4">
-          <StatCard icon={<UsersIcon />} tone="violet" label="Headcount" value="248" trend={{ value: '6', direction: 'up', label: 'this month' }} spark={[228, 231, 236, 240, 242, 248]} />
-          <StatCard icon={<UserCheckIcon />} tone="green" label="Present today" value="85%" context="212 of 248" />
-          <StatCard icon={<PlaneIcon />} tone="sky" label="On leave" value="9" context="4 requests pending" />
-          <StatCard icon={<ActivityIcon />} label="Open roles" value="7" context="38 candidates" />
-        </Grid>
-        <Grid cols="main-side">
-          <Card title="Headcount" caption="By department" actions={<Select size="sm" value={period} onChange={setPeriod} options={[{ value: 'q', label: 'This quarter' }, { value: 'y', label: 'This year' }]} />}>
-            <BarChart height="md" mode="grouped" categories={['Engineering', 'Sales', 'Operations', 'Finance', 'HR']} series={[{ name: 'Jul', color: 'chart-3', values: [78, 52, 44, 26, 12] }, { name: 'Oct', color: 'chart-1', values: [86, 55, 47, 28, 12] }]} />
-            <Legend className="mt-3" items={[{ label: 'July', color: 'chart-3' }, { label: 'October', color: 'chart-1' }]} />
+    <View id={OVERVIEW} skeleton={first ? undefined : <SkeletonDashboard />}>
+      <PageHeader title="Human Resources" description="Good morning, Ada. Here’s your team today." />
+      <Grid cols="4">
+        <StatCard icon={<UsersIcon />} tone="violet" label="Headcount" value="248" trend={{ value: '6', direction: 'up', label: 'this month' }} spark={[228, 231, 236, 240, 242, 248]} onClick={() => onGo(EMPLOYEES)} />
+        <StatCard icon={<UserCheckIcon />} tone="green" label="Present today" value="85%" context="212 of 248" onClick={() => onAttendance('today')} />
+        <StatCard icon={<PlaneIcon />} tone="sky" label="On leave" value="9" context={`${approvals.filter((a) => a.what.includes('leave')).length} requests pending`} onClick={() => onAttendance('leave')} />
+        <StatCard icon={<ActivityIcon />} label="Open roles" value="7" context="38 candidates" />
+      </Grid>
+      <Grid cols="main-side">
+        <Card title="Headcount" caption="By department" actions={<Select size="sm" value={period} onChange={setPeriod} options={[{ value: 'q', label: 'This quarter' }, { value: 'y', label: 'This year' }]} />}>
+          <BarChart key={period} height="md" mode="grouped" categories={['Engineering', 'Sales', 'Operations', 'Finance', 'HR']} series={[{ name: head.la, color: 'chart-3', values: head.a }, { name: head.lb, color: 'chart-1', values: head.b }]} />
+          <Legend className="mt-3" items={[{ label: head.la, color: 'chart-3' }, { label: head.lb, color: 'chart-1' }]} />
+        </Card>
+        <Stack>
+          <Card title="Your week" caption="Attendance">
+            <DayStrip days={week} legend={false} />
           </Card>
-          <Stack>
-            <Card title="Your week" caption="Attendance">
-              <DayStrip days={week} legend={false} />
-            </Card>
-            <Card title="Celebrations" actions={<CardLink>View all</CardLink>}>
-              <List>
-                <ListItem leading={<Avatar name="Grace Nwosu" size="sm" />} title="Grace Nwosu" subtitle="Birthday · Today" trailing={<Tag tone="violet">Today</Tag>} />
-                <ListItem leading={<Avatar name="Kunle Bello" size="sm" />} title="Kunle Bello" subtitle="5 years · 28 Oct" trailing={<span className="size-icon text-brand"><AwardIcon /></span>} />
-              </List>
-            </Card>
-          </Stack>
-        </Grid>
-        <Grid cols="2">
-          <Card title="Pending approvals" caption="4 requests" actions={<CardLink>View all</CardLink>}>
+          <Card title="Celebrations">
             <List>
-              <ListItem leading={<Avatar name="Tobi Adeyemi" size="sm" />} title="Tobi Adeyemi" subtitle="Annual leave · 21–23 Oct" trailing={<div className="flex gap-1.5"><Button size="sm" variant="secondary">Decline</Button><Button size="sm">Approve</Button></div>} />
-              <ListItem leading={<Avatar name="Chioma Eze" size="sm" />} title="Chioma Eze" subtitle="Expense claim · ₦48,000" trailing={<div className="flex gap-1.5"><Button size="sm" variant="secondary">Decline</Button><Button size="sm">Approve</Button></div>} />
+              <ListItem onClick={() => onPerson('Grace Nwosu')} leading={<Avatar name="Grace Nwosu" size="sm" />} title="Grace Nwosu" subtitle="Birthday · Today" trailing={<Tag tone="violet">Today</Tag>} />
+              <ListItem onClick={() => onPerson('Kunle Bello')} leading={<Avatar name="Kunle Bello" size="sm" />} title="Kunle Bello" subtitle="5 years · 28 Oct" trailing={<span className="size-icon text-brand"><AwardIcon /></span>} />
             </List>
           </Card>
-          <Card title="Recent activity" actions={<CardLink>View all</CardLink>}>
-            <ActivityTimeline events={[{ icon: <PhoneIcon />, title: 'Interview booked: UI designer', meta: 'Tomorrow, 10:00', time: '1h ago' }, { icon: <UsersIcon />, title: '3 new starters added', meta: 'Engineering', time: 'Yesterday' }]} />
-          </Card>
-        </Grid>
-        <TeamsAtAGlance />
-      </Page>
-    </Screen>
+        </Stack>
+      </Grid>
+      <Grid cols="2">
+        <Card title="Pending approvals" caption={approvals.length ? `${approvals.length} requests` : 'All caught up'}>
+          {approvals.length ? (
+            <List>
+              {approvals.map((a) => (
+                <ListItem key={a.id} className="animate-fade-in" leading={<Avatar name={a.name} size="sm" />} title={a.name} subtitle={a.what} trailing={<div className="flex gap-1.5"><Button size="sm" variant="secondary" onClick={() => onDecide(a, false)}>Decline</Button><Button size="sm" onClick={() => onDecide(a, true)}>Approve</Button></div>} />
+              ))}
+            </List>
+          ) : (
+            <EmptyState className="animate-fade-in py-6" icon={<TickCircleIcon />} title="Nothing waiting for you" description="New requests show up here." />
+          )}
+        </Card>
+        <Card title="Recent activity">
+          <ActivityTimeline events={[...events, { icon: <PhoneIcon />, title: 'Interview booked: UI designer', meta: 'Tomorrow, 10:00', time: '1h ago' }, { icon: <UsersIcon />, title: '3 new starters added', meta: 'Engineering', time: 'Yesterday' }].slice(0, 4)} />
+        </Card>
+      </Grid>
+      <Stack>
+        <Heading level={3}>Teams at a glance</Heading>
+        <TableCard
+          toolbar={<TableToolbar start={<SearchInput placeholder="Search teams" value={teamQ} onChange={(e) => setTeamQ(e.target.value)} />} end={<Select size="sm" value={month} onChange={setMonth} options={[{ value: 'oct', label: 'October 2024' }, { value: 'sep', label: 'September 2024' }]} />} />}
+          footer={<Pagination page={1} pageSize={4} total={teams.length} noun="teams" />}
+        >
+          <Table key={month} columns={teamCols} rows={teams} rowKey={(r) => r.id} selectable rowActions={() => <Button size="sm" variant="tertiary" onClick={() => onAttendance('today')}>View</Button>} empty={<EmptyState icon={<SearchIcon />} title="No teams match" />} />
+        </TableCard>
+      </Stack>
+    </View>
   );
 }
 
-export const Overview: Story = { render: () => <HROverview /> };
-export const EmployeeProfileStory: Story = { name: 'Employee profile', render: () => <EmployeeProfile /> };
-export const AttendanceStory: Story = { name: 'Attendance', render: () => <Attendance /> };
-export const TimesheetsStory: Story = { name: 'Timesheets', render: () => <Timesheets /> };
+/* ------------------------------------------------------------------------------------------------
+ * Employees and a profile
+ * ---------------------------------------------------------------------------------------------- */
 
-// The same screens on a phone (390px). UI Rules › Phones.
-export const OverviewPhone: Story = { ...Overview, name: 'Overview · phone', parameters: { ...Overview.parameters, ...onPhone } };
-export const EmployeeProfileStoryPhone: Story = { ...EmployeeProfileStory, name: 'Employee profile · phone', parameters: { ...EmployeeProfileStory.parameters, ...onPhone } };
-export const AttendanceStoryPhone: Story = { ...AttendanceStory, name: 'Attendance · phone', parameters: { ...AttendanceStory.parameters, ...onPhone } };
-export const TimesheetsStoryPhone: Story = { ...TimesheetsStory, name: 'Timesheets · phone', parameters: { ...TimesheetsStory.parameters, ...onPhone } };
+function Employees({ first, rows, flash, onOpen, onDeactivate }: { first: boolean; rows: Emp[]; flash: string[]; onOpen: (id: string) => void; onDeactivate: (id: string) => void }) {
+  const toast = useToast();
+  const [tab, setTab] = useState('all');
+  const [q, setQ] = useState('');
+  const [dept, setDept] = useState('');
+  const [pending, setPending] = useState('');
+  const [sel, setSel] = useState<string[]>([]);
+  const shown = rows.filter((r) => (tab === 'all' || r.status === tab) && (!dept || r.dept === dept) && (!q || `${r.name} ${r.role} ${r.id}`.toLowerCase().includes(q.toLowerCase())));
+  const cols: Column<Emp>[] = [
+    { key: 'name', header: 'Employee', primary: true, render: (r) => <AvatarLabel name={r.name} meta={r.role} /> },
+    { key: 'id', header: 'ID' },
+    { key: 'dept', header: 'Department' },
+    { key: 'manager', header: 'Manager', render: (r) => <AvatarLabel name={r.manager} size="xs" /> },
+    { key: 'joined', header: 'Joined' },
+    { key: 'status', header: 'Status', render: (r) => <StatusPill kind={empStatus[r.status][0]}>{empStatus[r.status][1]}</StatusPill> },
+  ];
+  return (
+    <View id={EMPLOYEES} skeleton={first ? undefined : <SkeletonList headers={['Employee', 'ID', 'Department', 'Manager', 'Joined', 'Status']} />}>
+      <PageHeader title="Employees" description="248 people across 5 departments" actions={<Button leadingIcon={<PlusIcon />} onClick={() => toast({ kind: 'info', title: 'Add employee', description: 'Onboarding opens here in the full app.' })}>Add employee</Button>} />
+      <TableCard
+        tabs={<Tabs value={tab} onChange={(t) => { setTab(t); setSel([]); }} items={[{ id: 'all', label: 'All' }, { id: 'active', label: 'Active' }, { id: 'leave', label: 'On leave' }, { id: 'inactive', label: 'Inactive' }]} />}
+        toolbar={<TableToolbar
+          start={<><SearchInput placeholder="Search employees" value={q} onChange={(e) => setQ(e.target.value)} /><FilterPopover count={dept ? 1 : 0} onApply={() => setDept(pending)} onClear={() => { setDept(''); setPending(''); }}><Select label="Department" value={pending} onChange={setPending} placeholder="Any department" options={['Engineering', 'Finance', 'HR', 'Operations', 'Sales'].map((d) => ({ value: d, label: d }))} /></FilterPopover></>}
+          end={<Button size="sm" variant="secondary" leadingIcon={<DownloadIcon />} onClick={() => toast({ title: 'Export ready', description: `${shown.length} employees · CSV` })}>Export</Button>}
+        />}
+        bulkBar={sel.length ? <BulkBar count={sel.length} onClear={() => setSel([])} actions={<><Button size="sm" variant="secondary" leadingIcon={<MailIcon />} onClick={() => { toast({ title: `Message sent to ${sel.length} people` }); setSel([]); }}>Message</Button><Button size="sm" variant="secondary" leadingIcon={<DownloadIcon />} onClick={() => { toast({ title: 'Export ready', description: `${sel.length} employees · CSV` }); setSel([]); }}>Export</Button></>} /> : undefined}
+        footer={<Pagination page={1} pageSize={Math.max(shown.length, 1)} total={248} noun="employees" />}
+      >
+        <Table
+          columns={cols} rows={shown} rowKey={(r) => r.id} selectable selected={sel} onSelectedChange={setSel} flashKeys={flash}
+          onRowClick={(r) => onOpen(r.id)}
+          empty={<EmptyState icon={<SearchIcon />} title="No employees match" description="Try another tab or clear the search and filters." />}
+          rowActions={(r) => <ActionMenu label={`Actions for ${r.name}`} items={[{ label: 'View profile', icon: <EyeIcon />, onSelect: () => onOpen(r.id) }, { label: 'Message', icon: <MailIcon />, onSelect: () => toast({ title: `Message sent to ${r.name}` }) }, ...(r.status !== 'inactive' ? [{ label: 'Deactivate', icon: <TrashIcon />, tone: 'danger' as const, onSelect: () => onDeactivate(r.id) }] : [])]} />}
+        />
+      </TableCard>
+    </View>
+  );
+}
+
+const month: Day[] = Array.from({ length: 23 }, (_, i) => ({ label: String(i + 1), status: ([5, 6, 12, 13, 19, 20].includes(i) ? 'off' : i === 8 ? 'late' : i === 15 ? 'absent' : i === 16 || i === 17 ? 'leave' : i > 21 ? 'upcoming' : 'present') as Day['status'] }));
+interface Leave { id: string; type: string; dates: string; days: number; status: 'pending' | 'approved' | 'declined' }
+const leaveStatus: Record<Leave['status'], [StatusKind, string]> = { pending: ['warning', 'Pending'], approved: ['success', 'Approved'], declined: ['danger', 'Declined'] };
+
+function Profile({ emp, onBack, onDeactivate, onTimesheet }: { emp: Emp; onBack: () => void; onDeactivate: () => void; onTimesheet: () => void }) {
+  const toast = useToast();
+  const [tab, setTab] = useState('overview');
+  const [editing, setEditing] = useState(false);
+  const [phone, setPhone] = useState(emp.phone);
+  const [address, setAddress] = useState('Yaba, Lagos');
+  const [leaveOpen, setLeaveOpen] = useState(false);
+  const [leave, setLeave] = useState<Leave[]>([
+    { id: 'l3', type: 'Annual', dates: '28–30 Oct', days: 3, status: 'pending' },
+    { id: 'l2', type: 'Sick', dates: '12–13 Aug', days: 2, status: 'approved' },
+    { id: 'l1', type: 'Annual', dates: '1–5 Apr', days: 5, status: 'approved' },
+  ]);
+  const [docs, setDocs] = useState([['Employment contract.pdf', 'PDF · 240 KB · 3 Feb 2021'], ['October payslip.pdf', 'PDF · 88 KB · 28 Oct'], ['NIN slip.jpg', 'JPG · 1.2 MB · 3 Feb 2021']]);
+  const [busy, run] = useBusy();
+  const [flash, flashRow] = useFlash();
+  const used = leave.filter((l) => l.type === 'Annual' && l.status !== 'declined').reduce((s, l) => s + l.days, 0);
+  const scope = `${EMPLOYEES}/${emp.id}`;
+  return (
+    <View id={scope} skeleton={<><SkeletonHeader /><Grid cols="main-side"><SkeletonCard title="Details" /><SkeletonCard title="Leave balance" /></Grid></>}>
+      <DetailHeader
+        back={{ label: 'Employees', onClick: onBack }}
+        leading={<Avatar name={emp.name} size="xl" color="sky" />}
+        title={emp.name}
+        status={<StatusPill kind={empStatus[emp.status][0]}>{empStatus[emp.status][1]}</StatusPill>}
+        meta={[emp.id, emp.role, emp.dept, `Joined ${emp.joined}`]}
+        actions={<>
+          <Button variant="secondary" leadingIcon={<MailIcon />} onClick={() => toast({ title: `Message sent to ${emp.name}` })}>Message</Button>
+          <Button variant="secondary" leadingIcon={<EditIcon />} onClick={() => setEditing(true)}>Edit</Button>
+          <ActionMenu variant="header" label="More actions" items={[
+            { label: 'Download payslips', icon: <DownloadIcon />, onSelect: () => toast({ title: 'Payslips ready', description: '2024 · ZIP' }) },
+            ...(emp.status !== 'inactive' ? [{ label: 'Deactivate', icon: <TrashIcon />, tone: 'danger' as const, onSelect: onDeactivate }] : []),
+          ]} />
+        </>}
+      />
+      {emp.status === 'inactive' && <Callout kind="info" title="Deactivated">{emp.name} can’t sign in and isn’t on future pay runs.</Callout>}
+      <PageTabs value={tab} onChange={setTab} items={[{ id: 'overview', label: 'Overview' }, { id: 'leave', label: 'Leave' }, { id: 'attendance', label: 'Attendance' }, { id: 'documents', label: 'Documents' }]} />
+      {tab === 'overview' && (
+        <TabPanel scope={scope} id="overview">
+          <Grid cols="main-side">
+            <Card title="Details" actions={<CardLink onClick={() => setEditing(true)}>Edit</CardLink>}>
+              <DescriptionList columns={2} items={[
+                { label: 'Email', value: emp.email }, { label: 'Phone', value: `+234 ${phone}` }, { label: 'Date of birth', value: '14 May 1992' }, { label: 'Address', value: address },
+                { label: 'Manager', value: <AvatarLabel name={emp.manager} size="xs" /> }, { label: 'Department', value: emp.dept }, { label: 'Employment', value: 'Full time' }, { label: 'Location', value: 'Lagos HQ' },
+              ]} />
+            </Card>
+            <Card title="Leave balance" caption="2024" actions={<CardLink onClick={() => setLeaveOpen(true)}>Request leave</CardLink>}>
+              <div className="flex flex-col gap-3">
+                <ProgressBar label="Annual" meta={`${20 - used} of 20 days left`} value={used} max={20} tone="sky" />
+                <ProgressBar label="Sick" meta="8 of 10 days left" value={2} max={10} tone="rose" />
+                <ProgressBar label="Compassionate" meta="5 of 5 days left" value={0} max={5} tone="violet" />
+              </div>
+            </Card>
+          </Grid>
+          <Grid cols="main-side">
+            <Card title="Attendance" caption="October · 18 of 19 working days" actions={<CardLink onClick={() => setTab('attendance')}>View all</CardLink>}>
+              <DayStrip days={month} />
+            </Card>
+            <Card title="Documents" actions={<CardLink onClick={() => setTab('documents')}>View all</CardLink>}>
+              <div className="flex flex-col gap-2">{docs.slice(0, 3).map(([n, m]) => <DocumentTile key={n} name={n} meta={m} />)}</div>
+            </Card>
+          </Grid>
+        </TabPanel>
+      )}
+      {tab === 'leave' && (
+        <TabPanel scope={scope} id="leave" skeleton={<SkeletonTable headers={['Type', 'Dates', 'Days', 'Status']} rows={3} />}>
+          <TableCard toolbar={<TableToolbar start={<span className="text-title font-semibold text-fg">Leave requests</span>} end={<Button size="sm" leadingIcon={<PlusIcon />} onClick={() => setLeaveOpen(true)}>Request leave</Button>} />}>
+            <Table
+              columns={[
+                { key: 'type', header: 'Type', primary: true, render: (r: Leave) => <span className="font-medium text-fg">{r.type} leave</span> },
+                { key: 'dates', header: 'Dates' }, { key: 'days', header: 'Days', align: 'right' },
+                { key: 'status', header: 'Status', render: (r: Leave) => <StatusPill kind={leaveStatus[r.status][0]}>{leaveStatus[r.status][1]}</StatusPill> },
+              ]}
+              rows={leave} rowKey={(r) => r.id} flashKeys={flash}
+              rowActions={(r) => (r.status === 'pending' ? <span className="flex gap-1.5"><Button size="sm" variant="secondary" onClick={() => { setLeave((l) => l.map((x) => (x.id === r.id ? { ...x, status: 'declined' } : x))); flashRow(r.id); toast({ title: 'Leave declined' }); }}>Decline</Button><Button size="sm" onClick={() => { setLeave((l) => l.map((x) => (x.id === r.id ? { ...x, status: 'approved' } : x))); flashRow(r.id); toast({ title: 'Leave approved', description: `${emp.name} · ${r.dates}` }); }}>Approve</Button></span> : null)}
+            />
+          </TableCard>
+        </TabPanel>
+      )}
+      {tab === 'attendance' && (
+        <TabPanel scope={scope} id="attendance" skeleton={<SkeletonCard title="October" body="chart" />}>
+          <Grid cols="main-side">
+            <Card title="October" caption="18 of 19 working days" actions={<CardLink onClick={onTimesheet}>Timesheets</CardLink>}>
+              <DayStrip days={month} />
+            </Card>
+            <Card title="This month">
+              <DescriptionList items={[{ label: 'Avg. clock-in', value: '08:52' }, { label: 'Hours worked', value: '142h' }, { label: 'Late arrivals', value: '1' }, { label: 'Absent', value: '1 day' }]} />
+            </Card>
+          </Grid>
+        </TabPanel>
+      )}
+      {tab === 'documents' && (
+        <TabPanel scope={scope} id="documents" skeleton={<SkeletonCard title="Documents" body="list" />}>
+          <Card title="Documents" caption={`${docs.length} files`} actions={<Button size="sm" variant="secondary" leadingIcon={<UploadIcon />} loading={busy === 'up'} onClick={() => run('up', () => { setDocs((d) => [['Guarantor form.pdf', 'PDF · 310 KB · Just now'], ...d]); toast({ title: 'Guarantor form.pdf uploaded' }); }, 1200)}>Upload</Button>}>
+            <div className="grid grid-cols-1 gap-2 md:grid-cols-2">{docs.map(([n, m]) => <DocumentTile key={n} name={n} meta={m} className="animate-fade-in" />)}</div>
+          </Card>
+        </TabPanel>
+      )}
+
+      <SidePanel
+        open={editing} onClose={() => setEditing(false)} title="Edit details" meta={`${emp.name} · ${emp.id}`}
+        footer={<><Button variant="destructive" onClick={() => setEditing(false)}>Cancel</Button><Button leadingIcon={<SaveIcon />} loading={busy === 'save'} onClick={() => run('save', () => { setEditing(false); toast({ title: 'Details saved', description: emp.name }); })}>Save changes</Button></>}
+      >
+        <Input label="Work email" value={emp.email} readOnly hint="Managed by IT" />
+        <Input label="Phone" prefix="+234" value={phone} onChange={(e) => setPhone(e.target.value)} />
+        <Input label="Address" value={address} onChange={(e) => setAddress(e.target.value)} />
+        <Select label="Location" value="lag" options={[{ value: 'lag', label: 'Lagos HQ' }, { value: 'abj', label: 'Abuja office' }]} />
+      </SidePanel>
+      <LeaveModal
+        open={leaveOpen} onClose={() => setLeaveOpen(false)} left={20 - used}
+        onSave={(l) => { setLeave((x) => [l, ...x]); flashRow(l.id); setLeaveOpen(false); setTab('leave'); toast({ title: 'Leave requested', description: `${l.days} days · waiting for ${emp.manager}` }); }}
+      />
+    </View>
+  );
+}
+
+function LeaveModal({ open, onClose, onSave, left }: { open: boolean; onClose: () => void; onSave: (l: Leave) => void; left: number }) {
+  const [type, setType] = useState('Annual');
+  const [from, setFrom] = useState<string | undefined>('2024-11-11');
+  const [to, setTo] = useState<string | undefined>('2024-11-13');
+  const days = from && to ? Math.max(0, Math.round((+new Date(to) - +new Date(from)) / 864e5) + 1) : 0;
+  const fmt = (d?: string) => (d ? new Date(`${d}T12:00:00`).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }) : '');
+  const err = days <= 0 ? 'End date is before the start' : type === 'Annual' && days > left ? `Only ${left} days left` : undefined;
+  return (
+    <Modal open={open} onClose={onClose} title="Request leave" description="It goes to the manager for approval."
+      footer={<><Button variant="destructive" onClick={onClose}>Cancel</Button><Button leadingIcon={<CalendarIcon />} disabled={!!err} onClick={() => onSave({ id: `l${Date.now()}`, type, dates: `${fmt(from)} – ${fmt(to)}`, days, status: 'pending' })}>Send request</Button></>}
+    >
+      <div className="flex flex-col gap-3">
+        <Select label="Type" value={type} onChange={setType} options={['Annual', 'Sick', 'Compassionate'].map((t) => ({ value: t, label: `${t} leave` }))} />
+        <div className="grid grid-cols-2 gap-3"><DatePicker label="From" value={from} onChange={setFrom} /><DatePicker label="To" value={to} onChange={setTo} error={err} hint={!err ? `${days} working days` : undefined} /></div>
+        <Textarea label="Note" rows={2} placeholder="Optional" />
+      </div>
+    </Modal>
+  );
+}
+
+/* ------------------------------------------------------------------------------------------------
+ * Attendance
+ * ---------------------------------------------------------------------------------------------- */
+
+function Attendance({ rows, tab, setTab, flash, onOpen, onPerson, onRemind }: { rows: AttRow[]; tab: string; setTab: (t: string) => void; flash: string[]; onOpen: (name: string) => void; onPerson: (name: string) => void; onRemind: (name: string) => void }) {
+  const toast = useToast();
+  const [q, setQ] = useState('');
+  const shown = rows.filter((r) => (tab === 'today' || r.kind === tab) && (!q || r.name.toLowerCase().includes(q.toLowerCase())));
+  const cols: Column<AttRow>[] = [
+    { key: 'name', header: 'Employee', primary: true, render: (r) => <AvatarLabel name={r.name} meta={r.dept} /> },
+    { key: 'in', header: 'Clock in', mobileBare: true, mobileRender: (r) => (r.in !== '—' ? <span className="tabular-nums">{r.in} – {r.out !== '—' ? r.out : 'now'}</span> : null) },
+    { key: 'out', header: 'Clock out', mobile: 'hide' },
+    { key: 'hours', header: 'Hours', align: 'right', mobileBare: true, mobileRender: (r) => (r.hours !== '—' ? <span className="font-medium tabular-nums text-fg">{r.hours}</span> : null) },
+    { key: 'note', header: 'Note', mobileBare: true, render: (r) => (r.note ? <Tag tone={r.note[0]}>{r.note[1]}</Tag> : null) },
+    { key: 'kind', header: 'Status', render: (r) => <StatusPill kind={attKind[r.kind][0]}>{attKind[r.kind][1]}</StatusPill> },
+  ];
+  const count = (k: AttKind) => rows.filter((r) => r.kind === k).length;
+  return (
+    <View id={ATTENDANCE} skeleton={<SkeletonDashboard />}>
+      <PageHeader title="Attendance" description="Thursday, 24 October 2024 · Lagos HQ" actions={<Button variant="secondary" leadingIcon={<DownloadIcon />} onClick={() => toast({ title: 'Export ready', description: 'Attendance, 24 Oct · CSV' })}>Export day</Button>} />
+      <Grid cols="4">
+        <StatCard icon={<UserCheckIcon />} tone="green" label="Present today" value={String(205 + count('present'))} context="of 248 employees" onClick={() => setTab('today')} />
+        <StatCard icon={<ClockIcon />} tone="amber" label="Late arrivals" value={String(13 + count('late'))} trend={{ value: '3', direction: 'down', label: 'vs yesterday' }} onClick={() => setTab('late')} />
+        <StatCard icon={<PlaneIcon />} tone="sky" label="On leave" value={String(7 + count('leave'))} context="3 return tomorrow" onClick={() => setTab('leave')} />
+        <StatCard icon={<WarningIcon />} tone="rose" label="Absent" value={String(12 + count('absent'))} trend={{ value: '2', direction: 'up', good: 'down', label: 'vs yesterday' }} onClick={() => setTab('absent')} />
+      </Grid>
+      <Grid cols="2-1">
+        <Card title="This week" caption="Employees present per day" actions={<Legend items={[{ label: 'On time', color: 'chart-1' }, { label: 'Late', color: 'amber' }]} />}>
+          <BarChart height="sm" categories={['Mon', 'Tue', 'Wed', 'Thu', 'Fri']} highlight={3} series={[{ name: 'On time', color: 'chart-1', values: [221, 218, 204, 198, 0] }, { name: 'Late', color: 'amber', values: [9, 12, 17, 14, 0] }]} />
+        </Card>
+        <Card title="Who’s out" caption="Today">
+          <List>
+            {rows.filter((r) => r.kind === 'leave' || r.kind === 'absent').map((r) => (
+              <ListItem key={r.name} onClick={() => onPerson(r.name)} leading={<Avatar name={r.name} size="sm" />} title={r.name} subtitle={r.note?.[1] ?? 'No check-in yet'} />
+            ))}
+          </List>
+        </Card>
+      </Grid>
+      <TableCard
+        tabs={<Tabs value={tab} onChange={setTab} items={[{ id: 'today', label: 'Everyone' }, { id: 'late', label: 'Late' }, { id: 'absent', label: 'Absent' }, { id: 'leave', label: 'On leave' }]} />}
+        toolbar={<TableToolbar start={<SearchInput placeholder="Search employees" value={q} onChange={(e) => setQ(e.target.value)} />} />}
+        footer={<Pagination page={1} pageSize={Math.max(shown.length, 1)} total={248} noun="employees" />}
+      >
+        <Table
+          columns={cols} rows={shown} rowKey={(r) => r.name} flashKeys={flash} onRowClick={(r) => onOpen(r.name)}
+          empty={<EmptyState icon={<TickCircleIcon />} title="Nobody here" description="No one matches this tab right now." />}
+          rowActions={(r) => <ActionMenu label={`Actions for ${r.name}`} items={[
+            { label: 'Edit entry', icon: <EditIcon />, onSelect: () => onOpen(r.name) },
+            { label: 'View profile', icon: <EyeIcon />, onSelect: () => onPerson(r.name) },
+            ...(r.kind === 'absent' ? [{ label: 'Send reminder', icon: <MailIcon />, onSelect: () => onRemind(r.name) }] : []),
+          ]} />}
+        />
+      </TableCard>
+    </View>
+  );
+}
+
+function AttendanceEntry({ row, onClose, onSave, onPerson }: { row?: AttRow; onClose: () => void; onSave: (r: AttRow) => void; onPerson: (n: string) => void }) {
+  const [inAt, setIn] = useState('');
+  const [outAt, setOut] = useState('');
+  const [kind, setKind] = useState<AttKind>('present');
+  const [reason, setReason] = useState('');
+  const [busy, run] = useBusy();
+  const [forName, setFor] = useState<string | undefined>();
+  if (row?.name !== forName) { setFor(row?.name); if (row) { setIn(row.in === '—' ? '' : row.in); setOut(row.out === '—' ? '' : row.out); setKind(row.kind); setReason(''); } }
+  const mins = (t: string) => { const [h, m] = t.split(':').map(Number); return h * 60 + m; };
+  const valid = (t: string) => /^\d{2}:\d{2}$/.test(t);
+  const hours = valid(inAt) && valid(outAt) && mins(outAt) > mins(inAt) ? `${Math.floor((mins(outAt) - mins(inAt)) / 60)}h ${String((mins(outAt) - mins(inAt)) % 60).padStart(2, '0')}m` : row?.hours ?? '—';
+  return (
+    <SidePanel
+      open={!!row} onClose={onClose} size="sm"
+      status={row && <StatusPill kind={attKind[row.kind][0]}>{attKind[row.kind][1]}</StatusPill>}
+      title={row?.name ?? ''} meta={row ? `${row.dept} · Thu 24 Oct` : ''}
+      headerActions={row && <Button size="sm" variant="secondary" onClick={() => onPerson(row.name)}>Profile</Button>}
+      footer={<><Button variant="destructive" onClick={onClose}>Cancel</Button><Button leadingIcon={<SaveIcon />} disabled={!reason.trim()} loading={busy === 'save'} onClick={() => run('save', () => onSave({ ...row!, in: inAt || '—', out: outAt || '—', hours: inAt ? hours : '—', kind, note: kind === 'late' ? ['amber', 'Late'] : kind === 'present' ? undefined : row!.note }))}>Save entry</Button></>}
+    >
+      {row && (
+        <>
+          <PanelTiles items={[{ label: 'In', value: row.in }, { label: 'Out', value: row.out }, { label: 'Hours', value: row.hours }]} />
+          <PanelSection title="Correct this day">
+            <div className="grid grid-cols-2 gap-3">
+              <Input label="Clock in" placeholder="08:00" value={inAt} onChange={(e) => setIn(e.target.value)} error={inAt && !valid(inAt) ? 'Use HH:MM' : undefined} />
+              <Input label="Clock out" placeholder="17:00" value={outAt} onChange={(e) => setOut(e.target.value)} error={outAt && !valid(outAt) ? 'Use HH:MM' : undefined} />
+            </div>
+            <Select label="Status" value={kind} onChange={(v) => setKind(v as AttKind)} options={(Object.keys(attKind) as AttKind[]).map((k) => ({ value: k, label: attKind[k][1] }))} />
+            <Textarea label="Reason for the change" required rows={2} placeholder="Shown in the audit log" value={reason} onChange={(e) => setReason(e.target.value)} hint="Required, so changes can be traced." />
+          </PanelSection>
+        </>
+      )}
+    </SidePanel>
+  );
+}
+
+/* ------------------------------------------------------------------------------------------------
+ * Timesheets
+ * ---------------------------------------------------------------------------------------------- */
+
+function Timesheets({ rows, week: w, setWeek, flash, active, onOpen, onApprove, onQuery, onApproveAll, onExport }: {
+  rows: Ts[]; week: number; setWeek: (w: number) => void; flash: string[]; active?: string;
+  onOpen: (n: string) => void; onApprove: (names: string[]) => void; onQuery: (n: string) => void; onApproveAll: () => void; onExport: (n: number) => void;
+}) {
+  const [tab, setTab] = useState('all');
+  const [sel, setSel] = useState<string[]>([]);
+  const { label, days } = weekOf(w);
+  const shown = rows.filter((r) => tab === 'all' || r.status === tab);
+  const submitted = rows.filter((r) => r.status === 'submitted');
+  const queried = rows.filter((r) => r.status === 'queried');
+  const selSubmitted = rows.filter((r) => sel.includes(r.name) && r.status === 'submitted');
+  const cols: Column<Ts>[] = [
+    { key: 'name', header: 'Employee', primary: true, render: (r) => <AvatarLabel name={r.name} meta={r.dept} /> },
+    ...days.map((d, i) => ({
+      key: d, header: d,
+      mobile: i === 0 ? ('meta' as const) : ('hide' as const), mobileBare: true,
+      mobileRender: i === 0 ? (r: Ts) => { const tags = r.cells.flatMap((c, j) => (c?.tag ? [<Tag key={j} tone={c.tag[0]}>{days[j].slice(0, 3)} · {c.tag[1]}</Tag>] : [])); return tags.length ? <span className="flex flex-wrap gap-1">{tags}</span> : null; } : undefined,
+      render: (r: Ts) => { const c = r.cells[i]; if (!c) return <span className="text-fg-faint">—</span>; return <div className="flex flex-col items-start gap-0.5"><span className="tabular-nums">{c.h}</span>{c.tag && <Tag tone={c.tag[0]}>{c.tag[1]}</Tag>}</div>; },
+    })),
+    { key: 'total', header: 'Total', align: 'right', render: (r) => <span className="font-semibold tabular-nums text-fg">{r.total}</span> },
+    { key: 'status', header: 'Status', render: (r) => <StatusPill kind={tsStatus[r.status][0]}>{tsStatus[r.status][1]}</StatusPill> },
+  ];
+  return (
+    <View id={TIMESHEETS} skeleton={<SkeletonList headers={['Employee', ...days, 'Total', 'Status']} />}>
+      <PageHeader
+        title="Timesheets"
+        description={label}
+        actions={<>
+          <Button variant="secondary" iconOnly aria-label="Previous week" disabled={w === 1} onClick={() => { setWeek(1); setSel([]); }}><ChevronLeftIcon /></Button>
+          <Button variant="secondary" iconOnly aria-label="Next week" disabled={w === 0} onClick={() => { setWeek(0); setSel([]); }}><ChevronRightIcon /></Button>
+          <Button leadingIcon={<TickCircleIcon />} disabled={!submitted.length} onClick={onApproveAll}>Approve submitted</Button>
+        </>}
+      />
+      {submitted.length > 0 && <Callout kind="info" title={`${submitted.length} timesheet${submitted.length > 1 ? 's are' : ' is'} waiting for your approval`} action={<Button size="sm" variant="tertiary" onClick={() => setTab('submitted')}>Review</Button>}>Approved timesheets lock and feed the November pay run.</Callout>}
+      <TableCard
+        summary={<SummaryStrip segments={[
+          { label: 'Hours logged', value: w === 0 ? '9,412h' : '9,906h', context: '248 employees' },
+          { label: 'Overtime', value: w === 0 ? '186h' : '142h', context: '31 employees' },
+          { label: 'Awaiting approval', value: String(submitted.length + (w === 0 ? 40 : 0)), context: 'timesheets', tone: submitted.length ? 'amber' : undefined },
+          { label: 'Queried', value: String(queried.length + (w === 0 ? 2 : 0)), context: 'timesheets', tone: queried.length ? 'rose' : undefined },
+        ]} />}
+        tabs={<Tabs value={tab} onChange={(t) => { setTab(t); setSel([]); }} items={[{ id: 'all', label: 'All' }, { id: 'submitted', label: 'Submitted' }, { id: 'approved', label: 'Approved' }, { id: 'queried', label: 'Queried' }]} />}
+        toolbar={<TableToolbar start={<span className="text-caption text-fg-muted">Click a row to see the days</span>} end={<Button size="sm" variant="secondary" leadingIcon={<DownloadIcon />} onClick={() => onExport(shown.length)}>Export</Button>} />}
+        bulkBar={sel.length ? <BulkBar count={sel.length} onClear={() => setSel([])} actions={<><Button size="sm" variant="secondary" leadingIcon={<DownloadIcon />} onClick={() => { onExport(sel.length); setSel([]); }}>Export</Button><Button size="sm" leadingIcon={<TickCircleIcon />} disabled={!selSubmitted.length} onClick={() => { onApprove(selSubmitted.map((r) => r.name)); setSel([]); }}>Approve</Button></>} /> : undefined}
+        footer={<Pagination page={1} pageSize={Math.max(shown.length, 1)} total={248} noun="timesheets" />}
+      >
+        <div key={w} className="contents animate-fade-in">
+          <Table
+            columns={cols} rows={shown} rowKey={(r) => r.name} selectable selected={sel} onSelectedChange={setSel} flashKeys={flash} activeKey={active}
+            onRowClick={(r) => onOpen(r.name)}
+            empty={<EmptyState icon={<TickCircleIcon />} title="Nothing here" description="No timesheets match this tab for this week." />}
+            rowActions={(r) => <ActionMenu label={`Actions for ${r.name}`} items={[
+              { label: 'View', icon: <EyeIcon />, onSelect: () => onOpen(r.name) },
+              ...(r.status === 'submitted' ? [{ label: 'Approve', icon: <TickCircleIcon />, onSelect: () => onApprove([r.name]) }, { label: 'Query', icon: <WarningIcon />, onSelect: () => onQuery(r.name) }] : []),
+            ]} />}
+          />
+        </div>
+      </TableCard>
+    </View>
+  );
+}
+
+function TimesheetPanel({ ts, days, onClose, onApprove, onQuery }: { ts?: Ts; days: string[]; onClose: () => void; onApprove: (n: string) => void; onQuery: (n: string) => void }) {
+  return (
+    <SidePanel
+      open={!!ts} onClose={onClose}
+      status={ts && <StatusPill kind={tsStatus[ts.status][0]}>{tsStatus[ts.status][1]}</StatusPill>}
+      title={ts?.name ?? ''} meta={ts ? `${ts.dept} · ${days[0]} – ${days[4]}` : ''}
+      footer={ts?.status === 'submitted' ? <><Button variant="destructive" leadingIcon={<WarningIcon />} onClick={() => onQuery(ts.name)}>Query</Button><Button leadingIcon={<TickCircleIcon />} onClick={() => onApprove(ts.name)}>Approve</Button></> : <Button variant="secondary" onClick={onClose}>Close</Button>}
+    >
+      {ts && (
+        <>
+          {ts.query && <Callout kind="danger" title="Queried">{ts.query}</Callout>}
+          <PanelTiles items={[{ label: 'Total', value: ts.total }, { label: 'Expected', value: '40h 00m' }, { label: 'Flags', value: String(ts.cells.filter((c) => c?.tag).length) }]} />
+          <PanelSection title="Days">
+            <List>
+              {days.map((d, i) => {
+                const c = ts.cells[i];
+                return <ListItem key={d} leading={<IconBadge icon={<ClockIcon />} tone={c?.tag?.[0] ?? 'brand'} />} title={d} subtitle={c ? '08:00 – 17:00 shift' : 'Not filled in'} trailing={c?.tag ? <Tag tone={c.tag[0]}>{c.tag[1]}</Tag> : undefined} trailingMeta={c?.h ?? '—'} />;
+              })}
+            </List>
+          </PanelSection>
+        </>
+      )}
+    </SidePanel>
+  );
+}
+
+function QueryModal({ name, onClose, onSend }: { name: string | null; onClose: () => void; onSend: (q: string) => void }) {
+  const [q, setQ] = useState('');
+  const close = () => { setQ(''); onClose(); };
+  return (
+    <Modal open={!!name} onClose={close} title={`Query ${name ?? ''}’s timesheet`} description="They’ll be asked to fix it and resubmit."
+      footer={<><Button variant="destructive" onClick={close}>Cancel</Button><Button leadingIcon={<MailIcon />} disabled={!q.trim()} onClick={() => { onSend(q.trim()); setQ(''); }}>Send query</Button></>}
+    >
+      <Textarea label="What needs fixing?" required rows={3} value={q} onChange={(e) => setQ(e.target.value)} placeholder="e.g. Wednesday overtime wasn’t approved" />
+    </Modal>
+  );
+}
+
+/* ------------------------------------------------------------------------------------------------
+ * Stories
+ * ---------------------------------------------------------------------------------------------- */
+
+type Story = StoryObj<{ start: string }>;
+const render: Story['render'] = ({ start }) => <ToastProvider><HRApp key={start} start={start} /></ToastProvider>;
+const argTypes: Story['argTypes'] = {
+  start: { name: 'Opens on', control: 'inline-radio', options: COVERED, labels: { [OVERVIEW]: 'Overview', [EMPLOYEES]: 'Employees', [ATTENDANCE]: 'Attendance', [TIMESHEETS]: 'Timesheets' } as Record<string, string> },
+};
+
+export const HR: Story = { name: 'HR', args: { start: OVERVIEW }, argTypes, render };
+export const HRPhone: Story = { ...HR, name: 'HR · phone', parameters: { ...onPhone } };

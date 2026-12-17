@@ -1,3 +1,4 @@
+import type React from 'react';
 import type { ReactNode } from 'react';
 import { cx } from '../../utils/cx';
 import type { Tone } from '../../utils/tones';
@@ -29,6 +30,8 @@ export interface StatCardProps {
   spark?: number[];
   /** Makes the whole card a link to the page behind the number. */
   href?: string;
+  /** Opens the list or page behind the number (in-app navigation). Makes the card a link like `href`. */
+  onClick?: () => void;
   className?: string;
 }
 
@@ -36,16 +39,18 @@ export interface StatCardProps {
  * A headline number on a dashboard or overview. Use 3 or 4 in a row (Grid cols 3 or 4), never on
  * list pages (use SummaryStrip) and never on detail pages (use a summary Card).
  */
-export function StatCard({ icon, tone = 'brand', label, value, trend, context, spark, href, className }: StatCardProps) {
+export function StatCard({ icon, tone = 'brand', label, value, trend, context, spark, href, onClick, className }: StatCardProps) {
   const good = trend && trend.direction === (trend.good ?? 'up');
-  const Tag = href ? 'a' : 'div';
+  const link = Boolean(href || onClick);
+  const Tag = link ? 'a' : 'div';
   const max = spark ? Math.max(...spark, 1) : 1;
   return (
     <Tag
-      href={href}
+      href={link ? (href ?? '#') : undefined}
+      onClick={onClick ? (e: React.MouseEvent) => { e.preventDefault(); onClick(); } : undefined}
       className={cx(
         'flex h-full min-w-0 flex-col gap-2.5 rounded-xl border border-line bg-surface p-3.5',
-        href && 'transition-colors hover:border-line-strong focus-visible:outline-hidden focus-visible:shadow-focus',
+        link && 'cursor-pointer transition-colors hover:border-line-strong focus-visible:outline-hidden focus-visible:shadow-focus',
         className,
       )}
     >

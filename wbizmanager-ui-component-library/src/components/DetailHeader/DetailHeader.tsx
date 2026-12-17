@@ -25,7 +25,7 @@ export function DetailHeader({ back, leading, title, status, meta, actions, clas
   return (
     <header className={cx('flex flex-col gap-3', className)}>
       {back && (
-        <a href={back.href ?? '#'} onClick={back.onClick} className="inline-flex w-fit items-center gap-1 text-sm font-medium text-fg-muted hover:text-fg">
+        <a href={back.href ?? '#'} onClick={back.onClick && ((e) => { e.preventDefault(); back.onClick?.(); })} className="inline-flex w-fit items-center gap-1 text-sm font-medium text-fg-muted hover:text-fg">
           <span className="size-icon-sm"><ArrowLeftIcon /></span>
           {back.label}
         </a>

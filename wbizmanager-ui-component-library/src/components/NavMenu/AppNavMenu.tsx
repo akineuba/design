@@ -55,6 +55,16 @@ export function AppNavMenu({ menu, footerMenu = [], page, onNavigate, collapsed:
     onStarredChange?.(next);
   };
   const [recent, setRecent] = useState(defaultRecent);
+  // Follow the page when the app moves on its own (a link or button inside the page, not the menu).
+  const [shown, setShown] = useState(page);
+  if (page !== shown) {
+    setShown(page);
+    if (page !== current) {
+      setCurrent(page);
+      setTrail(ancestors(page));
+      setRecent((r) => [page, ...r.filter((x) => x !== page)].slice(0, 4));
+    }
+  }
   const pathOf = (id: string) => {
     const hit = index.find((r) => r.id === id);
     return hit ? hit.path.map((p) => findShort(all, p) ?? p).join(' › ') : undefined;

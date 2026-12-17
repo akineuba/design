@@ -44,7 +44,7 @@ export function Card({ title, caption, actions, footer, padding = 'default', as:
 /** Text link styled for card headers and footers ("View all"). */
 export function CardLink({ children, href = '#', onClick }: { children: ReactNode; href?: string; onClick?: () => void }) {
   return (
-    <a href={href} onClick={onClick} className="inline-flex h-control-sm items-center text-sm font-medium text-brand hover:text-brand-hover">
+    <a href={href} onClick={onClick && ((e) => { e.preventDefault(); onClick(); })} className="inline-flex h-control-sm items-center text-sm font-medium text-brand hover:text-brand-hover">
       {children}
     </a>
   );

@@ -39,11 +39,13 @@ export interface ScreenProps {
   page: string;
   crumbs: Crumb[];
   search?: string;
+  /** Called with the page id when a page is picked from the menu (interactive sample screens). */
+  onNavigate?: (id: string) => void;
   children: ReactNode;
 }
 
 /** Wraps a sample screen in the real shell. ?collapsed in the story args collapses the menu. */
-export function Screen({ page, crumbs, search, children, collapsed: start = false }: ScreenProps & { collapsed?: boolean }) {
+export function Screen({ page, crumbs, search, onNavigate, children, collapsed: start = false }: ScreenProps & { collapsed?: boolean }) {
   const [collapsed, setCollapsed] = useState(start);
   const theme = useTheme();
   return (
@@ -53,6 +55,7 @@ export function Screen({ page, crumbs, search, children, collapsed: start = fals
           menu={appMenu}
           footerMenu={appFooterMenu}
           page={page}
+          onNavigate={onNavigate}
           collapsed={collapsed}
           onCollapsedChange={setCollapsed}
           defaultStarred={['sales/invoices', 'human-resources/payroll-management/payroll-runs']}
