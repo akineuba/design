@@ -55,7 +55,7 @@ export function BarChart({ categories, series, mode = 'stacked', line, height = 
                 return (
                   <div key={c + i} className={cx('relative flex flex-1 justify-center gap-0.5 transition-opacity', faded && 'opacity-60')}>
                     {mode === 'stacked' ? (
-                      <div className="relative h-full w-1/2 max-w-6">
+                      <div className="wbiz-grow-y relative h-full w-1/2 max-w-6" style={{ transformOrigin: `center ${100 - zero}%`, ['--wbiz-i' as string]: i }}>
                         {(() => {
                           let up = 0;
                           let down = 0;
@@ -75,7 +75,7 @@ export function BarChart({ categories, series, mode = 'stacked', line, height = 
                         const v = s.values[i] ?? 0;
                         const h = Math.abs(scale.pct(v) - zero);
                         return (
-                          <div key={s.name} className="relative h-full w-full max-w-3.5">
+                          <div key={s.name} className="wbiz-grow-y relative h-full w-full max-w-3.5" style={{ transformOrigin: `center ${100 - zero}%`, ['--wbiz-i' as string]: i }}>
                             <span className={cx('absolute inset-x-0', v >= 0 ? 'rounded-t-sm' : 'rounded-b-sm')} style={{ bottom: `${v >= 0 ? zero : zero - h}%`, height: `${h}%`, background: chartVar(s.color) }} />
                           </div>
                         );
@@ -86,14 +86,14 @@ export function BarChart({ categories, series, mode = 'stacked', line, height = 
               })}
             </div>
             {line && (
-              <>
+              <div className="wbiz-reveal-x absolute inset-0">
                 <svg className="absolute inset-0 size-full overflow-visible" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden>
                   <polyline fill="none" stroke={lineColor} strokeWidth="2" vectorEffect="non-scaling-stroke" strokeLinejoin="round" points={line.values.map((v, i) => `${((i + 0.5) / n) * 100},${100 - scale.pct(v)}`).join(' ')} />
                 </svg>
                 {line.values.map((v, i) => (
                   <span key={i} className="absolute size-2 -translate-x-1/2 translate-y-1/2 rounded-full border-2 bg-surface" style={{ left: `${((i + 0.5) / n) * 100}%`, bottom: `${scale.pct(v)}%`, borderColor: lineColor }} aria-hidden />
                 ))}
-              </>
+              </div>
             )}
           </>
         )}

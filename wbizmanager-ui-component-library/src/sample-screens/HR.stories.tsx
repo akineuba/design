@@ -46,7 +46,7 @@ function EmployeeProfile() {
   const [tab, setTab] = useState('overview');
   return (
     <Screen page="human-resources/employee-records" crumbs={[{ label: 'HR' }, { label: 'Employees', href: '#' }, { label: 'Tobi Adeyemi' }]}>
-      <Page>
+      <Page entrance="human-resources/employee-records">
         <DetailHeader
           back={{ label: 'Employees' }}
           leading={<Avatar name="Tobi Adeyemi" size="xl" color="sky" />}
@@ -122,7 +122,7 @@ function Attendance() {
   ];
   return (
     <Screen page="human-resources/attendance-management" crumbs={[{ label: 'HR' }, { label: 'Attendance' }]}>
-      <Page>
+      <Page entrance="human-resources/attendance-management">
         <PageHeader title="Attendance" description="Thursday, 24 October 2024" actions={<><Button variant="secondary" leadingIcon={<CalendarIcon />}>24 Oct 2024</Button></>} />
         <Grid cols="4">
           <StatCard icon={<UserCheckIcon />} tone="green" label="Present today" value="212" context="of 248 employees" />
@@ -182,7 +182,7 @@ function Timesheets() {
   ];
   return (
     <Screen page="human-resources/timesheets" crumbs={[{ label: 'HR' }, { label: 'Timesheets' }]}>
-      <Page>
+      <Page entrance="human-resources/timesheets">
         <PageHeader
           title="Timesheets"
           description="Week of 21–25 October 2024"
@@ -237,7 +237,7 @@ function HROverview() {
   const [period, setPeriod] = useState('q');
   return (
     <Screen page="human-resources/overview" crumbs={[{ label: 'HR' }, { label: 'Overview' }]}>
-      <Page>
+      <Page entrance="human-resources/overview">
         <PageHeader title="Human Resources" description="Good morning, Ada. Here's your team today." />
         <Grid cols="4">
           <StatCard icon={<UsersIcon />} tone="violet" label="Headcount" value="248" trend={{ value: '6', direction: 'up', label: 'this month' }} spark={[228, 231, 236, 240, 242, 248]} />

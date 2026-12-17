@@ -30,7 +30,7 @@ function AccountsOverview() {
   const [period, setPeriod] = useState('6m');
   return (
     <Screen page="accounting/overview" crumbs={[{ label: 'Accounts' }, { label: 'Overview' }]}>
-      <Page>
+      <Page entrance="accounting/overview">
         <PageHeader title="Accounts" description="Financial position at 24 October 2024" actions={<><Button variant="secondary" leadingIcon={<BookIcon />}>New journal</Button><Button leadingIcon={<PlusIcon />}>Record expense</Button></>} />
         <Grid cols="4">
           <StatCard icon={<BankIcon />} label="Cash in bank" value="₦86.4M" trend={{ value: '6.1%', direction: 'up', label: 'vs Sep' }} spark={[62, 70, 68, 74, 81, 86]} />
@@ -108,7 +108,7 @@ function BankReconciliation() {
   const [tab, setTab] = useState('match');
   return (
     <Screen page="accounting/bank-reconciliation" crumbs={[{ label: 'Accounts' }, { label: 'Bank reconciliation' }]}>
-      <Page>
+      <Page entrance="accounting/bank-reconciliation">
         <PageHeader title="Bank reconciliation" description="GTBank ••4821 · statement to 22 Oct 2024" actions={<><Button variant="secondary" leadingIcon={<RefreshIcon />}>Sync bank</Button><Button>Finish reconciliation</Button></>} />
         <TableCard
           summary={<SummaryStrip segments={[{ label: 'Statement balance', value: '₦52,104,300', context: 'GTBank, 22 Oct' }, { label: 'Balance in books', value: '₦51,659,100', context: 'Ledger 1010' }, { label: 'Difference', value: '₦445,200', context: '12 lines unmatched', tone: 'amber' }, { label: 'Matched this month', value: '184', context: 'of 196 lines' }]} breakdown={[{ label: 'Matched', value: 184, color: 'green' }, { label: 'Suggested', value: 8, color: 'chart-2' }, { label: 'No match', value: 4, color: 'amber' }]} />}

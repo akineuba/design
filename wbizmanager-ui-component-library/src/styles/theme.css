@@ -183,6 +183,12 @@
   --shadow-focus: var(--wbiz-shadow-focus);
   --shadow-focus-danger: var(--wbiz-shadow-focus-danger);
 
+  --ease-*: initial;
+  --ease-out: var(--wbiz-ease-out);
+  --ease-in: var(--wbiz-ease-in);
+  --ease-in-out: var(--wbiz-ease-in-out);
+  --ease-spring: var(--wbiz-ease-spring);
+
   --radius: var(--wbiz-radius-lg);
   --shadow: var(--wbiz-shadow-xs);
 }
@@ -191,4 +197,28 @@
 
 @utility bg-highlight {
   background-image: var(--wbiz-gradient-highlight);
+}
+
+@utility duration-instant {
+  transition-duration: var(--wbiz-duration-instant);
+}
+
+@utility duration-fast {
+  transition-duration: var(--wbiz-duration-fast);
+}
+
+@utility duration-base {
+  transition-duration: var(--wbiz-duration-base);
+}
+
+@utility duration-exit {
+  transition-duration: var(--wbiz-duration-exit);
+}
+
+@utility duration-enter {
+  transition-duration: var(--wbiz-duration-enter);
+}
+
+@utility duration-slow {
+  transition-duration: var(--wbiz-duration-slow);
 }

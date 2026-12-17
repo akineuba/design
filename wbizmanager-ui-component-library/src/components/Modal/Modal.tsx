@@ -1,5 +1,6 @@
 import { useEffect, useId, useRef, type ReactNode } from 'react';
 import { cx } from '../../utils/cx';
+import { usePresence } from '../../utils/usePresence';
 import { CloseIcon } from '../../icons';
 
 export interface ModalProps {
@@ -31,16 +32,17 @@ export function Modal({ open, onClose, title, description, children, footer, siz
     document.addEventListener('keydown', onKey);
     return () => { document.removeEventListener('keydown', onKey); prev?.focus?.(); };
   }, [open, onClose]);
-  if (!open) return null;
+  const { mounted, closing } = usePresence(open);
+  if (!mounted) return null;
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-overlay p-4" onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
+    <div className={cx('fixed inset-0 z-50 flex items-center justify-center bg-overlay p-4', closing ? 'pointer-events-none animate-fade-out' : 'animate-fade-in')} onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
       <div
         ref={ref}
         role="dialog"
         aria-modal="true"
         aria-labelledby={id}
         tabIndex={-1}
-        className={cx('animate-pop flex max-h-full w-full flex-col rounded-2xl bg-surface shadow-lg outline-hidden', size === 'md' ? 'max-w-modal' : 'max-w-modal-lg', className)}
+        className={cx(closing ? 'animate-scale-out' : 'animate-scale-in', 'flex max-h-full w-full flex-col rounded-2xl bg-surface shadow-lg outline-hidden', size === 'md' ? 'max-w-modal' : 'max-w-modal-lg', className)}
       >
         <header className="flex items-start justify-between gap-3 px-5 pb-2 pt-4">
           <div>

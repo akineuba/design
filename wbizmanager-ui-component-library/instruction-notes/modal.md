@@ -10,3 +10,6 @@ Centred dialog for **quick-add** (a new customer from a Select) and **confirmati
 ## Related
 - Use **ConfirmDialog** for confirmations. It sets the icon, the tone and the button order for you.
 - Use **Toast** to confirm that something happened, and **SidePanel** to create or edit a full record.
+
+## Motion
+The backdrop fades in and the dialog scales up from 97% (280ms); closing is quicker (160ms) and eases in.

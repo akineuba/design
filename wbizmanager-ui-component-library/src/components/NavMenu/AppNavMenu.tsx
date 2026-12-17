@@ -34,6 +34,7 @@ export function AppNavMenu({ menu, footerMenu = [], page, onNavigate, collapsed:
   const [trail, setTrail] = useState<string[]>(() => ancestors(page));
   const [inner, setInner] = useState(defaultCollapsed);
   const [flyout, setFlyout] = useState(false);
+  const [motion, setMotion] = useState<'forward' | 'back' | 'swap' | 'none'>('none');
   const collapsed = ctl ?? inner;
   const setCollapsed = (c: boolean) => { setInner(c); setFlyout(false); onCollapsedChange?.(c); };
 
@@ -63,17 +64,19 @@ export function AppNavMenu({ menu, footerMenu = [], page, onNavigate, collapsed:
       onModuleChange={(id) => {
         const m = findNode(all, id);
         if (!m?.children) return go(id);
+        if (id !== moduleId) setMotion('swap');
         setTrail([id]);
         if (collapsed) setFlyout(true);
       }}
       section={section}
+      sectionMotion={motion}
       activePage={current}
       onPageChange={(id) => {
         const n = findNode(all, id);
-        if (n?.children) setTrail((t) => [...t, id]);
+        if (n?.children) { setMotion('forward'); setTrail((t) => [...t, id]); }
         else go(id);
       }}
-      onBack={() => setTrail((t) => t.slice(0, -1))}
+      onBack={() => { setMotion('back'); setTrail((t) => t.slice(0, -1)); }}
       collapsed={collapsed}
       onCollapsedChange={setCollapsed}
       flyout={flyout}

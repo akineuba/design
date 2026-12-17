@@ -35,7 +35,7 @@ function SalesOverview() {
   const [period, setPeriod] = useState('ytd');
   return (
     <Screen page="sales/overview" crumbs={[{ label: 'Sales' }, { label: 'Overview' }]}>
-      <Page>
+      <Page entrance="sales/overview">
         <PageHeader
           title="Sales"
           description="Year to date · 1 Jan – 24 Oct 2024"
@@ -119,7 +119,7 @@ function Invoices() {
   ];
   return (
     <Screen page="sales/invoices" crumbs={[{ label: 'Sales' }, { label: 'Invoices' }]} search="Search invoices">
-      <Page>
+      <Page entrance="sales/invoices">
         <PageHeader title="Invoices" description="Bill customers and track what you're owed" actions={<><Button variant="secondary" leadingIcon={<DownloadIcon />}>Import</Button><Button leadingIcon={<PlusIcon />}>New invoice</Button></>} />
         <TableCard
           summary={
@@ -153,7 +153,7 @@ const lines = [
 function InvoiceDetail() {
   return (
     <Screen page="sales/invoices" crumbs={[{ label: 'Sales' }, { label: 'Invoices', href: '#' }, { label: 'INV-0402' }]}>
-      <Page>
+      <Page entrance="sales/invoices">
         <DetailHeader
           back={{ label: 'Invoices' }}
           leading={<IconBadge icon={<ReceiptIcon />} size="lg" />}

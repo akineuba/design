@@ -56,7 +56,7 @@ function CustomersPage({ panel, filtersOpen, columnsOpen, overlay, toast }: { pa
   ];
   return (
     <Screen page="sales/customers" crumbs={[{ label: 'Sales' }, { label: 'Customers' }]} search="Search customers">
-      <Page>
+      <Page entrance="sales/customers">
         <PageHeader title="Customers" description="People and companies you sell to" actions={<><Button variant="secondary" leadingIcon={<DownloadIcon />}>Import</Button><Button leadingIcon={<PlusIcon />}>New customer</Button></>} />
         <TableCard
           tabs={<Tabs value={tab} onChange={setTab} items={[{ id: 'all', label: 'All' }, { id: 'active', label: 'Active' }, { id: 'hold', label: 'On hold' }, { id: 'inactive', label: 'Inactive' }]} />}
@@ -113,7 +113,7 @@ export const NewBill: Story = {
   name: 'Side panel: large with line items',
   render: () => (
     <Screen page="purchases/bills" crumbs={[{ label: 'Purchases' }, { label: 'Bills' }]}>
-      <Page><PageHeader title="Bills" description="What you owe vendors" actions={<Button leadingIcon={<PlusIcon />}>New bill</Button>} /></Page>
+      <Page entrance="purchases/bills"><PageHeader title="Bills" description="What you owe vendors" actions={<Button leadingIcon={<PlusIcon />}>New bill</Button>} /></Page>
       <SidePanel open onClose={() => {}} size="lg" title="New bill" footerStart={<Button variant="tertiary">Save as draft</Button>} footer={<><Button variant="destructive">Cancel</Button><Button leadingIcon={<TickCircleIcon />}>Save bill</Button></>}>
         <BillForm />
       </SidePanel>

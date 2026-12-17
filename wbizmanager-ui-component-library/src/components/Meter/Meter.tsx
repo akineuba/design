@@ -61,7 +61,7 @@ export function Meter({ value, max = 100, variant = 'gauge', direction = 'up', t
     return (
       <div className={cx('flex w-full max-w-col-sm items-center gap-2', className)} {...a11y}>
         <div className="h-progress min-w-0 flex-1 overflow-hidden rounded-full bg-surface-panel">
-          <div className={cx('h-full rounded-full transition-[width] duration-300', fill[t])} style={{ width: `${pct}%` }} />
+          <div className={cx('wbiz-grow-x h-full rounded-full transition-[width] duration-slow ease-out', fill[t])} style={{ width: `${pct}%` }} />
         </div>
         <span className="w-9 shrink-0 text-right text-sm font-medium tabular-nums text-fg">{text}</span>
       </div>
@@ -74,7 +74,7 @@ export function Meter({ value, max = 100, variant = 'gauge', direction = 'up', t
     <div className={cx('relative inline-flex h-[30px] w-[52px] shrink-0', className)} {...a11y}>
       <svg viewBox="0 0 52 30" className="absolute inset-0 overflow-visible" aria-hidden>
         <path d="M4 27 A22 22 0 0 1 48 27" fill="none" strokeWidth="4" strokeLinecap="round" className="stroke-line" />
-        <path d="M4 27 A22 22 0 0 1 48 27" fill="none" strokeWidth="4" strokeLinecap="round" className={cx('transition-[stroke-dashoffset] duration-500', stroke[t])} strokeDasharray={len} strokeDashoffset={len * (1 - pct / 100)} />
+        <path d="M4 27 A22 22 0 0 1 48 27" fill="none" strokeWidth="4" strokeLinecap="round" className={cx('wbiz-sweep transition-[stroke-dashoffset] duration-slow ease-out', stroke[t])} style={{ ['--wbiz-sweep-from' as string]: len }} strokeDasharray={len} strokeDashoffset={len * (1 - pct / 100)} />
       </svg>
       <span className="absolute inset-x-0 bottom-0 text-center text-xs font-semibold tabular-nums text-fg">{text}</span>
     </div>

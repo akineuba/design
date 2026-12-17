@@ -40,7 +40,7 @@ function PayrollDashboard({ collapsed = false }: { collapsed?: boolean }) {
   const [period, setPeriod] = useState('6m');
   return (
     <Screen page="human-resources/payroll-management/dashboard" collapsed={collapsed} crumbs={[{ label: 'HR' }, { label: 'Payroll' }, { label: 'Dashboard' }]}>
-      <Page>
+      <Page entrance="human-resources/payroll-management/dashboard">
         <PageHeader
           title="Payroll"
           description="October 2024 · 248 employees on payroll"
@@ -142,7 +142,7 @@ function PayRuns({ panel = true }: { panel?: boolean }) {
   const sel = runs.filter((r) => selected.includes(r.id));
   return (
     <Screen page="human-resources/payroll-management/payroll-runs" crumbs={[{ label: 'HR' }, { label: 'Payroll' }, { label: 'Pay runs' }]}>
-      <Page>
+      <Page entrance="human-resources/payroll-management/payroll-runs">
         <PageHeader title="Pay runs" description="Prepare, approve and pay salaries" actions={<Button leadingIcon={<PlusIcon />}>New pay run</Button>} />
         <TableCard
           summary={

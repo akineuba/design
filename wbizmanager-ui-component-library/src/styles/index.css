@@ -17,39 +17,190 @@
   }
 }
 
-/* Side panels slide in from the right edge. Respects reduced-motion settings. */
+/* ---------------------------------------------------------------------------------------------
+ * Motion. Calm but slightly expressive. Durations and curves come from tokens (duration.*, ease.*).
+ * Entrances ease out with a soft settle; exits are quicker and ease in. Everything is switched
+ * off for people who ask for reduced motion.
+ * ------------------------------------------------------------------------------------------- */
+
+@keyframes wbiz-pop {
+  from { opacity: 0; transform: translateY(-4px) scale(0.97); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes wbiz-drop {
+  from { opacity: 0; transform: translateY(-10px) scale(0.98); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes wbiz-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes wbiz-fade-out {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+@keyframes wbiz-fade-up {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
 @keyframes wbiz-slide-in-right {
   from { transform: translateX(100%); }
   to { transform: translateX(0); }
 }
-
-@utility animate-slide-in-right {
-  animation: wbiz-slide-in-right 200ms ease-out;
-  @media (prefers-reduced-motion: reduce) {
-    animation: none;
-  }
+@keyframes wbiz-slide-out-right {
+  from { transform: translateX(0); }
+  to { transform: translateX(100%); }
 }
-
-@keyframes wbiz-pop {
-  from { opacity: 0; transform: translateY(4px) scale(0.98); }
+@keyframes wbiz-scale-in {
+  from { opacity: 0; transform: translateY(8px) scale(0.97); }
   to { opacity: 1; transform: none; }
 }
-
-@keyframes wbiz-drop {
-  from { opacity: 0; transform: translateY(-8px); }
+@keyframes wbiz-scale-out {
+  from { opacity: 1; transform: none; }
+  to { opacity: 0; transform: scale(0.98); }
+}
+/* Menu drill-down: sub-pages come in from the right, going back comes in from the left. */
+@keyframes wbiz-enter-from-right {
+  from { opacity: 0; transform: translateX(16px); }
   to { opacity: 1; transform: none; }
 }
-
-@utility animate-drop {
-  animation: wbiz-drop 180ms ease-out;
-  @media (prefers-reduced-motion: reduce) {
-    animation: none;
-  }
+@keyframes wbiz-enter-from-left {
+  from { opacity: 0; transform: translateX(-16px); }
+  to { opacity: 1; transform: none; }
+}
+/* A row that was just added or edited glows light blue, then settles. */
+@keyframes wbiz-row-flash {
+  from { background-color: var(--wbiz-color-brand-subtle); }
+  to { background-color: transparent; }
+}
+/* First-visit chart and meter entrances. */
+@keyframes wbiz-grow-y {
+  from { transform: scaleY(0); }
+  to { transform: scaleY(1); }
+}
+@keyframes wbiz-grow-x {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+@keyframes wbiz-draw {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+@keyframes wbiz-reveal-x {
+  from { clip-path: inset(-10% 100% -10% -2%); }
+  to { clip-path: inset(-10% -2% -10% -2%); }
+}
+@keyframes wbiz-sweep {
+  from { stroke-dashoffset: var(--wbiz-sweep-from); }
+}
+/* Skeleton shimmer: a soft band of light passes over the placeholder. */
+@keyframes wbiz-shimmer {
+  from { background-position: 150% 0; }
+  to { background-position: -50% 0; }
 }
 
 @utility animate-pop {
-  animation: wbiz-pop 140ms ease-out;
-  @media (prefers-reduced-motion: reduce) {
-    animation: none;
+  transform-origin: top;
+  animation: wbiz-pop var(--wbiz-duration-fast) var(--wbiz-ease-spring) both;
+}
+@utility animate-drop {
+  animation: wbiz-drop var(--wbiz-duration-base) var(--wbiz-ease-spring) both;
+}
+@utility animate-fade-in {
+  animation: wbiz-fade-in var(--wbiz-duration-base) var(--wbiz-ease-out) both;
+}
+@utility animate-fade-out {
+  animation: wbiz-fade-out var(--wbiz-duration-exit) var(--wbiz-ease-in) both;
+}
+@utility animate-slide-in-right {
+  animation: wbiz-slide-in-right var(--wbiz-duration-base) var(--wbiz-ease-out) both;
+}
+@utility animate-slide-out-right {
+  animation: wbiz-slide-out-right var(--wbiz-duration-exit) var(--wbiz-ease-in) both;
+}
+@utility animate-scale-in {
+  animation: wbiz-scale-in var(--wbiz-duration-base) var(--wbiz-ease-out) both;
+}
+@utility animate-scale-out {
+  animation: wbiz-scale-out var(--wbiz-duration-exit) var(--wbiz-ease-in) both;
+}
+@utility animate-enter-from-right {
+  animation: wbiz-enter-from-right var(--wbiz-duration-base) var(--wbiz-ease-out) both;
+}
+@utility animate-enter-from-left {
+  animation: wbiz-enter-from-left var(--wbiz-duration-base) var(--wbiz-ease-out) both;
+}
+@utility animate-tick {
+  stroke-dasharray: 1;
+  animation: wbiz-draw 220ms var(--wbiz-ease-out) both;
+}
+@utility animate-row-flash {
+  animation: wbiz-row-flash 1600ms var(--wbiz-ease-in-out) both;
+}
+@utility animate-shimmer {
+  background-image: linear-gradient(90deg, transparent 0%, var(--wbiz-color-surface-panel) 50%, transparent 100%);
+  background-size: 200% 100%;
+  background-repeat: no-repeat;
+  animation: wbiz-shimmer 1400ms linear infinite;
+}
+
+/* ---- First visit to a page ---------------------------------------------------------------------
+ * <Page> gets data-entrance the first time a page is opened in a session. Its sections fade up one
+ * after another; inside a Grid the cards follow in reading order. Charts, meters and bars inside
+ * then draw in. Later visits show the page at rest.
+ */
+[data-entrance] > * { --wbiz-row: 0; }
+[data-entrance] > :nth-child(2) { --wbiz-row: 1; }
+[data-entrance] > :nth-child(3) { --wbiz-row: 2; }
+[data-entrance] > :nth-child(4) { --wbiz-row: 3; }
+[data-entrance] > :nth-child(5) { --wbiz-row: 4; }
+[data-entrance] > :nth-child(n + 6) { --wbiz-row: 5; }
+[data-entrance] .wbiz-grid > * { --wbiz-col: 0; }
+[data-entrance] .wbiz-grid > :nth-child(2) { --wbiz-col: 1; }
+[data-entrance] .wbiz-grid > :nth-child(3) { --wbiz-col: 2; }
+[data-entrance] .wbiz-grid > :nth-child(n + 4) { --wbiz-col: 3; }
+[data-entrance] {
+  --wbiz-delay: calc(var(--wbiz-row, 0) * 70ms + var(--wbiz-col, 0) * var(--wbiz-duration-stagger));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-entrance] > :not(.wbiz-grid),
+  [data-entrance] > .wbiz-grid > * {
+    animation: wbiz-fade-up var(--wbiz-duration-enter) var(--wbiz-ease-out) both;
+    animation-delay: calc(var(--wbiz-row, 0) * 70ms + var(--wbiz-col, 0) * var(--wbiz-duration-stagger));
+  }
+  /* Charts and meters start once their card has mostly arrived. */
+  [data-entrance] .wbiz-grow-y {
+    transform-box: fill-box;
+    transform-origin: bottom;
+    animation: wbiz-grow-y var(--wbiz-duration-slow) var(--wbiz-ease-out) both;
+    animation-delay: calc(var(--wbiz-row, 0) * 70ms + var(--wbiz-col, 0) * var(--wbiz-duration-stagger) + 180ms + var(--wbiz-i, 0) * 40ms);
+  }
+  [data-entrance] .wbiz-grow-x {
+    transform-origin: left;
+    animation: wbiz-grow-x var(--wbiz-duration-slow) var(--wbiz-ease-out) both;
+    animation-delay: calc(var(--wbiz-row, 0) * 70ms + var(--wbiz-col, 0) * var(--wbiz-duration-stagger) + 180ms + var(--wbiz-i, 0) * 40ms);
+  }
+  [data-entrance] .wbiz-reveal-x {
+    animation: wbiz-reveal-x calc(var(--wbiz-duration-slow) * 1.5) var(--wbiz-ease-in-out) both;
+    animation-delay: calc(var(--wbiz-row, 0) * 70ms + var(--wbiz-col, 0) * var(--wbiz-duration-stagger) + 180ms);
+  }
+  [data-entrance] .wbiz-sweep {
+    animation: wbiz-sweep var(--wbiz-duration-slow) var(--wbiz-ease-out) both;
+    animation-delay: calc(var(--wbiz-row, 0) * 70ms + var(--wbiz-col, 0) * var(--wbiz-duration-stagger) + 180ms + var(--wbiz-i, 0) * 40ms);
+  }
+  [data-entrance] .wbiz-fade-late {
+    animation: wbiz-fade-in var(--wbiz-duration-slow) var(--wbiz-ease-out) both;
+    animation-delay: calc(var(--wbiz-row, 0) * 70ms + var(--wbiz-col, 0) * var(--wbiz-duration-stagger) + 260ms + var(--wbiz-i, 0) * 30ms);
+  }
+}
+
+/* Reduced motion: no movement anywhere; things simply appear. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 1ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
   }
 }

@@ -27,7 +27,7 @@ export function DayStrip({ days, legend = true, className }: { days: Day[]; lege
       <div className="flex gap-1">
         {days.map((d, i) => (
           <div key={i} className="flex min-w-0 flex-1 flex-col items-center gap-1">
-            <span title={d.title ?? `${d.label}: ${d.status}`} className={cx('h-daystrip w-full rounded-sm', fill[d.status])} />
+            <span title={d.title ?? `${d.label}: ${d.status}`} style={{ ['--wbiz-i' as string]: i }} className={cx('wbiz-fade-late h-daystrip w-full rounded-sm', fill[d.status])} />
             <span className="text-2xs text-fg-faint">{d.label}</span>
           </div>
         ))}

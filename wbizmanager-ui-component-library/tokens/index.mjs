@@ -59,6 +59,7 @@ const NAMESPACES = [
   ['fontWeight', 'font-weight'],
   ['radius', 'radius'],
   ['shadow', 'shadow'],
+  ['ease', 'ease'],
 ];
 
 // Theme key for a token path: dots in keys are escaped (space.0.5 -> --spacing-0\.5) and
@@ -95,6 +96,12 @@ export function themeCss() {
   walk(tokens.gradient, [], (path) => {
     const name = path.filter((p) => p !== 'DEFAULT').join('-');
     utilities.push(`@utility bg-${name} {\n  background-image: var(${varName(['gradient', ...path])});\n}`);
+  });
+
+  // Tailwind 4 has no theme namespace for durations, so each duration token becomes a utility.
+  walk(tokens.duration, [], (path) => {
+    if (path[0] === 'stagger') return;
+    utilities.push(`@utility duration-${path.join('-')} {\n  transition-duration: var(${varName(['duration', ...path])});\n}`);
   });
 
   // `dark:` utilities follow the same data-theme attribute as the dark tokens.

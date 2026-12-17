@@ -1,4 +1,4 @@
-import { createContext, useContext, useId, useState, type ReactNode } from 'react';
+import { createContext, useContext, useEffect, useId, useRef, useState, type ReactNode } from 'react';
 import { cx } from '../../utils/cx';
 import { ChevronDownIcon } from '../../icons';
 
@@ -46,6 +46,9 @@ export interface AccordionItemProps {
 export function AccordionItem({ value, title, description, aside, error, children }: AccordionItemProps) {
   const ctx = useContext(Ctx);
   const id = useId();
+  const body = useRef<HTMLDivElement>(null);
+  const isOpen = !!ctx?.open.includes(value);
+  useEffect(() => { body.current?.toggleAttribute('inert', !isOpen); }, [isOpen]);
   if (!ctx) throw new Error('AccordionItem must be inside an Accordion');
   const open = ctx.open.includes(value);
   const card = ctx.variant === 'card';
@@ -67,10 +70,15 @@ export function AccordionItem({ value, title, description, aside, error, childre
             {description && <span className="mt-0.5 block text-caption font-normal text-fg-muted">{description}</span>}
           </span>
           {aside}
-          <span className={cx('size-icon shrink-0 text-fg-muted transition-transform duration-200', open && 'rotate-180')}><ChevronDownIcon /></span>
+          <span className={cx('size-icon shrink-0 text-fg-muted transition-transform duration-base ease-out', open && 'rotate-180')}><ChevronDownIcon /></span>
         </button>
       </h3>
-      {open && <div id={id} className={cx('animate-pop flex flex-col gap-3', card ? 'border-t border-line-subtle px-3.5 py-3.5' : 'pb-4 pt-0.5')}>{children}</div>}
+      {/* Height animates open and closed; closed content is inert so it can't be tabbed into. */}
+      <div ref={body} id={id} aria-hidden={!open} className={cx('grid transition-[grid-template-rows,opacity] duration-base ease-out', open ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0')}>
+        <div className="min-h-0 overflow-hidden">
+          <div className={cx('flex flex-col gap-3', card ? 'border-t border-line-subtle px-3.5 py-3.5' : 'pb-4 pt-0.5')}>{children}</div>
+        </div>
+      </div>
     </section>
   );
 }

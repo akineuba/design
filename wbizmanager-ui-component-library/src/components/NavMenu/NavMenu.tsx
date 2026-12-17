@@ -35,6 +35,8 @@ export interface NavMenuProps {
   activeModule: string;
   onModuleChange?: (id: string) => void;
   /** Pages of the active module (or sub-pages of a page). */
+  /** How the section panel changes: forward slides sub-pages in from the right, back from the left, swap fades (another module). */
+  sectionMotion?: 'forward' | 'back' | 'swap' | 'none';
   section?: NavSection;
   activePage?: string;
   onPageChange?: (id: string) => void;
@@ -65,7 +67,7 @@ export interface MenuSearchItem {
  * module in blue) and a white section panel listing the module's pages (active page in grey).
  */
 export function NavMenu({
-  modules, footerModules = [], activeModule, onModuleChange, section, activePage, onPageChange, onBack, collapsed = false, onCollapsedChange, onFind,
+  modules, footerModules = [], activeModule, onModuleChange, section, sectionMotion = 'none', activePage, onPageChange, onBack, collapsed = false, onCollapsedChange, onFind,
   searchIndex, onSearchSelect, flyout = false, onFlyoutClose, className,
 }: NavMenuProps) {
   const findRef = useRef<HTMLButtonElement>(null);
@@ -116,18 +118,19 @@ export function NavMenu({
         aria-current={on ? 'page' : undefined}
         onClick={() => onModuleChange?.(m.id)}
         className={cx(
-          'flex w-full flex-col items-center gap-0.5 rounded-lg px-0 py-1.5 text-2xs font-medium transition-colors focus-visible:outline-hidden focus-visible:shadow-focus',
+          'flex w-full flex-col items-center gap-0.5 rounded-lg px-0 py-1.5 text-2xs font-medium transition-colors duration-fast ease-out focus-visible:outline-hidden focus-visible:shadow-focus',
           on ? 'bg-brand-subtle font-semibold text-brand-ink' : 'text-fg-muted hover:bg-surface hover:text-fg',
         )}
       >
-        <span className={cx('size-icon-md', on ? 'text-brand' : '')}>{m.icon}</span>
+        <span className={cx('size-icon-md transition-transform duration-fast ease-spring', on ? 'scale-110 text-brand' : '')}>{m.icon}</span>
         <span className="w-full truncate tracking-tight">{m.label}</span>
       </button>
     );
   };
 
   const sectionPanel = (extra?: string) => section && (
-          <div className={cx("flex min-h-0 min-w-0 flex-col gap-px overflow-y-auto rounded-xl border border-line bg-surface px-1.5 py-2.5", extra)}>
+          <div className={cx("flex min-h-0 min-w-0 flex-col overflow-y-auto overflow-x-hidden rounded-xl border border-line bg-surface px-1.5 py-2.5", extra)}>
+            <div key={`${section.back ?? ''}/${section.title}`} className={cx('flex flex-col gap-px', { forward: 'animate-enter-from-right', back: 'animate-enter-from-left', swap: 'animate-fade-in', none: '' }[sectionMotion])}>
             {section.back && (
               <button type="button" onClick={onBack} className="flex items-center gap-1 px-1.5 pb-1 text-caption text-fg-muted hover:text-fg">
                 <span className="size-icon-xs"><ChevronLeftIcon /></span>
@@ -144,7 +147,7 @@ export function NavMenu({
                   aria-current={on ? 'page' : undefined}
                   onClick={() => onPageChange?.(p.id)}
                   className={cx(
-                    'flex min-h-nav-row min-w-0 items-center gap-1 rounded-lg px-2 py-1.5 leading-[1.3] text-left text-table transition-colors focus-visible:outline-hidden focus-visible:shadow-focus',
+                    'flex min-h-nav-row min-w-0 items-center gap-1 rounded-lg px-2 py-1.5 leading-[1.3] text-left text-table transition-colors duration-instant ease-out focus-visible:outline-hidden focus-visible:shadow-focus',
                     on ? 'bg-surface-active font-semibold text-fg' : 'text-fg-secondary hover:bg-surface-hover hover:text-fg',
                   )}
                 >
@@ -153,6 +156,7 @@ export function NavMenu({
                 </button>
               );
             })}
+            </div>
           </div>
           );
 

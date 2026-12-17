@@ -14,3 +14,6 @@ Every time cards sit side by side. `Grid` stretches each card to the row height 
 - 12px gaps everywhere (built in). Page padding 20px × 24px (`Page`).
 - When one column needs two cards, wrap them in `Stack` so the column still matches its neighbour's height.
 - Don't mix card heights in a row by placing cards outside a Grid.
+
+## First visit
+Give `Page` its `entrance` id (the menu id, e.g. `"sales/invoices"`). The first time a page opens in a session its sections fade up in reading order, cards in a Grid 45ms apart, then charts grow and meters fill. Later visits show the page at rest. Leave `entrance` off for pages that shouldn't animate (settings forms, print views).

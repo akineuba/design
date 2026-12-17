@@ -60,7 +60,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
       aria-busy={loading || undefined}
       onClick={inert ? (e) => e.preventDefault() : onClick}
       className={cx(
-        'inline-flex shrink-0 items-center justify-center whitespace-nowrap rounded-lg border font-sans font-semibold transition-colors duration-150',
+        'inline-flex shrink-0 items-center justify-center whitespace-nowrap rounded-lg border font-sans font-semibold transition-[color,background-color,border-color,box-shadow,transform] duration-instant ease-out enabled:active:scale-[0.97]',
         'focus-visible:outline-hidden focus-visible:shadow-focus disabled:cursor-not-allowed aria-busy:cursor-wait',
         iconOnly ? s.square : s.box,
         s.text,

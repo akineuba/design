@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { cx } from '../../utils/cx';
+import { useFirstVisit } from '../../utils/useFirstVisit';
 
 /**
  * Column presets. Every card in a row stretches to the row's height, so bottoms line up.
@@ -26,7 +27,7 @@ export interface GridProps {
 
 /** The only way to place cards side by side: equal-height rows, aligned column edges, 12px gaps. */
 export function Grid({ cols: c = '2', children, className }: GridProps) {
-  return <div className={cx('grid items-stretch gap-3', cols[c], className)}>{children}</div>;
+  return <div className={cx('wbiz-grid grid items-stretch gap-3', cols[c], className)}>{children}</div>;
 }
 
 /** A vertical stack of cards inside one grid column (keeps the column's total height equal to its neighbour). */
@@ -34,7 +35,19 @@ export function Stack({ children, className }: { children: ReactNode; className?
   return <div className={cx('flex min-w-0 flex-col gap-3 [&>*]:flex-1', className)}>{children}</div>;
 }
 
+export interface PageProps {
+  children: ReactNode;
+  /**
+   * The page's id (a menu id such as "sales/invoices"). The first time a page is opened in a
+   * session its sections and cards fade up in reading order and its charts and meters draw in;
+   * later visits show it at rest. Leave it out for no entrance.
+   */
+  entrance?: string;
+  className?: string;
+}
+
 /** Page body: 20px / 24px padding and 12px between sections. */
-export function Page({ children, className }: { children: ReactNode; className?: string }) {
-  return <div className={cx('flex flex-col gap-3 px-6 py-5', className)}>{children}</div>;
+export function Page({ children, entrance, className }: PageProps) {
+  const first = useFirstVisit(entrance);
+  return <div data-entrance={first || undefined} className={cx('flex flex-col gap-3 px-6 py-5', className)}>{children}</div>;
 }

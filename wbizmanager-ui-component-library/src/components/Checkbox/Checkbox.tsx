@@ -17,14 +17,14 @@ export function Checkbox({ label, indeterminate, className, ...rest }: CheckboxP
         ref={ref}
         type="checkbox"
         className={cx(
-          'peer size-check cursor-pointer appearance-none rounded-sm border border-line-strong bg-surface transition-colors',
+          'peer size-check cursor-pointer appearance-none rounded-sm border border-line-strong bg-surface transition-colors duration-instant ease-out',
           'checked:border-brand checked:bg-brand indeterminate:border-brand indeterminate:bg-brand',
           'focus-visible:outline-hidden focus-visible:shadow-focus disabled:cursor-not-allowed disabled:opacity-50',
         )}
         {...rest}
       />
       <svg viewBox="0 0 16 16" fill="none" aria-hidden className="pointer-events-none absolute inset-0 hidden text-fg-inverse peer-checked:block peer-indeterminate:hidden">
-        <path d="M4 8.5l2.5 2.5L12 5.5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+        <path d="M4 8.5l2.5 2.5L12 5.5" pathLength={1} className="animate-tick" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
       </svg>
       <svg viewBox="0 0 16 16" fill="none" aria-hidden className="pointer-events-none absolute inset-0 hidden text-fg-inverse peer-indeterminate:block">
         <path d="M4.5 8h7" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />

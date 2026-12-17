@@ -26,7 +26,7 @@ export function ProgressBar({ value, max = 100, tone = 'brand', label, meta, cla
         </div>
       )}
       <div className="h-progress overflow-hidden rounded-full bg-surface-panel" role="progressbar" aria-valuenow={value} aria-valuemin={0} aria-valuemax={max}>
-        <div className={cx('h-full rounded-full', toneFill[tone])} style={{ width: `${pct}%` }} />
+        <div className={cx('wbiz-grow-x h-full rounded-full transition-[width] duration-slow ease-out', toneFill[tone])} style={{ width: `${pct}%` }} />
       </div>
     </div>
   );

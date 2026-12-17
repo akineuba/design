@@ -17,3 +17,6 @@ Use `AppNavMenu` in screens. Give it the menu and the current page id (`"human-r
 - **Collapsed:** clicking a module opens its pages as a flyout beside the rail. Picking a page closes it.
 
 Use `NavMenu` directly only for a custom menu (a portal with three pages).
+
+## Motion
+Opening a page with sub-pages slides them in from the right; the back link slides the level above in from the left; picking another module fades its pages in. The active module icon grows slightly. `AppNavMenu` sets this for you (`sectionMotion` on `NavMenu`).

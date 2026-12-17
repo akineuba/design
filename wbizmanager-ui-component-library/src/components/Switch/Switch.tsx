@@ -21,11 +21,11 @@ export function Switch({ checked, onChange, label, description, disabled, classN
       disabled={disabled}
       onClick={() => onChange?.(!checked)}
       className={cx(
-        'relative inline-flex h-switch-h w-switch-w shrink-0 items-center rounded-full p-0.5 transition-colors focus-visible:outline-hidden focus-visible:shadow-focus disabled:cursor-not-allowed disabled:opacity-50',
+        'relative inline-flex h-switch-h w-switch-w shrink-0 items-center rounded-full p-0.5 transition-colors duration-fast ease-out focus-visible:outline-hidden focus-visible:shadow-focus disabled:cursor-not-allowed disabled:opacity-50',
         checked ? 'bg-brand' : 'bg-line-strong',
       )}
     >
-      <span className={cx('size-knob rounded-full bg-surface shadow-xs transition-transform', checked && 'translate-x-3')} />
+      <span className={cx('size-knob rounded-full bg-surface shadow-xs transition-transform duration-fast ease-spring', checked && 'translate-x-3')} />
     </button>
   );
   if (!label) return <span className={className}>{control}</span>;

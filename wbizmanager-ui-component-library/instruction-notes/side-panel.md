@@ -22,3 +22,6 @@ Documents with more than 6 line columns, or forms longer than about three screen
 - **Unsaved changes:** closing with edits asks with a ConfirmDialog ("Discard your changes?").
 - **After saving:** close or return to view, refresh the list, highlight the row (`activeKey`), and show a Toast.
 - A quick-add Modal (a new account from a Select) may open above a panel.
+
+## Motion
+Slides in from the right over a fading backdrop (280ms, eases out); slides out quicker (160ms). A stacked panel (with `onBack`) swaps its content in place.

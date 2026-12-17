@@ -70,7 +70,7 @@ export function StatCard({ icon, tone = 'brand', label, value, trend, context, s
         {spark && (
           <div className="flex h-spark shrink-0 items-end gap-0.5" aria-hidden>
             {spark.map((v, i) => (
-              <span key={i} className={cx('w-1 rounded-sm', i === spark.length - 1 ? 'bg-brand' : 'bg-chart-3')} style={{ height: `${Math.max(12, (v / max) * 100)}%` }} />
+              <span key={i} className={cx('wbiz-grow-y w-1 rounded-sm', i === spark.length - 1 ? 'bg-brand' : 'bg-chart-3')} style={{ height: `${Math.max(12, (v / max) * 100)}%`, ['--wbiz-i' as string]: i }} />
             ))}
           </div>
         )}

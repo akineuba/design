@@ -10,3 +10,8 @@
 - **Tables that can be exported are always `selectable`** (tickboxes), so a selection can be exported from the `BulkBar`. Toolbar Export exports the whole filtered view.
 - Selectable tables pair with a `BulkBar`. Clicking a row opens the record in a `SidePanel`; that row stays highlighted.
 - Every table has loading, empty (nothing yet) and no-results states.
+
+## Motion and loading
+- Pass `flashKeys` with the id of a row that was just added or edited: it glows light blue for about 1.5s, then settles. Don't flash rows on load or on filter.
+- Ticked rows tint with a 120ms fade; the BulkBar drops in over the toolbar.
+- `loading` shows skeleton rows under the real headers (true = 5 rows, or a number). Sorting and paging never animate row order.

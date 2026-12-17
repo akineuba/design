@@ -1,5 +1,6 @@
 import { useEffect, useId, useRef, type ReactNode } from 'react';
 import { cx } from '../../utils/cx';
+import { usePresence } from '../../utils/usePresence';
 import { ArrowLeftIcon, CloseIcon } from '../../icons';
 
 export interface SidePanelProps {
@@ -44,7 +45,8 @@ export function SidePanel({ open, onClose, title, status, meta, headerActions, c
     document.addEventListener('keydown', onKey);
     return () => { document.removeEventListener('keydown', onKey); prev?.focus?.(); };
   }, [open, inline, onClose]);
-  if (!open) return null;
+  const { mounted, closing } = usePresence(open && !inline);
+  if (!open && !(mounted && !inline)) return null;
   const panel = (
     <aside
       ref={ref}
@@ -55,7 +57,7 @@ export function SidePanel({ open, onClose, title, status, meta, headerActions, c
       className={cx(
         'flex h-full w-full flex-col bg-surface outline-hidden',
         { sm: 'max-w-side-panel-sm', md: 'max-w-side-panel', lg: 'max-w-side-panel-lg' }[size],
-        inline ? 'rounded-xl border border-line' : 'animate-slide-in-right border-l border-line shadow-lg',
+        inline ? 'rounded-xl border border-line' : cx(closing ? 'animate-slide-out-right' : 'animate-slide-in-right', 'border-l border-line shadow-lg'),
         className,
       )}
     >
@@ -88,7 +90,7 @@ export function SidePanel({ open, onClose, title, status, meta, headerActions, c
   );
   if (inline) return panel;
   return (
-    <div className="fixed inset-0 z-50 flex justify-end bg-overlay" onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
+    <div className={cx('fixed inset-0 z-50 flex justify-end bg-overlay', closing ? 'pointer-events-none animate-fade-out' : 'animate-fade-in')} onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
       {panel}
     </div>
   );

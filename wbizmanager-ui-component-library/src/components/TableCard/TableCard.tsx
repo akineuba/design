@@ -27,7 +27,7 @@ export function TableCard({ summary, tabs, toolbar, bulkBar, children, footer, c
     <section className={cx('flex h-fit min-w-0 flex-col overflow-hidden rounded-xl border border-line bg-surface', className)}>
       {summary}
       {tabs}
-      {bulkBar ?? toolbar}
+      {bulkBar ? <div className="animate-drop">{bulkBar}</div> : toolbar}
       {children}
       {footer}
     </section>

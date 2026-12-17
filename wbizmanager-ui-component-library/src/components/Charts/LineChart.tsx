@@ -40,7 +40,7 @@ export function LineChart({ categories, series, area = true, height = 'md', form
       >
         {(hover) => (
           <>
-            <svg className="absolute inset-0 size-full overflow-visible" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden>
+            <svg className="wbiz-reveal-x absolute inset-0 size-full overflow-visible" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden>
               <defs>
                 <linearGradient id={gid} x1="0" y1="0" x2="0" y2="1">
                   <stop offset="0%" stopColor="var(--wbiz-color-brand)" stopOpacity="0.16" />

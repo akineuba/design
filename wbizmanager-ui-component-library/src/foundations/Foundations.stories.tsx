@@ -2,6 +2,7 @@ import { Text, textStyles, type TextVariant } from '../components/Typography/Typ
 import type { Meta, StoryObj } from '@storybook/react';
 import tokens from '../../tokens/tokens.json';
 import * as Icons from '../icons';
+import { MotionTokens, MotionInteractions, MotionEntrance } from './MotionDemo';
 
 type Leaf = { value: string; dark?: string; note?: string; lineHeight?: string };
 type Group = { [key: string]: Leaf | Group | string };
@@ -131,6 +132,17 @@ export const IconSet: Story = {
           </div>
         );
       })}
+    </div>
+  ),
+};
+
+/** Motion: timing tokens, interaction animations and the first-visit page entrance, all live. */
+export const Motion: Story = {
+  render: () => (
+    <div className="flex max-w-page flex-col gap-8">
+      <MotionTokens />
+      <MotionInteractions />
+      <MotionEntrance />
     </div>
   ),
 };
