@@ -58,6 +58,7 @@ export function Tabs({ items, value, onChange, variant = 'table', trailing, clas
               key={t.id}
               ref={(el) => { refs.current[i] = el; }}
               role="tab"
+              data-tab={t.id}
               type="button"
               aria-selected={active}
               tabIndex={active ? 0 : -1}

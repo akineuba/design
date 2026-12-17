@@ -14,7 +14,7 @@ import { Callout } from '../components/Callout/Callout';
 import { Select } from '../components/Select/Select';
 import { Input, Textarea } from '../components/Input/Input';
 import { DatePicker } from '../components/DatePicker/DatePicker';
-import { Popover } from '../components/Popover/Popover';
+import { Tour, type TourStep } from '../components/Tour/Tour';
 import { ActionMenu } from '../components/ActionMenu/ActionMenu';
 import { SidePanel, PanelSection } from '../components/SidePanel/SidePanel';
 import { ConfirmDialog } from '../components/ConfirmDialog/ConfirmDialog';
@@ -174,31 +174,14 @@ function SkeletonTable({ headers, rows = 6 }: { headers: string[]; rows?: number
  * Header: How it works, privacy
  * ---------------------------------------------------------------------------------------------- */
 
-function HowItWorks() {
-  const steps: [ReactNode, string][] = [
-    [<BuildingIcon />, 'Pick where you’re working. Office check-ins must be inside your site’s geofence.'],
-    [<ClockIcon />, 'Take a quick selfie, then Check in. Late? Pick a reason.'],
-    [<CoffeeIcon />, 'Start and end breaks from the same card. Unpaid breaks don’t count as worked time.'],
-    [<WarningIcon />, 'Forgot to check out? You’re checked out at 23:59 and can fix it in Requests.'],
-  ];
-  return (
-    <Popover
-      align="end"
-      width="wide"
-      title="How check-in works"
-      trigger={({ toggle, open }) => <Button variant="secondary" leadingIcon={<HelpIcon />} onClick={toggle} aria-expanded={open}>How it works</Button>}
-    >
-      <ol className="flex flex-col gap-3">
-        {steps.map(([icon, text], i) => (
-          <li key={i} className="flex gap-2.5">
-            <IconBadge icon={icon} />
-            <p className="pt-0.5 text-base text-fg-secondary">{text}</p>
-          </li>
-        ))}
-      </ol>
-    </Popover>
-  );
-}
+const tourSteps: TourStep[] = [
+  { target: 'mode', title: 'Pick where you’re working', body: 'Office check-ins must be inside your site’s geofence. Working from home or on the road? Pick that instead.' },
+  { target: 'selfie', title: 'Take a quick selfie', body: 'One photo per check-in, so your manager knows it’s you. No face scanning.' },
+  { target: 'reason', title: 'Late? Pick a reason', body: 'Only shows after your shift has started. Your manager sees it with your check-in.' },
+  { target: 'checkin', title: 'Check in', body: 'It unlocks once everything above is done. The line under it says what’s still missing.' },
+  { target: 'clock', title: 'Your time on the clock', body: 'Start and end breaks and check out from here. Unpaid breaks don’t count as worked time.' },
+  { selector: '[role=tab][data-tab="requests"]', title: 'Fix a missed day in Requests', body: 'Forgot to check out? You’re checked out at 23:59. Ask for a fix here and your manager approves it.' },
+];
 
 function PrivacyPanel({ open, onClose }: { open: boolean; onClose: () => void }) {
   const toast = useToast();
@@ -249,6 +232,9 @@ function MyAttendance({ speed }: { speed: number }) {
   const origin = useRef(Date.now()).current;
   const [tab, setTab] = useState<Tab>('today');
   const [privacy, setPrivacy] = useState(false);
+  const [tour, setTour] = useState(false);
+  // The tour points at the Today card, so open it there.
+  const startTour = () => { setTab('today'); window.setTimeout(() => setTour(true), tab === 'today' ? 0 : 900); };
   const [draft, setDraft] = useState<RequestDraft | null>(null);
   const [viewing, setViewing] = useState<RequestRow | null>(null);
 
@@ -291,7 +277,7 @@ function MyAttendance({ speed }: { speed: number }) {
           title="My attendance"
           description="Thursday, 17 December 2026 · Shift 08:00 – 17:00 · Lagos HQ"
           actions={<>
-            <HowItWorks />
+            <Button variant="secondary" leadingIcon={<HelpIcon />} onClick={startTour}>How it works</Button>
             <ActionMenu variant="header" label="More actions" items={[
               { label: 'Privacy & consent', icon: <ShieldIcon />, onSelect: () => setPrivacy(true) },
               { label: 'Download my records', icon: <DownloadIcon />, onSelect: () => toast({ title: 'Preparing your records', description: 'December 2026 · CSV' }) },
@@ -327,6 +313,7 @@ function MyAttendance({ speed }: { speed: number }) {
       <RequestPanel draft={draft} onClose={() => setDraft(null)} onSend={sendRequest} />
       <RequestDetails request={viewing} onClose={() => setViewing(null)} onWithdraw={(id) => { setViewing(null); withdraw(id); }} />
       <PrivacyPanel open={privacy} onClose={() => setPrivacy(false)} />
+      <Tour steps={tourSteps} open={tour} onClose={() => setTour(false)} />
     </Screen>
   );
 }
@@ -407,7 +394,7 @@ function Today({ origin, speed, state: t, setState, onLocate, onRequest }: {
     <Grid cols="main-side">
       <Stack>
         <Card>
-          <div className="flex flex-wrap items-start justify-between gap-3">
+          <div data-tour="clock" className="flex flex-wrap items-start justify-between gap-3">
             <div>
               <span key={status[t.phase][1]} className="inline-flex animate-fade-in"><StatusPill kind={status[t.phase][0]}>{status[t.phase][1]}</StatusPill></span>
               <div className="mt-3"><LiveTimer controlled seconds={Math.floor(worked)} running={t.phase === 'on'} /></div>
@@ -427,7 +414,7 @@ function Today({ origin, speed, state: t, setState, onLocate, onRequest }: {
 
           {!clockedIn ? (
             <div className="mt-4 flex flex-col gap-4 border-t border-line-subtle pt-4">
-              <ChoiceTiles aria-label="Where are you working today" options={modes} value={t.mode} onChange={(m) => setState((s) => ({ ...s, mode: m }))} />
+              <div data-tour="mode"><ChoiceTiles aria-label="Where are you working today" options={modes} value={t.mode} onChange={(m) => setState((s) => ({ ...s, mode: m }))} /></div>
               {outside && (
                 <div className="animate-fade-in">
                   <Callout
@@ -440,11 +427,11 @@ function Today({ origin, speed, state: t, setState, onLocate, onRequest }: {
                 </div>
               )}
               <div className="grid grid-cols-1 items-end gap-4 md:grid-cols-2">
-                <SelfieCapture src={t.selfie} takenAt={`Taken at ${hhmm(now)}`} onCapture={() => setCamera(true)} onRetake={() => setCamera(true)} />
-                <Select label="Why are you late?" required placeholder="Choose a reason" options={lateReasons} value={t.reason} onChange={(r) => setState((s) => ({ ...s, reason: r }))} />
+                <div data-tour="selfie"><SelfieCapture src={t.selfie} takenAt={`Taken at ${hhmm(now)}`} onCapture={() => setCamera(true)} onRetake={() => setCamera(true)} /></div>
+                <div data-tour="reason"><Select label="Why are you late?" required placeholder="Choose a reason" options={lateReasons} value={t.reason} onChange={(r) => setState((s) => ({ ...s, reason: r }))} /></div>
               </div>
               <Input placeholder="Add a note for your manager (optional)" aria-label="Note for your manager" />
-              <div className="flex flex-col gap-1.5">
+              <div data-tour="checkin" className="flex flex-col gap-1.5">
                 <Button fullWidth leadingIcon={<LogInIcon />} disabled={missing.length > 0} loading={checking} onClick={checkIn}>Check in</Button>
                 {missing.length > 0 && <p className="text-center text-caption text-fg-muted">To check in, {missing.join(', ')}.</p>}
               </div>

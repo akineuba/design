@@ -67,6 +67,7 @@ export * from './components/Tag/Tag';
 export * from './components/Timeline/Timeline';
 export * from './components/Toast/Toast';
 export * from './components/Tooltip/Tooltip';
+export * from './components/Tour/Tour';
 export * from './components/TopBar/TopBar';
 export * from './components/Typography/Typography';
 export * from './components/UserMenu/UserMenu';
