@@ -39,15 +39,12 @@
 .onb-minitrack i{transition:width .6s cubic-bezier(.2,.8,.2,1)}
 .sb-collapsed .onb-bar{left:120px}
 .onb-bar{transition:opacity .3s,transform .5s cubic-bezier(.2,.8,.2,1),visibility 0s .5s,left .35s cubic-bezier(.2,.8,.2,1)}
-.sb-launch{position:absolute;right:24px;bottom:24px;z-index:40;display:flex;align-items:center;gap:10px;padding:8px 16px 8px 8px;border-radius:999px;background:var(--wbiz-color-surface);border:1px solid var(--wbiz-color-line-subtle);box-shadow:var(--wbiz-shadow-dialog);
-  opacity:0;visibility:hidden;pointer-events:none;transform:translateY(16px) scale(.9);transform-origin:bottom right;transition:opacity .25s,transform .4s cubic-bezier(.34,1.56,.64,1),visibility 0s .4s}
+.sb-launch{position:absolute;right:24px;top:64px;z-index:40;display:flex;align-items:center;gap:10px;padding:8px 16px 8px 8px;border-radius:999px;background:var(--wbiz-color-surface);border:1px solid var(--wbiz-color-line-subtle);box-shadow:var(--wbiz-shadow-dialog);
+  opacity:0;visibility:hidden;pointer-events:none;transform:translateY(-16px) scale(.9);transform-origin:top right;transition:opacity .25s,transform .4s cubic-bezier(.34,1.56,.64,1),visibility 0s .4s}
 .sb-launch .onb-tile{border-radius:999px}
 .sb-launch:hover{border-color:var(--wbiz-color-line)}
 .proto.sb-dclosed .sb-launch{opacity:1;visibility:visible;pointer-events:auto;transform:none;transition:opacity .3s .35s,transform .45s cubic-bezier(.34,1.56,.64,1) .35s,visibility 0s}
-/* the minimised checklist sits top right, as a one-line pill in the header, left of Tour */
-.proto .onb-bar.slim{width:auto;max-width:460px;left:auto;right:316px;top:8px;bottom:auto;height:36px;padding:3px 4px 3px 3px;gap:10px;border-radius:999px;box-shadow:var(--wbiz-shadow-xs,0 1px 2px rgba(16,24,40,.06));transform-origin:top right}
-.proto:not(.dock-bar):not(.sb-dmin) .onb-bar.slim{transform:translateY(-8px) scale(.98)}
-.proto .onb-bar.slim .onb-tile{width:28px;height:28px;border-radius:999px}
+/* the minimised checklist and the closed-state button both sit top right, under the header */
+.proto .onb-bar.slim{width:480px;left:auto;right:24px;top:64px;bottom:auto;transform-origin:top right}
+.proto:not(.dock-bar):not(.sb-dmin) .onb-bar.slim{transform:translateY(-16px) scale(.98)}
 .proto .onb-bar.slim .text-13{white-space:nowrap}
-.proto .onb-bar.slim .text-xs{display:none}
-.proto .onb-bar.slim button{height:28px;border-radius:999px}

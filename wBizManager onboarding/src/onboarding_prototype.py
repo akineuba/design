@@ -359,7 +359,7 @@ def sb_bar():
     leaves behind. Text and progress follow the scene."""
     return f'''<div class="onb-bar slim">
   <span class="onb-tile">{ic("clipboard-list", "size-icon-sm")}</span>
-  <div class="flex min-w-0 flex-1 flex-col" title="[[ barSub ]]"><span class="font-sans text-13 font-semibold text-fg-ink">[[ barTitle ]]</span><span class="truncate font-sans text-xs text-fg-muted">[[ barSub ]]</span></div>
+  <div class="flex min-w-0 flex-1 flex-col"><span class="font-sans text-13 font-semibold text-fg-ink">[[ barTitle ]]</span><span class="truncate font-sans text-xs text-fg-muted">[[ barSub ]]</span></div>
   <div class="onb-minitrack"><i style="width: [[ pct ]]"></i></div>
   <button type="button" data-act="dock-open" class="{BTN} h-control-2xs px-2.5 gap-1.5 text-13 border-transparent bg-transparent text-primary">{ic("chevron-up", "size-icon-sm")}Show steps</button>
 </div>
