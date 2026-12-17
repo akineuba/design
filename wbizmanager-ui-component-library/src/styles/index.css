@@ -27,7 +27,7 @@
   from { opacity: 0; transform: translateY(-4px) scale(0.97); }
   to { opacity: 1; transform: none; }
 }
-/* Tour: the ring fades in on its part and breathes gently; the note rises in once it has. */
+/* Tour: the dim, the ring and the note arrive together; the ring then breathes gently. */
 @keyframes wbiz-tour-ring-in {
   from { opacity: 0; }
 }
@@ -41,12 +41,17 @@
 @keyframes wbiz-coach-rise {
   from { transform: translateY(6px) scale(0.97); }
 }
+.wbiz-tour-dim {
+  box-shadow: 0 0 0 200vmax color-mix(in srgb, var(--wbiz-color-overlay) 30%, transparent);
+  animation: wbiz-tour-ring-in 0.3s ease both;
+}
 .wbiz-tour-ring {
   box-shadow: var(--wbiz-shadow-focus);
-  animation: wbiz-tour-ring-in 0.4s ease both, wbiz-tour-pulse 2.4s ease-in-out 0.4s infinite;
+  animation: wbiz-tour-ring-in 0.3s ease both, wbiz-tour-pulse 2.4s ease-in-out 0.3s infinite;
 }
+/* The ring, the dim and the note all come in together. */
 .wbiz-coach {
-  animation: wbiz-coach-fade 0.3s ease 0.7s both, wbiz-coach-rise 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) 0.7s both;
+  animation: wbiz-coach-fade 0.3s ease both, wbiz-coach-rise 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
 @keyframes wbiz-drop {
   from { opacity: 0; transform: translateY(-10px) scale(0.98); }

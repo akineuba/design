@@ -34,7 +34,7 @@ const shown = (el: HTMLElement | null) => !!el && el.getClientRects().length > 0
 
 /**
  * A guided walkthrough of a page ("How it works"). Each step rings one part of the page in blue
- * (a soft pulse, no dimming) and puts a short note with an arrow right under it (or above it, near the bottom of the
+ * (a soft pulse, the page lightly dimmed) and puts a short note with an arrow right under it (or above it, near the bottom of the
  * screen). Steps whose part isn't on screen (e.g. the check-in form once you're checked in) are
  * skipped. Arrow keys move between steps; Escape closes.
  */
@@ -105,7 +105,9 @@ export function Tour({ steps, open, onClose, doneLabel = 'Got it' }: TourProps) 
     <div className="fixed inset-0 z-50">
       {/* Catches clicks so the page can't be used mid-tour. */}
       <div aria-hidden className="absolute inset-0" />
-      {/* The ring: no dimming, just a blue outline that breathes softly. */}
+      {/* A very light dim around the part, so the page stays readable. */}
+      <div aria-hidden className="wbiz-tour-dim pointer-events-none absolute rounded-xl" style={hole} />
+      {/* The ring: a blue outline that breathes softly. */}
       <div key={`ring-${i}`} aria-hidden className="wbiz-tour-ring pointer-events-none absolute rounded-xl border border-brand" style={hole} />
       <div
         key={i}
@@ -131,7 +133,7 @@ export function Tour({ steps, open, onClose, doneLabel = 'Got it' }: TourProps) 
         </div>
         <p id={`${id}-b`} className="text-sm text-fg-secondary">{step.body}</p>
         <div className="mt-1.5 flex items-center justify-between gap-3">
-          <span className="text-caption text-fg-faint">Step {i + 1} of {live.length}</span>
+          <span className="text-caption font-medium text-brand">Step {i + 1} of {live.length}</span>
           <div className="flex gap-2">
             {i > 0 && <Button size="sm" variant="secondary" onClick={back}>Back</Button>}
             <Button size="sm" onClick={next}>{i < live.length - 1 ? 'Next' : doneLabel}</Button>
