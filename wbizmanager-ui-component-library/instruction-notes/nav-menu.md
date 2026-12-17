@@ -23,3 +23,10 @@ Opening a page with sub-pages slides them in from the right; the back link slide
 
 ## On phones
 Shown as a drawer from the left (AppShell handles it). The collapse button is hidden there.
+
+## Motion
+Collapse and expand ease the width in and out over 280ms (`ease-in-out`); the edge reveals or tucks away the section panel, which fades in on expand, and the logo cross-fades between the full logo and the mark. On phones the drawer slides in from the left and slides back out faster when closed.
+
+## Home and stars
+Home holds the person's own pages (Dashboard, My Attendance, My Timesheets, My Leave, My Payslips, My Requests). Under them it lists **Starred** pages and **Recent** pages (the last four opened, without starred or Home pages), each with where it lives ("Sales › Invoices").
+Every page in the section panel (not a page with sub-pages) has a star: it shows on hover, stays amber once starred, and pops in when added. On phones the stars are always visible. Pass `defaultStarred` (or `starred` + `onStarredChange`) to AppNavMenu.

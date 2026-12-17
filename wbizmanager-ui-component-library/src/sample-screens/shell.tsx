@@ -49,7 +49,15 @@ export function Screen({ page, crumbs, search, children, collapsed: start = fals
   return (
     <AppShell
       nav={
-        <AppNavMenu menu={appMenu} footerMenu={appFooterMenu} page={page} collapsed={collapsed} onCollapsedChange={setCollapsed} />
+        <AppNavMenu
+          menu={appMenu}
+          footerMenu={appFooterMenu}
+          page={page}
+          collapsed={collapsed}
+          onCollapsedChange={setCollapsed}
+          defaultStarred={['sales/invoices', 'human-resources/payroll-management/payroll-runs']}
+          defaultRecent={[page, 'accounting/bank-reconciliation', 'human-resources/timesheets']}
+        />
       }
       topBar={
         <TopBar

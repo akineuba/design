@@ -56,7 +56,7 @@ export default meta;
  * submit a timesheet, send or withdraw a request. Each tab plays its entrance the first time it opens.
  */
 
-const PAGE = 'human-resources/my-attendance';
+const PAGE = 'home/my-attendance';
 type Tab = 'today' | 'history' | 'timesheets' | 'requests';
 
 const modes = [
@@ -285,7 +285,7 @@ function MyAttendance({ speed }: { speed: number }) {
   };
 
   return (
-    <Screen page={PAGE} crumbs={[{ label: 'HR' }, { label: 'My attendance' }]}>
+    <Screen page={PAGE} crumbs={[{ label: 'Home' }, { label: 'My attendance' }]}>
       <Page entrance={PAGE}>
         <PageHeader
           title="My attendance"

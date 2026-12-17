@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { useDismiss } from '../../utils/useDismiss';
 import { cx } from '../../utils/cx';
-import { ChevronLeftIcon, ChevronRightIcon, PanelCloseIcon, PanelOpenIcon, SearchIcon } from '../../icons';
+import { StarIcon, ChevronLeftIcon, ChevronRightIcon, PanelCloseIcon, PanelOpenIcon, SearchIcon } from '../../icons';
 import { Logo } from '../Logo/Logo';
 import { Kbd } from '../Kbd/Kbd';
 
@@ -17,6 +17,8 @@ export interface NavPage {
   label: string;
   /** Has sub-pages: shows › and opens them in the section panel. */
   hasChildren?: boolean;
+  /** Where the page lives ("Sales › Invoices"), under the label in Starred and Recent. */
+  path?: string;
 }
 
 export interface NavSection {
@@ -25,6 +27,8 @@ export interface NavSection {
   /** Section title: the module name, or the parent page when showing sub-pages. */
   title: string;
   pages: NavPage[];
+  /** Extra lists under the pages, for Home: Starred and Recent. `empty` shows when a list has no pages. */
+  groups?: { title: string; icon?: ReactNode; pages: NavPage[]; empty?: ReactNode }[];
 }
 
 export interface NavMenuProps {
@@ -52,6 +56,9 @@ export interface NavMenuProps {
   /** Collapsed only: shows the section panel as a flyout beside the rail. */
   flyout?: boolean;
   onFlyoutClose?: () => void;
+  /** Starred page ids. Every page (not a page with sub-pages) has a star that shows on hover; starred ones stay amber. */
+  starred?: string[];
+  onStarToggle?: (id: string) => void;
   className?: string;
 }
 
@@ -68,9 +75,21 @@ export interface MenuSearchItem {
  */
 export function NavMenu({
   modules, footerModules = [], activeModule, onModuleChange, section, sectionMotion = 'none', activePage, onPageChange, onBack, collapsed = false, onCollapsedChange, onFind,
-  searchIndex, onSearchSelect, flyout = false, onFlyoutClose, className,
+  searchIndex, onSearchSelect, flyout = false, onFlyoutClose, starred = [], onStarToggle, className,
 }: NavMenuProps) {
   const findRef = useRef<HTMLButtonElement>(null);
+  // Collapsing and expanding ease the width in and out. While it moves, the menu clips its content
+  // so the wider layout is revealed (or tucked away) by the edge instead of spilling over the page.
+  const [resizing, setResizing] = useState(false);
+  // The section column keeps its full width (menu − rail − padding, gap and border) so it never
+  // reflows mid-animation.
+  const firstRender = useRef(true);
+  useEffect(() => {
+    if (firstRender.current) { firstRender.current = false; return; }
+    setResizing(true);
+    const t = window.setTimeout(() => setResizing(false), 400);
+    return () => window.clearTimeout(t);
+  }, [collapsed]);
   const [finding, setFinding] = useState(false);
   const [q, setQ] = useState('');
   const [hi, setHi] = useState(0);
@@ -128,6 +147,48 @@ export function NavMenu({
     );
   };
 
+  const pageRow = (p: NavPage, group?: string) => {
+    const on = p.id === activePage;
+    const isStarred = starred.includes(p.id);
+    const starrable = !!onStarToggle && !p.hasChildren;
+    return (
+      <div key={`${group ?? ''}${p.id}`} className="group/row relative">
+        <button
+          type="button"
+          aria-current={on ? 'page' : undefined}
+          onClick={() => onPageChange?.(p.id)}
+          className={cx(
+            'flex min-h-nav-row w-full min-w-0 items-center gap-1 rounded-lg py-1.5 pl-2 leading-[1.3] text-left text-table transition-colors duration-instant ease-out focus-visible:outline-hidden focus-visible:shadow-focus',
+            on ? 'bg-surface-active font-semibold text-fg' : 'text-fg-secondary hover:bg-surface-hover hover:text-fg',
+            // Starred rows keep room for their star; on other rows it floats over the end on hover.
+            starrable && isStarred ? 'pr-7' : 'pr-2',
+          )}
+        >
+          <span className="flex min-w-0 flex-1 flex-col">
+            <span className="line-clamp-2">{p.label}</span>
+            {p.path && <span className="truncate text-2xs font-normal text-fg-muted">{p.path}</span>}
+          </span>
+          {p.hasChildren && <span className="size-icon-sm shrink-0 text-fg-faint"><ChevronRightIcon /></span>}
+        </button>
+        {starrable && (
+          <button
+            type="button"
+            aria-label={isStarred ? `Unstar ${p.label}` : `Star ${p.label}`}
+            aria-pressed={isStarred}
+            title={isStarred ? 'Remove from Starred' : 'Add to Starred on Home'}
+            onClick={() => onStarToggle?.(p.id)}
+            className={cx(
+              'absolute right-1 top-1/2 flex size-6 -translate-y-1/2 items-center justify-center rounded-md transition-[opacity,color] duration-fast ease-out focus-visible:opacity-100 focus-visible:outline-hidden focus-visible:shadow-focus',
+              isStarred ? 'text-amber-fill hover:text-amber-ink' : 'bg-surface text-fg-faint opacity-0 shadow-xs hover:text-amber-ink group-hover/row:opacity-100 max-md:opacity-100 max-md:bg-transparent max-md:shadow-none',
+            )}
+          >
+            <span key={String(isStarred)} className={cx('size-icon-sm', isStarred && 'animate-star')}><StarIcon fill={isStarred ? 'currentColor' : 'none'} /></span>
+          </button>
+        )}
+      </div>
+    );
+  };
+
   const sectionPanel = (extra?: string) => section && (
           <div className={cx("flex min-h-0 min-w-0 flex-col overflow-y-auto overflow-x-hidden rounded-xl border border-line bg-surface px-1.5 py-2.5", extra)}>
             <div key={`${section.back ?? ''}/${section.title}`} className={cx('flex flex-col gap-px', { forward: 'animate-enter-from-right', back: 'animate-enter-from-left', swap: 'animate-fade-in', none: '' }[sectionMotion])}>
@@ -138,32 +199,28 @@ export function NavMenu({
               </button>
             )}
             <p className="px-1.5 pb-2 text-title font-heading leading-tight tracking-tight text-fg">{section.title}</p>
-            {section.pages.map((p) => {
-              const on = p.id === activePage;
-              return (
-                <button
-                  key={p.id}
-                  type="button"
-                  aria-current={on ? 'page' : undefined}
-                  onClick={() => onPageChange?.(p.id)}
-                  className={cx(
-                    'flex min-h-nav-row min-w-0 items-center gap-1 rounded-lg px-2 py-1.5 leading-[1.3] text-left text-table transition-colors duration-instant ease-out focus-visible:outline-hidden focus-visible:shadow-focus',
-                    on ? 'bg-surface-active font-semibold text-fg' : 'text-fg-secondary hover:bg-surface-hover hover:text-fg',
-                  )}
-                >
-                  <span className="min-w-0 flex-1 line-clamp-2">{p.label}</span>
-                  {p.hasChildren && <span className="size-icon-sm shrink-0 text-fg-faint"><ChevronRightIcon /></span>}
-                </button>
-              );
-            })}
+            {section.pages.map((p) => pageRow(p))}
+            {section.groups?.map((g) => (
+              <div key={g.title} className="mt-3 flex flex-col gap-px border-t border-line-subtle pt-3">
+                <p className="flex items-center gap-1.5 px-2 pb-1 text-2xs font-semibold uppercase tracking-wide text-fg-muted">
+                  {g.icon && <span className="size-icon-xs" aria-hidden>{g.icon}</span>}
+                  {g.title}
+                </p>
+                {g.pages.length ? g.pages.map((p) => pageRow(p, g.title)) : g.empty}
+              </div>
+            ))}
             </div>
           </div>
           );
 
   return (
-    <nav aria-label="Main menu" className={cx('relative flex h-full shrink-0 flex-col gap-2.5 border-r border-line bg-surface-page px-2 pb-2.5 pt-3.5', collapsed ? 'w-nav-collapsed' : 'w-nav', className)}>
+    <nav
+      aria-label="Main menu"
+      onTransitionEnd={(e) => { if (e.target === e.currentTarget && e.propertyName === 'width') setResizing(false); }}
+      className={cx('relative flex h-full shrink-0 flex-col gap-2.5 border-r border-line bg-surface-page px-2 pb-2.5 pt-3.5 transition-[width] duration-base ease-in-out motion-reduce:transition-none', collapsed ? 'w-nav-collapsed' : 'w-nav', resizing && 'overflow-hidden', className)}
+    >
       <div className={cx('flex items-center', collapsed ? 'flex-col gap-2.5' : 'justify-between pl-1.5 pr-0.5')}>
-        <Logo variant={collapsed ? 'mark' : 'full'} />
+        <Logo key={collapsed ? 'mark' : 'full'} variant={collapsed ? 'mark' : 'full'} className="animate-fade-in" />
         <button
           type="button"
           onClick={() => onCollapsedChange?.(!collapsed)}
@@ -230,7 +287,7 @@ export function NavMenu({
         )}
       </div>
 
-      <div className={cx('grid min-h-0 flex-1 gap-2', collapsed ? 'grid-cols-1' : 'grid-cols-[var(--wbiz-size-rail)_1fr]')}>
+      <div className={cx('grid min-h-0 flex-1 gap-2', collapsed ? 'grid-cols-1' : 'grid-cols-[var(--wbiz-size-rail)_calc(var(--wbiz-size-nav)-var(--wbiz-size-rail)-25px)]')}>
         <div className="flex min-h-0 flex-col gap-0.5 overflow-y-auto">
           {modules.map((m, i) => (
             <div key={m.id}>
@@ -241,7 +298,7 @@ export function NavMenu({
           {footerModules.length > 0 && <div className="mt-auto flex flex-col gap-0.5 pt-2">{footerModules.map(railItem)}</div>}
         </div>
 
-        {!collapsed && section && sectionPanel()}
+        {!collapsed && section && sectionPanel(resizing ? 'animate-fade-in' : undefined)}
       </div>
       {collapsed && flyout && section && (
         <div ref={flyRef} className="animate-pop absolute left-full top-0 z-40 ml-1 flex h-full w-[calc(var(--wbiz-size-nav)-var(--wbiz-size-rail))] py-2">

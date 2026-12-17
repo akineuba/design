@@ -57,6 +57,16 @@
   from { transform: translateY(100%); }
   to { transform: translateY(0); }
 }
+@keyframes wbiz-slide-out-left {
+  from { transform: translateX(0); }
+  to { transform: translateX(-100%); }
+}
+/* A star being added: pops past full size and settles. */
+@keyframes wbiz-star {
+  0% { transform: scale(0.6) rotate(-15deg); }
+  60% { transform: scale(1.25) rotate(8deg); }
+  100% { transform: scale(1) rotate(0); }
+}
 @keyframes wbiz-slide-out-right {
   from { transform: translateX(0); }
   to { transform: translateX(100%); }
@@ -154,6 +164,12 @@
 }
 @utility animate-sheet-up {
   animation: wbiz-sheet-up var(--wbiz-duration-base) var(--wbiz-ease-out) backwards;
+}
+@utility animate-slide-out-left {
+  animation: wbiz-slide-out-left var(--wbiz-duration-exit) var(--wbiz-ease-in) both;
+}
+@utility animate-star {
+  animation: wbiz-star var(--wbiz-duration-base) var(--wbiz-ease-spring) backwards;
 }
 @utility animate-slide-out-right {
   animation: wbiz-slide-out-right var(--wbiz-duration-exit) var(--wbiz-ease-in) both;
