@@ -54,7 +54,7 @@ const main: ModuleSpec[] = [
   ['Human Resources', <ProfileIcon />, [
     'Overview',
     ['Recruitment Management', ['Dashboard', 'Job Descriptions', 'JD Approvals', 'Manpower Requisitions', 'Manpower Approvals', 'Job Postings', 'Careers Site', 'Candidates', 'Interviews', 'Background Checks', 'Reports & Analytics']],
-    'Employee Records', 'Onboarding Management', 'Attendance Management', 'Timesheets', 'Performance Management',
+    'Employee Records', 'Onboarding Management', 'Attendance Management', 'My Attendance', 'Timesheets', 'Performance Management',
     ['Payroll Management', ['Dashboard', 'Salary Setup', 'Salary Additions', 'Salary Deductions', 'Flexible Deductions', 'Recurring Benefits', 'Tax Config', 'Payroll Runs', 'Inclusions & Exclusions', 'Pending Payrolls']],
     ['Loan Management', ['Dashboard', 'Applications', 'Approvals (Step 1)', 'Approvals (Step 2)', 'Apply for Loan', 'My Loans', 'Loan Types', 'Disbursements', 'History', 'Reports']],
     ['Expense Management', ['Dashboard', 'New Claim', 'New Requisition', 'My Expenses', 'My Advances', 'Team Expenses', 'Approval Inbox', 'Finance Workspace', 'Policies', 'Settings', 'Reports']],

@@ -54,7 +54,7 @@ export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(function 
         rows={rows}
         required={required}
         aria-invalid={!!error || undefined}
-        className={cx(controlBox(!!error, rest.disabled), 'h-auto resize-y py-2 outline-hidden placeholder:text-fg-faint focus:border-brand focus:shadow-focus')}
+        className={cx(controlBox(!!error, rest.disabled), 'h-auto min-h-[76px] resize-y py-2 outline-hidden placeholder:text-fg-faint focus:border-brand focus:shadow-focus')}
         {...rest}
       />
     </Field>

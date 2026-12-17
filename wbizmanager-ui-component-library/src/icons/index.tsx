@@ -8,6 +8,7 @@ import {
   Info, TriangleAlert, ArrowRight, CheckCheck, ExternalLink, LogOut, UserRound, CircleAlert, Star, History, LifeBuoy, Repeat,
   PanelLeftClose, PanelLeftOpen, Ellipsis, Mail, Phone, MapPin, ArrowLeft, Link, Inbox, Plane, Command,
   EyeOff, Lock, Minus, Strikethrough, Kanban, CalendarDays, GripVertical, Hash,
+  Camera, Coffee, LogIn, LocateFixed, Fingerprint, Laptop, Timer,
   type LucideIcon,
 } from 'lucide-react';
 
@@ -162,3 +163,10 @@ export const KanbanIcon = wrap(Kanban);
 export const CalendarDaysIcon = wrap(CalendarDays);
 export const GripIcon = wrap(GripVertical);
 export const HashIcon = wrap(Hash);
+export const CameraIcon = wrap(Camera);
+export const CoffeeIcon = wrap(Coffee);
+export const LogInIcon = wrap(LogIn);
+export const LocateIcon = wrap(LocateFixed);
+export const FingerprintIcon = wrap(Fingerprint);
+export const LaptopIcon = wrap(Laptop);
+export const TimerIcon = wrap(Timer);

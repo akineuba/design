@@ -99,6 +99,15 @@
   to { background-position: -50% 0; }
 }
 
+/* Camera shutter: a white flash over the viewfinder that fades straight out. */
+@keyframes wbiz-flash {
+  from { opacity: 0.85; }
+  to { opacity: 0; }
+}
+@utility animate-flash {
+  animation: wbiz-flash 360ms var(--wbiz-ease-out) both;
+}
+
 @utility animate-pop {
   transform-origin: top;
   animation: wbiz-pop var(--wbiz-duration-fast) var(--wbiz-ease-spring) both;
