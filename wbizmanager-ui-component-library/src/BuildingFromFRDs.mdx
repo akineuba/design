@@ -1,0 +1,15 @@
+import { Meta, Markdown } from '@storybook/blocks';
+import guide from '../docs/building-from-frds.md?raw';
+import { EDIT_BASE } from '../.storybook/InstructionNote';
+
+<Meta title="Building from FRDs" />
+
+<div className="sb-unstyled font-sans text-base text-fg">
+  <p className="mb-4 font-sans text-sm text-fg-muted">
+    Source: <code>docs/building-from-frds.md</code> ·{' '}
+    <a className="text-brand underline" href={`${EDIT_BASE}docs/building-from-frds.md`} target="_blank" rel="noreferrer">Edit this guide</a>
+  </p>
+  <div className="wbiz-note wbiz-rules">
+    <Markdown>{guide}</Markdown>
+  </div>
+</div>

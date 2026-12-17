@@ -1,0 +1,15 @@
+/* Typography for Instruction Notes and the UI Rules page. Values come from the wBiz UI tokens. */
+.wbiz-note { color: var(--wbiz-color-fg-secondary); }
+.wbiz-note h1 { margin: 0 0 var(--wbiz-space-3); font: var(--wbiz-fontWeight-heading) var(--wbiz-fontSize-2xl) / var(--wbiz-lineHeight-2xl) var(--wbiz-fontFamily-sans); letter-spacing: -0.025em; color: var(--wbiz-color-fg); }
+.wbiz-note h2 { margin: var(--wbiz-space-5) 0 var(--wbiz-space-2); font: var(--wbiz-fontWeight-semibold) var(--wbiz-fontSize-md) / var(--wbiz-lineHeight-md) var(--wbiz-fontFamily-sans); color: var(--wbiz-color-fg); }
+.wbiz-note h3 { margin: var(--wbiz-space-4) 0 var(--wbiz-space-1); font: var(--wbiz-fontWeight-semibold) var(--wbiz-fontSize-base) / var(--wbiz-lineHeight-base) var(--wbiz-fontFamily-sans); color: var(--wbiz-color-fg); }
+.wbiz-note p, .wbiz-note li { margin: var(--wbiz-space-1) 0; color: var(--wbiz-color-fg-secondary); font-size: var(--wbiz-fontSize-base); line-height: var(--wbiz-lineHeight-base); }
+.wbiz-note ul { padding-left: var(--wbiz-space-5); list-style: disc; }
+.wbiz-note ol { padding-left: var(--wbiz-space-6); list-style: decimal; }
+.wbiz-note table { margin: var(--wbiz-space-2) 0; border-collapse: collapse; width: 100%; font-size: var(--wbiz-fontSize-table); }
+.wbiz-note th, .wbiz-note td { border: 1px solid var(--wbiz-color-line); padding: var(--wbiz-space-1_75) var(--wbiz-space-2_5); text-align: left; vertical-align: top; }
+.wbiz-note th { background: var(--wbiz-color-surface-page); font-weight: var(--wbiz-fontWeight-medium); color: var(--wbiz-color-fg-muted); }
+.wbiz-note code { background: var(--wbiz-color-surface-panel); border-radius: var(--wbiz-radius-sm); padding: 0 var(--wbiz-space-1); font-size: 0.92em; }
+.wbiz-rules h2 { margin-top: var(--wbiz-space-8); font-size: var(--wbiz-fontSize-lg); line-height: var(--wbiz-lineHeight-lg); }
+.wbiz-note hr { margin: var(--wbiz-space-6) 0; border: 0; border-top: 1px solid var(--wbiz-color-line); }
+.wbiz-note a { color: var(--wbiz-color-brand); text-decoration: underline; }

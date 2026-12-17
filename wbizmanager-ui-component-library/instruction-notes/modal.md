@@ -1,0 +1,8 @@
+## When to use
+Centred dialog for **quick-add** (a new customer from a Select) and **confirmations**. Records are created and edited in a `SidePanel`, not a modal.
+
+## Rules
+- 480px (`md`); 640px (`lg`) for short two-column forms.
+- Footer right-aligned: Cancel (destructive) then the primary. When the primary is red (Void, Delete), the dismiss button is `secondary`.
+- Confirmations name the action and the record ("Void INV-0402?") and say whether it can be undone.
+- One layer at a time; a quick-add modal may sit above an open SidePanel. Escape, Cancel and the backdrop close it.

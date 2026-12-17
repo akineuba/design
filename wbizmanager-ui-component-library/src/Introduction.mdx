@@ -1,0 +1,30 @@
+import { Meta } from '@storybook/blocks';
+import logo from './assets/wbizmanager-logo.png';
+
+<Meta title="Introduction" />
+
+<div className="sb-unstyled font-sans">
+  <img src={logo} alt="wBizManager" className="mb-4 h-10 w-auto" />
+  <h1 className="text-2xl font-heading tracking-tight text-fg">wBiz UI component library</h1>
+  <p className="mt-2 max-w-2xl text-md text-fg-secondary">
+    Components, tokens and usage rules for redesigning existing wBizManager pages and building new ones from FRDs.
+    It follows the approved new direction: clean white cards on a light canvas, dense tables, blue for action and
+    selection, and soft pastels for everything else.
+  </p>
+</div>
+
+## How to use this Storybook
+
+- **UI Rules**: the page-level rules every screen follows (page types, summary patterns, layout symmetry, colour, tabs, actions).
+- **Building from FRDs**: turning a requirements document into screens.
+- **Foundations**: colours (light and dark), type, spacing, radius and icons.
+- **Components**: grouped as Shell, Layout, Data display, Charts, Actions, Forms, Overlays and Feedback. Each Docs page starts with an **Instruction Note**: when to use it, what to use instead, and its rules.
+- **Sample Screens**: full pages built only from the library (Payroll, Sales, HR, Accounts). Start new screens from the closest one.
+
+Use the **Theme** toolbar menu (or the toggle on component pages) to switch between light and dark.
+
+## What changed from the previous library
+
+- **New:** NavMenu with collapse, DetailHeader, PageTabs, Grid / Stack, StatCard, SummaryStrip, HighlightCard, TableCard with toolbar, FilterChip, BulkBar and Pagination, Tag, IconBadge, ProgressBar, BreakdownBar, Legend, BarChart, LineChart, DayStrip, ActivityTimeline, ProgressTimeline, DescriptionList, ListItem, DocumentTile, EmptyState, Callout.
+- **Carried over and restyled:** Button, Avatar (solid), StatusPill (pastel), Tabs (underline), Select, Input, Checkbox, RadioGroup, Switch, FileUpload, ActionMenu, Modal, SidePanel, TopBar, UserMenu, NotificationsPanel, Logo, Spinner.
+- **Dropped:** text SegmentedControl and ViewToggle (use a Select in cards, tabs in tables), FilterBar and FilterDropdown (FilterChip), SummaryCard (StatCard / SummaryStrip), StageProgress (ProgressTimeline), Alert (Callout), Accordion, RichTextField and ColumnCustomizer (to be redesigned when an FRD needs them).
