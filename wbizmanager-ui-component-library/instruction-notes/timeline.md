@@ -1,5 +1,5 @@
 ## ActivityTimeline
-Recent events on a dashboard card or a record: tinted icon circle, title, who/detail, time. Tone by event (paid green, edited amber, created brand). Show 3–5, link "View all".
+Recent events on a dashboard card or a record: tinted icon circle, title, who/detail, time. Icons are blue; only an event that is itself the outcome being tracked takes a colour (payment received or run paid green, failed rose). Show 3–5, link "View all".
 
 ## ProgressTimeline
 Where a record is in its approval flow (replaces the old StageProgress): done = green tick with who and when, current = blue ring with who acts next, upcoming = grey. Use in SidePanels and detail pages.

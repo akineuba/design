@@ -71,9 +71,9 @@ function AccountsOverview() {
           </Card>
           <Card title="Needs attention" actions={<CardLink>View all</CardLink>}>
             <List>
-              <ListItem leading={<IconBadge icon={<RefreshIcon />} tone="amber" />} title="15 bank lines to match" subtitle="GTBank, Zenith" trailing={<StatusPill kind="warning">Pending</StatusPill>} />
-              <ListItem leading={<IconBadge icon={<ReceiptIcon />} tone="rose" />} title="VAT return due" subtitle="21 Nov · ₦3.1M" trailing={<StatusPill kind="danger">Due soon</StatusPill>} />
-              <ListItem leading={<IconBadge icon={<WalletIcon />} tone="sky" />} title="6 bills to approve" subtitle="₦4.4M" trailing={<StatusPill kind="info">Review</StatusPill>} />
+              <ListItem leading={<IconBadge icon={<RefreshIcon />} />} title="15 bank lines to match" subtitle="GTBank, Zenith" trailing={<StatusPill kind="warning">Pending</StatusPill>} />
+              <ListItem leading={<IconBadge icon={<ReceiptIcon />} />} title="VAT return due" subtitle="21 Nov · ₦3.1M" trailing={<StatusPill kind="danger">Due soon</StatusPill>} />
+              <ListItem leading={<IconBadge icon={<WalletIcon />} />} title="6 bills to approve" subtitle="₦4.4M" trailing={<StatusPill kind="info">Review</StatusPill>} />
             </List>
           </Card>
         </Grid>

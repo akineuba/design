@@ -156,7 +156,7 @@ function InvoiceDetail() {
       <Page>
         <DetailHeader
           back={{ label: 'Invoices' }}
-          leading={<IconBadge icon={<ReceiptIcon />} tone="rose" size="lg" />}
+          leading={<IconBadge icon={<ReceiptIcon />} size="lg" />}
           title="INV-0402"
           status={<StatusPill kind="danger">Overdue</StatusPill>}
           meta={['Kora Studios', 'Issued 20 Sep 2024', 'Due 19 Oct 2024']}
@@ -206,10 +206,10 @@ function InvoiceDetail() {
             <Card title="Activity">
               <ActivityTimeline
                 events={[
-                  { icon: <MailIcon />, tone: 'amber', title: 'Reminder sent', meta: 'To accounts@korastudios.ng', time: '22 Oct' },
+                  { icon: <MailIcon />, title: 'Reminder sent', meta: 'To accounts@korastudios.ng', time: '22 Oct' },
                   { icon: <WalletIcon />, tone: 'green', title: 'Part payment received', meta: '₦1,652,500 · Bank transfer', time: '4 Oct' },
-                  { icon: <SendIcon />, tone: 'brand', title: 'Invoice sent', meta: 'By Ada Okafor', time: '20 Sep' },
-                  { icon: <TickCircleIcon />, tone: 'grey', title: 'Invoice created', time: '20 Sep' },
+                  { icon: <SendIcon />, title: 'Invoice sent', meta: 'By Ada Okafor', time: '20 Sep' },
+                  { icon: <TickCircleIcon />, title: 'Invoice created', time: '20 Sep' },
                 ]}
               />
             </Card>

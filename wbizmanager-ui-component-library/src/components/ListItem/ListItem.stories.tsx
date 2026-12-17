@@ -17,7 +17,7 @@ export const InCard: Story = {
         <List>
           <ListItem leading={<Avatar name="Zenith Logistics" />} title="Zenith Logistics" subtitle="38 invoices" trailing="₦24.1M" />
           <ListItem leading={<Avatar name="Bluechip Foods" />} title="Bluechip Foods" subtitle="22 invoices" trailing="₦18.7M" />
-          <ListItem leading={<IconBadge icon={<ReceiptIcon />} tone="amber" />} title="PAYE remittance" subtitle="Due 10 Nov" trailing={<StatusPill kind="warning">Due soon</StatusPill>} />
+          <ListItem leading={<IconBadge icon={<ReceiptIcon />} />} title="PAYE remittance" subtitle="Due 10 Nov" trailing={<StatusPill kind="warning">Due soon</StatusPill>} />
         </List>
       </Card>
     </div>

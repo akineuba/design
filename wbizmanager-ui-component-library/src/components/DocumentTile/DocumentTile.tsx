@@ -17,7 +17,7 @@ export interface DocumentTileProps {
 }
 
 /** An attached file: payslips, contracts, receipts. Put tiles in a 2-column Grid inside a Card. */
-export function DocumentTile({ name, meta, tone = 'rose', icon, action, onDownload, className }: DocumentTileProps) {
+export function DocumentTile({ name, meta, tone = 'brand', icon, action, onDownload, className }: DocumentTileProps) {
   return (
     <div className={cx('flex items-center gap-2.5 rounded-lg border border-line px-2.5 py-2', className)}>
       <IconBadge icon={icon ?? <FileIcon />} tone={tone} />

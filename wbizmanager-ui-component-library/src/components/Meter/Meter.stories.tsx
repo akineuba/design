@@ -19,17 +19,17 @@ export const Bar: Story = { render: () => <div className="flex w-popover flex-co
 export const LowerIsBetter: Story = { name: 'Lower is better', render: () => <div className="flex w-popover flex-col gap-3">{[42, 88, 97].map((v) => <Meter key={v} variant="bar" direction="down" thresholds={{ warning: 20, critical: 5 }} value={v} aria-label="Budget used" />)}</div> };
 export const FixedTone: Story = { name: 'Fixed tone (no thresholds)', render: () => <div className="flex items-end gap-6"><Meter value={64} tone="brand" /><Meter value={64} tone="sky" /><Meter variant="bar" value={64} tone="violet" className="w-col-sm" /></div> };
 
-type Team = { id: string; name: string; icon: JSX.Element; tone: 'brand' | 'violet' | 'green' | 'amber'; headcount: number; attendance: number; budget: number; leave: number; overtime: string; payroll: [StatusKind, string] };
+type Team = { id: string; name: string; icon: JSX.Element; headcount: number; attendance: number; budget: number; leave: number; overtime: string; payroll: [StatusKind, string] };
 const teams: Team[] = [
-  { id: 'ops', name: 'Operations', icon: <BoxIcon />, tone: 'brand', headcount: 214, attendance: 96, budget: 71, leave: 7, overtime: '612 h', payroll: ['success', 'Approved'] },
-  { id: 'proj', name: 'Projects', icon: <BriefcaseIcon />, tone: 'violet', headcount: 52, attendance: 78, budget: 93, leave: 4, overtime: '318 h', payroll: ['warning', 'In review'] },
-  { id: 'fin', name: 'Finance', icon: <CalculatorIcon />, tone: 'green', headcount: 26, attendance: 98, budget: 64, leave: 1, overtime: '40 h', payroll: ['success', 'Approved'] },
-  { id: 'sales', name: 'Sales', icon: <TrendUpIcon />, tone: 'amber', headcount: 64, attendance: 91, budget: 82, leave: 3, overtime: '122 h', payroll: ['info', 'Draft'] },
+  { id: 'ops', name: 'Operations', icon: <BoxIcon />, headcount: 214, attendance: 96, budget: 71, leave: 7, overtime: '612 h', payroll: ['success', 'Approved'] },
+  { id: 'proj', name: 'Projects', icon: <BriefcaseIcon />, headcount: 52, attendance: 78, budget: 93, leave: 4, overtime: '318 h', payroll: ['warning', 'In review'] },
+  { id: 'fin', name: 'Finance', icon: <CalculatorIcon />, headcount: 26, attendance: 98, budget: 64, leave: 1, overtime: '40 h', payroll: ['success', 'Approved'] },
+  { id: 'sales', name: 'Sales', icon: <TrendUpIcon />, headcount: 64, attendance: 91, budget: 82, leave: 3, overtime: '122 h', payroll: ['info', 'Draft'] },
 ];
 
 function Teams({ variant }: { variant: 'gauge' | 'bar' }) {
   const cols: Column<Team>[] = [
-    { key: 'name', header: 'Team', primary: true, render: (r) => <span className="flex items-center gap-2.5"><IconBadge icon={r.icon} tone={r.tone} /><span className="font-medium text-fg">{r.name}</span></span> },
+    { key: 'name', header: 'Team', primary: true, render: (r) => <span className="flex items-center gap-2.5"><IconBadge icon={r.icon} /><span className="font-medium text-fg">{r.name}</span></span> },
     { key: 'headcount', header: 'Headcount', align: 'right' },
     { key: 'attendance', header: 'Attendance', width: variant === 'bar' ? '140px' : undefined, render: (r) => <Meter variant={variant} value={r.attendance} aria-label={`${r.name} attendance`} /> },
     { key: 'budget', header: 'Payroll budget used', width: '160px', render: (r) => <Meter variant="bar" direction="down" thresholds={{ warning: 15, critical: 5 }} value={r.budget} aria-label={`${r.name} budget used`} /> },

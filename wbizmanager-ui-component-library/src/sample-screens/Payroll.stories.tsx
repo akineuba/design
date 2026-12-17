@@ -94,17 +94,17 @@ function PayrollDashboard({ collapsed = false }: { collapsed?: boolean }) {
         <Grid cols="2">
           <Card title="Upcoming" caption="Next 14 days" actions={<CardLink>View all</CardLink>}>
             <List>
-              <ListItem leading={<IconBadge icon={<ReceiptIcon />} tone="amber" />} title="PAYE remittance" subtitle="Due 10 Nov · ₦2.8M" trailing={<StatusPill kind="warning">Due soon</StatusPill>} />
-              <ListItem leading={<IconBadge icon={<BanknoteIcon />} tone="green" />} title="Pension remittance" subtitle="Due 14 Nov · ₦1.9M" trailing={<StatusPill kind="neutral">Scheduled</StatusPill>} />
-              <ListItem leading={<IconBadge icon={<WalletIcon />} tone="violet" />} title="Q4 bonus run" subtitle="Draft · 32 employees" trailing={<StatusPill kind="info">In progress</StatusPill>} />
+              <ListItem leading={<IconBadge icon={<ReceiptIcon />} />} title="PAYE remittance" subtitle="Due 10 Nov · ₦2.8M" trailing={<StatusPill kind="warning">Due soon</StatusPill>} />
+              <ListItem leading={<IconBadge icon={<BanknoteIcon />} />} title="Pension remittance" subtitle="Due 14 Nov · ₦1.9M" trailing={<StatusPill kind="neutral">Scheduled</StatusPill>} />
+              <ListItem leading={<IconBadge icon={<WalletIcon />} />} title="Q4 bonus run" subtitle="Draft · 32 employees" trailing={<StatusPill kind="info">In progress</StatusPill>} />
             </List>
           </Card>
           <Card title="Recent activity" actions={<CardLink>View all</CardLink>}>
             <ActivityTimeline
               events={[
                 { icon: <TickCircleIcon />, tone: 'green', title: 'September run paid', meta: '₦14.6M to 242 employees', time: '28 Sep' },
-                { icon: <EditIcon />, tone: 'amber', title: 'Salary updated: Tobi Adeyemi', meta: 'By Ada Okafor', time: '2 Oct' },
-                { icon: <PlusIcon />, tone: 'brand', title: '6 employees added', meta: 'Engineering, Sales', time: '4 Oct' },
+                { icon: <EditIcon />, title: 'Salary updated: Tobi Adeyemi', meta: 'By Ada Okafor', time: '2 Oct' },
+                { icon: <PlusIcon />, title: '6 employees added', meta: 'Engineering, Sales', time: '4 Oct' },
               ]}
             />
           </Card>

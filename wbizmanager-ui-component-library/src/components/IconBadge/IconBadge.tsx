@@ -4,7 +4,7 @@ import { toneBg, toneInk, type Tone } from '../../utils/tones';
 
 export interface IconBadgeProps {
   icon: ReactNode;
-  /** Pick the tone of what it represents (money in = green, leave = sky, overdue = rose). brand for neutral topics. */
+  /** Default brand (blue) on pages. Colour only when the icon itself states the metric or status (money in green, overdue rose); StatCards take their metric's colour. */
   tone?: Tone;
   /** md 26px (stat cards, list rows), lg 32px (empty states, document tiles). */
   size?: 'md' | 'lg';

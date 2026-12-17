@@ -90,8 +90,8 @@ function EmployeeProfile() {
           <Card title="Documents" actions={<CardLink>Upload</CardLink>}>
             <div className="flex flex-col gap-2">
               <DocumentTile name="Employment contract.pdf" meta="PDF · 240 KB · 3 Feb 2021" />
-              <DocumentTile name="October payslip.pdf" meta="PDF · 88 KB · 28 Oct" tone="green" />
-              <DocumentTile name="NIN slip.jpg" meta="JPG · 1.2 MB · 3 Feb 2021" tone="sky" />
+              <DocumentTile name="October payslip.pdf" meta="PDF · 88 KB · 28 Oct" />
+              <DocumentTile name="NIN slip.jpg" meta="JPG · 1.2 MB · 3 Feb 2021" />
             </div>
           </Card>
         </Grid>
@@ -202,15 +202,15 @@ function Timesheets() {
   );
 }
 
-type TeamRow = { id: string; name: string; icon: JSX.Element; tone: Tone; headcount: number; attendance: number; leave: number; overtime: string; payroll: [StatusKind, string] };
+type TeamRow = { id: string; name: string; icon: JSX.Element; headcount: number; attendance: number; leave: number; overtime: string; payroll: [StatusKind, string] };
 const teamRows: TeamRow[] = [
-  { id: 'ops', name: 'Operations', icon: <BoxIcon />, tone: 'sky', headcount: 214, attendance: 96, leave: 7, overtime: '612 h', payroll: ['success', 'Approved'] },
-  { id: 'proj', name: 'Projects', icon: <BriefcaseIcon />, tone: 'violet', headcount: 52, attendance: 78, leave: 4, overtime: '318 h', payroll: ['warning', 'In review'] },
-  { id: 'fin', name: 'Finance', icon: <CalculatorIcon />, tone: 'green', headcount: 26, attendance: 98, leave: 1, overtime: '40 h', payroll: ['success', 'Approved'] },
-  { id: 'sales', name: 'Sales', icon: <TrendUpIcon />, tone: 'amber', headcount: 64, attendance: 91, leave: 3, overtime: '122 h', payroll: ['neutral', 'Draft'] },
+  { id: 'ops', name: 'Operations', icon: <BoxIcon />, headcount: 214, attendance: 96, leave: 7, overtime: '612 h', payroll: ['success', 'Approved'] },
+  { id: 'proj', name: 'Projects', icon: <BriefcaseIcon />, headcount: 52, attendance: 78, leave: 4, overtime: '318 h', payroll: ['warning', 'In review'] },
+  { id: 'fin', name: 'Finance', icon: <CalculatorIcon />, headcount: 26, attendance: 98, leave: 1, overtime: '40 h', payroll: ['success', 'Approved'] },
+  { id: 'sales', name: 'Sales', icon: <TrendUpIcon />, headcount: 64, attendance: 91, leave: 3, overtime: '122 h', payroll: ['neutral', 'Draft'] },
 ];
 const teamCols: Column<TeamRow>[] = [
-  { key: 'name', header: 'Team', primary: true, render: (r) => <span className="flex items-center gap-2.5"><IconBadge icon={r.icon} tone={r.tone} /><span className="font-medium text-fg">{r.name}</span></span> },
+  { key: 'name', header: 'Team', primary: true, render: (r) => <span className="flex items-center gap-2.5"><IconBadge icon={r.icon} /><span className="font-medium text-fg">{r.name}</span></span> },
   { key: 'headcount', header: 'Headcount', align: 'right' },
   { key: 'attendance', header: 'Attendance', align: 'center', render: (r) => <Meter value={r.attendance} aria-label={`${r.name} attendance`} /> },
   { key: 'leave', header: 'On leave', align: 'right' },
@@ -257,7 +257,7 @@ function HROverview() {
             <Card title="Celebrations" actions={<CardLink>View all</CardLink>}>
               <List>
                 <ListItem leading={<Avatar name="Grace Nwosu" size="sm" />} title="Grace Nwosu" subtitle="Birthday · Today" trailing={<Tag tone="violet">Today</Tag>} />
-                <ListItem leading={<Avatar name="Kunle Bello" size="sm" />} title="Kunle Bello" subtitle="5 years · 28 Oct" trailing={<span className="size-icon text-amber-ink"><AwardIcon /></span>} />
+                <ListItem leading={<Avatar name="Kunle Bello" size="sm" />} title="Kunle Bello" subtitle="5 years · 28 Oct" trailing={<span className="size-icon text-brand"><AwardIcon /></span>} />
               </List>
             </Card>
           </Stack>
@@ -270,7 +270,7 @@ function HROverview() {
             </List>
           </Card>
           <Card title="Recent activity" actions={<CardLink>View all</CardLink>}>
-            <ActivityTimeline events={[{ icon: <PhoneIcon />, tone: 'sky', title: 'Interview booked: UI designer', meta: 'Tomorrow, 10:00', time: '1h ago' }, { icon: <UsersIcon />, tone: 'violet', title: '3 new starters added', meta: 'Engineering', time: 'Yesterday' }]} />
+            <ActivityTimeline events={[{ icon: <PhoneIcon />, title: 'Interview booked: UI designer', meta: 'Tomorrow, 10:00', time: '1h ago' }, { icon: <UsersIcon />, title: '3 new starters added', meta: 'Engineering', time: 'Yesterday' }]} />
           </Card>
         </Grid>
         <TeamsAtAGlance />
