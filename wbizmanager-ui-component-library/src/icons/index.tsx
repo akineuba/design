@@ -7,6 +7,7 @@ import {
   Bold, Italic, Underline, ListOrdered, Paperclip, Send, Save, File, Upload, Percent, CopyPlus, Download,
   Info, TriangleAlert, ArrowRight, CheckCheck, ExternalLink, LogOut, UserRound, CircleAlert, Star, History, LifeBuoy, Repeat,
   PanelLeftClose, PanelLeftOpen, Ellipsis, Mail, Phone, MapPin, ArrowLeft, Link, Inbox, Plane, Command,
+  EyeOff, Lock, Minus, Strikethrough, Kanban, CalendarDays, GripVertical, Hash,
   type LucideIcon,
 } from 'lucide-react';
 
@@ -153,3 +154,11 @@ export const LinkIcon = wrap(Link);
 export const InboxIcon = wrap(Inbox);
 export const PlaneIcon = wrap(Plane);
 export const CommandIcon = wrap(Command);
+export const EyeOffIcon = wrap(EyeOff);
+export const LockIcon = wrap(Lock);
+export const MinusIcon = wrap(Minus);
+export const StrikethroughIcon = wrap(Strikethrough);
+export const KanbanIcon = wrap(Kanban);
+export const CalendarDaysIcon = wrap(CalendarDays);
+export const GripIcon = wrap(GripVertical);
+export const HashIcon = wrap(Hash);

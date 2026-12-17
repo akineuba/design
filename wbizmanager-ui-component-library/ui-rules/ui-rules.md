@@ -8,7 +8,7 @@ apply. Each component's Docs page has a shorter Instruction Note with its own ru
 
 ## 1. Page frame
 1. **Every screen is `AppShell`:** NavMenu on the left, a 52px TopBar, and the page in `Page` (20px × 24px padding, 12px between sections).
-2. **One menu for the platform**, three levels at most (module › page › sub-page). New screens join an existing module. Active module = blue; active page = grey.
+2. **One menu for the platform**, three levels at most (module › page › sub-page). It is defined once in `src/navigation/menu.tsx` and rendered by `AppNavMenu`; new screens are added there, inside an existing module. Active module = blue; active page = grey. Find in menu (`/`) searches every page.
 3. **TopBar** holds the breadcrumb, search, Tour, theme, notifications and the user. The logo lives in the NavMenu. Page actions never go in the top bar.
 
 ## 2. Page types
@@ -64,22 +64,29 @@ Pick the type first; it decides the header, the summary pattern and the layout.
 33. **Records are viewed, created and edited in a right-hand `SidePanel`** over the list; view and edit share the panel. After saving: close, refresh, highlight the row.
 34. **Small values are quick-added in a centred `Modal`** (e.g. "Add new customer" from a Select). One layer at a time, plus quick-add.
 35. **Destructive actions are confirmed** in a Modal that names the action and record and says whether it can be undone.
-36. **Records move forward only through the current step's action** (Submit, Approve, Pay), shown with a `ProgressTimeline`. Completed steps record who and when; rejecting sends the record back with the reason.
+36. **Side panel sizes:** `sm` 400px for short flat forms, `md` 460px for most records, `lg` 600px for two-column forms and line items. Long forms are split into `Accordion` sections, with the first open. A panel opened from a panel replaces it and shows a back arrow.
+37. **Popups (`Popover`) are for settings and pickers**: Filters, Columns, date pickers, report options. They have Cancel (red) and Apply, changes are a draft until Apply, and only one is open at a time. Lists of actions use `ActionMenu`.
+38. **Confirmations use `ConfirmDialog`**: verb + noun on the confirm button ("Delete customer"), never "Yes". Reject and Void ask for a reason.
+39. **`Toast` confirms what just happened**, bottom right, with one action at most (View, Undo). Problems that need fixing stay on the page.
+40. **Records move forward only through the current step's action** (Submit, Approve, Pay), shown with a `ProgressTimeline`. Completed steps record who and when; rejecting sends the record back with the reason.
 
 ## 9. Forms
-37. **Labels sit above fields**, sentence case, no trailing colon; required fields have a red asterisk.
-38. **Controls are 32px** (28px in card headers and toolbars).
-39. **Record dropdowns are searchable and end with "Add new …"**, which quick-adds without leaving the form.
-40. **Validate on blur and on save;** errors say how to fix the problem. Settings that apply immediately use a Switch; choices saved with a form use a Checkbox.
+41. **Labels sit above fields**, sentence case, no trailing colon; required fields have a red asterisk.
+42. **Controls are 32px** (28px in card headers and toolbars).
+43. **Record dropdowns are searchable and end with "Add new …"**, which quick-adds without leaving the form.
+44. **Validate on blur and on save;** errors say how to fix the problem. Settings that apply immediately use a Switch; choices saved with a form use a Checkbox.
+45. **Use the most specific field:** MoneyInput for money, NumberInput (with a unit) for counts and %, DatePicker / DateRangePicker for dates, PhoneInput, PasswordInput, MultiSelect for several values, RichTextField only for customer-facing text, and LineItems for document lines. See Forms › Input types.
+46. **Dates read "12 Oct 2024"** and ranges "1 – 31 Oct 2024"; weeks start on Monday. Money shows ₦ with thousands separators, right-aligned.
 
 ## 10. Type and density
-41. **Inter.** Page title 22px / 650 / tight tracking; card title 13.5px semibold; body 13px; captions 11.5px; table 12.5px.
-42. **Cards:** white, 1px border, 12px radius, ~14px padding. **Gaps:** 12px everywhere.
-43. **Numbers are shortened in cards** (₦15.2M) and exact in tables and documents (₦1,250,000).
+47. **Inter.** Page title 22px / 650 / tight tracking; card title 13.5px semibold; body 13px; captions 11.5px; table 12.5px.
+48. **Every piece of text is a named text style** (Foundations › Typography, `Text` / `Heading`): page-title, panel-title, section-title, card-title, body, table, label, caption, overline, figure. Never set sizes by hand. One page-title per page.
+49. **Cards:** white, 1px border, 12px radius, ~14px padding. **Gaps:** 12px everywhere.
+50. **Numbers are shortened in cards** (₦15.2M) and exact in tables and documents (₦1,250,000).
 
 ## 11. Motion
-44. **To be agreed.** Each page will have smooth interaction animations; the rules will be added here once discussed. Until then components use only short transitions (hover colour, menu pop-in, panel slide-in) and respect reduced-motion settings.
+51. **To be agreed.** Each page will have smooth interaction animations; the rules will be added here once discussed. Until then components use only short transitions (hover colour, menu pop-in, panel slide-in) and respect reduced-motion settings.
 
 ## 12. Building
-45. **Use the library's components and tokens only**: no raw hex values or pixel sizes. Icons come from `src/icons` (Lucide) only.
-46. **Reuse before building.** If a screen needs something new, build it generically (named for what it is, not the feature) and add it here with an Instruction Note.
+52. **Use the library's components and tokens only**: no raw hex values or pixel sizes. Icons come from `src/icons` (Lucide) only.
+53. **Reuse before building.** If a screen needs something new, build it generically (named for what it is, not the feature) and add it here with an Instruction Note.

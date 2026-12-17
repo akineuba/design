@@ -125,6 +125,9 @@
   --spacing-page: var(--wbiz-size-page);
   --spacing-list: var(--wbiz-size-list);
   --spacing-col-sm: var(--wbiz-size-col-sm);
+  --spacing-side-panel-sm: var(--wbiz-size-side-panel-sm);
+  --spacing-toast: var(--wbiz-size-toast);
+  --spacing-calendar: var(--wbiz-size-calendar);
   --spacing-px: 1px;
 
   --text-*: initial;

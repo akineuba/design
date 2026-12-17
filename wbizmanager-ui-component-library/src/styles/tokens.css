@@ -153,6 +153,9 @@
   --wbiz-size-page: 1440px;
   --wbiz-size-list: 240px;
   --wbiz-size-col-sm: 112px;
+  --wbiz-size-side-panel-sm: 400px;
+  --wbiz-size-toast: 360px;
+  --wbiz-size-calendar: 248px;
   --wbiz-radius-none: 0px;
   --wbiz-radius-sm: 4px;
   --wbiz-radius-md: 6px;

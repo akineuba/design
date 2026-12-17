@@ -29,7 +29,7 @@ type Story = StoryObj;
 function AccountsOverview() {
   const [period, setPeriod] = useState('6m');
   return (
-    <Screen module="accounts" section="accounts" page="overview" crumbs={[{ label: 'Accounts' }, { label: 'Overview' }]}>
+    <Screen page="accounting/overview" crumbs={[{ label: 'Accounts' }, { label: 'Overview' }]}>
       <Page>
         <PageHeader title="Accounts" description="Financial position at 24 October 2024" actions={<><Button variant="secondary" leadingIcon={<BookIcon />}>New journal</Button><Button leadingIcon={<PlusIcon />}>Record expense</Button></>} />
         <Grid cols="4">
@@ -107,7 +107,7 @@ function LineBox({ l, refId, muted }: { l: Line; refId?: string; muted?: boolean
 function BankReconciliation() {
   const [tab, setTab] = useState('match');
   return (
-    <Screen module="accounts" section="accounts" page="bank reconciliation" crumbs={[{ label: 'Accounts' }, { label: 'Bank reconciliation' }]}>
+    <Screen page="accounting/bank-reconciliation" crumbs={[{ label: 'Accounts' }, { label: 'Bank reconciliation' }]}>
       <Page>
         <PageHeader title="Bank reconciliation" description="GTBank ••4821 · statement to 22 Oct 2024" actions={<><Button variant="secondary" leadingIcon={<RefreshIcon />}>Sync bank</Button><Button>Finish reconciliation</Button></>} />
         <TableCard

@@ -1,6 +1,6 @@
 import { useEffect, useId, useRef, type ReactNode } from 'react';
 import { cx } from '../../utils/cx';
-import { CloseIcon } from '../../icons';
+import { ArrowLeftIcon, CloseIcon } from '../../icons';
 
 export interface SidePanelProps {
   open: boolean;
@@ -15,8 +15,15 @@ export interface SidePanelProps {
   children: ReactNode;
   /** Sticky footer, right-aligned: Cancel (red) then the primary action. */
   footer?: ReactNode;
-  /** md 460px (most records). lg 600px (two-column forms, line items). */
-  size?: 'md' | 'lg';
+  /** Left side of the footer: "Save as draft", a total, or Delete in view mode. */
+  footerStart?: ReactNode;
+  /** Back arrow before the title, for a panel opened from another panel (a line item, an approver). */
+  onBack?: () => void;
+  /**
+   * sm 400px: short flat forms (Tax, Department). md 460px: most records, view and edit.
+   * lg 600px: two-column forms, line items, records with tables.
+   */
+  size?: 'sm' | 'md' | 'lg';
   /** inline: rendered in the page flow, for docs and screenshots. */
   inline?: boolean;
   className?: string;
@@ -26,7 +33,7 @@ export interface SidePanelProps {
  * Right-hand panel for viewing, creating and editing one record without leaving the list. Full
  * height, slides in from the right over a dimmed page.
  */
-export function SidePanel({ open, onClose, title, status, meta, headerActions, children, footer, size = 'md', inline, className }: SidePanelProps) {
+export function SidePanel({ open, onClose, title, status, meta, headerActions, children, footer, footerStart, onBack, size = 'md', inline, className }: SidePanelProps) {
   const id = useId();
   const ref = useRef<HTMLElement>(null);
   useEffect(() => {
@@ -47,13 +54,18 @@ export function SidePanel({ open, onClose, title, status, meta, headerActions, c
       tabIndex={-1}
       className={cx(
         'flex h-full w-full flex-col bg-surface outline-hidden',
-        size === 'md' ? 'max-w-side-panel' : 'max-w-side-panel-lg',
+        { sm: 'max-w-side-panel-sm', md: 'max-w-side-panel', lg: 'max-w-side-panel-lg' }[size],
         inline ? 'rounded-xl border border-line' : 'animate-slide-in-right border-l border-line shadow-lg',
         className,
       )}
     >
       <header className="flex items-start justify-between gap-3 border-b border-line px-5 py-4">
-        <div className="min-w-0">
+        {onBack && (
+          <button type="button" onClick={onBack} aria-label="Back" className="-ml-1.5 flex size-control-sm shrink-0 items-center justify-center rounded-md text-fg-muted hover:bg-surface-panel hover:text-fg">
+            <span className="size-icon"><ArrowLeftIcon /></span>
+          </button>
+        )}
+        <div className="min-w-0 flex-1">
           {status && <div className="mb-1.5">{status}</div>}
           <h2 id={id} className="truncate text-lg font-semibold text-fg">{title}</h2>
           {meta && <p className="mt-0.5 text-sm text-fg-muted">{meta}</p>}
@@ -66,7 +78,12 @@ export function SidePanel({ open, onClose, title, status, meta, headerActions, c
         </div>
       </header>
       <div className="flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto px-5 py-4">{children}</div>
-      {footer && <footer className="flex justify-end gap-2 border-t border-line px-5 py-3">{footer}</footer>}
+      {(footer || footerStart) && (
+        <footer className="flex items-center justify-between gap-2 border-t border-line px-5 py-3">
+          <div className="flex items-center gap-2">{footerStart}</div>
+          <div className="flex items-center gap-2">{footer}</div>
+        </footer>
+      )}
     </aside>
   );
   if (inline) return panel;

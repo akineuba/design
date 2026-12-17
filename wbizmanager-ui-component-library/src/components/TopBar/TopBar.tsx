@@ -1,14 +1,12 @@
 import { useCallback, useRef, useState, type ReactNode } from 'react';
 import { cx } from '../../utils/cx';
 import { useDismiss } from '../../utils/useDismiss';
-import { BellIcon, ChevronDownIcon, ChevronRightIcon, CompassIcon, MoonIcon, SunIcon } from '../../icons';
+import { BellIcon, ChevronDownIcon, CompassIcon, MoonIcon, SunIcon } from '../../icons';
 import { Avatar } from '../Avatar/Avatar';
 import { SearchInput } from '../SearchInput/SearchInput';
+import { Breadcrumb, type Crumb } from '../Breadcrumb/Breadcrumb';
 
-export interface Crumb {
-  label: string;
-  href?: string;
-}
+export type { Crumb } from '../Breadcrumb/Breadcrumb';
 
 export interface TopBarProps {
   /** Module › page › record. The last crumb is the current page. */
@@ -39,23 +37,7 @@ export function TopBar({ breadcrumb, user, hasUnread, theme = 'light', onThemeTo
   useDismiss(open === 'user', userRef, close);
   return (
     <header className={cx('flex h-topbar shrink-0 items-center gap-3 border-b border-line bg-surface px-6', className)}>
-      <nav aria-label="Breadcrumb" className="min-w-0 flex-1">
-        <ol className="flex items-center gap-1.5 text-base">
-          {breadcrumb.map((c, i) => {
-            const last = i === breadcrumb.length - 1;
-            return (
-              <li key={i} className="flex min-w-0 items-center gap-1.5">
-                {i > 0 && <span className="size-icon-sm shrink-0 text-fg-faint" aria-hidden><ChevronRightIcon /></span>}
-                {last ? (
-                  <span aria-current="page" className="truncate font-medium text-fg">{c.label}</span>
-                ) : (
-                  <a href={c.href ?? '#'} className="truncate text-fg-muted hover:text-fg">{c.label}</a>
-                )}
-              </li>
-            );
-          })}
-        </ol>
-      </nav>
+      <Breadcrumb items={breadcrumb} className="flex-1" />
       <SearchInput variant="bar" placeholder={searchPlaceholder} shortcut="⌘K" />
       <button type="button" onClick={onTour} className="inline-flex h-control-sm items-center gap-1.5 rounded-lg px-2.5 text-base font-medium text-fg-secondary hover:bg-surface-panel hover:text-fg">
         <span className="size-icon-sm"><CompassIcon /></span>

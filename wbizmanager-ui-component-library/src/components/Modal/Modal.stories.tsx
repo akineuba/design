@@ -5,7 +5,7 @@ import { Button } from '../Button/Button';
 import { Input } from '../Input/Input';
 import { TrashIcon, TickCircleIcon } from '../../icons';
 
-const meta = { title: 'Components/Overlays/Modal', component: Modal, parameters: { layout: 'fullscreen' }, args: { open: true, onClose: () => {}, title: 'Add customer' } } satisfies Meta<typeof Modal>;
+const meta = { title: 'Components/Overlays/Modal', component: Modal, parameters: { layout: 'fullscreen', docs: { story: { inline: false, height: '460px' } } }, args: { open: true, onClose: () => {}, title: 'Add customer' } } satisfies Meta<typeof Modal>;
 export default meta;
 type Story = StoryObj<typeof meta>;
 

@@ -1,6 +1,7 @@
 import { useState, type ReactNode } from 'react';
 import { AppShell } from '../components/AppShell/AppShell';
-import { NavMenu, type NavModule, type NavSection } from '../components/NavMenu/NavMenu';
+import { AppNavMenu } from '../components/NavMenu/AppNavMenu';
+import { appMenu, appFooterMenu } from '../navigation/menu';
 import { TopBar, type Crumb } from '../components/TopBar/TopBar';
 import { UserMenu } from '../components/UserMenu/UserMenu';
 import { NotificationsPanel, type NotificationItem } from '../components/NotificationsPanel/NotificationsPanel';
@@ -8,35 +9,9 @@ import { Avatar } from '../components/Avatar/Avatar';
 import { IconBadge } from '../components/IconBadge/IconBadge';
 import { Button } from '../components/Button/Button';
 import {
-  BagIcon, BookIcon, BoxIcon, BoxesIcon, BuildingIcon, CalculatorIcon, CartIcon, ClipboardCheckIcon, FileChartIcon, HelpIcon, HomeIcon,
-  ProfileIcon, SettingIcon, UserIcon, WalletIcon,
+  BookIcon, HelpIcon, SettingIcon, UserIcon, WalletIcon,
 } from '../icons';
 import { useTheme, setTheme } from '../../.storybook/theme';
-
-export const MODULES: NavModule[] = [
-  { id: 'home', label: 'Home', icon: <HomeIcon /> },
-  { id: 'approvals', label: 'Approvals', icon: <ClipboardCheckIcon /> },
-  { id: 'accounts', label: 'Accounts', icon: <CalculatorIcon /> },
-  { id: 'sales', label: 'Sales', icon: <CartIcon /> },
-  { id: 'purchases', label: 'Purchases', icon: <BagIcon /> },
-  { id: 'reports', label: 'Reports', icon: <FileChartIcon /> },
-  { id: 'inventory', label: 'Inventory', icon: <BoxIcon /> },
-  { id: 'projects', label: 'Projects', icon: <BoxesIcon /> },
-  { id: 'commercial', label: 'Commercial', icon: <BuildingIcon /> },
-  { id: 'hr', label: 'HR', icon: <ProfileIcon /> },
-];
-
-export const FOOTER_MODULES: NavModule[] = [
-  { id: 'settings', label: 'Settings', icon: <SettingIcon /> },
-  { id: 'help', label: 'Help', icon: <HelpIcon /> },
-];
-
-export const SECTIONS: Record<string, NavSection> = {
-  hr: { title: 'Human Resources', pages: ['Overview', 'Employees', 'Attendance', 'Timesheets', 'Leave', 'Payroll', 'Performance', 'Recruitment', 'Training'].map((l) => ({ id: l.toLowerCase(), label: l, hasChildren: l === 'Payroll' || l === 'Recruitment' })) },
-  payroll: { back: 'Human Resources', title: 'Payroll', pages: ['Dashboard', 'Pay runs', 'Payslips', 'Salary structures', 'Deductions', 'Payroll settings'].map((l) => ({ id: l.toLowerCase(), label: l })) },
-  sales: { title: 'Sales', pages: ['Overview', 'Customers', 'Quotes', 'Sales orders', 'Invoices', 'Receive payment', 'Credit notes', 'Sales reports'].map((l) => ({ id: l.toLowerCase(), label: l })) },
-  accounts: { title: 'Accounts', pages: ['Overview', 'Chart of accounts', 'Journals', 'Bank accounts', 'Bank reconciliation', 'Fixed assets', 'Budgets', 'Tax'].map((l) => ({ id: l.toLowerCase(), label: l })) },
-};
 
 const notifications: NotificationItem[] = [
   { id: '1', leading: <Avatar name="Tobi Adeyemi" size="md" />, text: <><b>Tobi Adeyemi</b> requested <b>3 days annual leave</b> (21–23 Oct)</>, time: '5m ago', module: 'Leave', unread: true, actions: <><Button size="sm" variant="secondary">Decline</Button><Button size="sm">Approve</Button></> },
@@ -57,8 +32,7 @@ export const userMenu = (
 export const notificationsPanel = <NotificationsPanel items={notifications} onViewAll={() => {}} />;
 
 export interface ScreenProps {
-  module: string;
-  section: keyof typeof SECTIONS;
+  /** Menu id of the page ("sales/invoices"); opens its module and parent in the menu. */
   page: string;
   crumbs: Crumb[];
   search?: string;
@@ -66,21 +40,13 @@ export interface ScreenProps {
 }
 
 /** Wraps a sample screen in the real shell. ?collapsed in the story args collapses the menu. */
-export function Screen({ module, section, page, crumbs, search, children, collapsed: start = false }: ScreenProps & { collapsed?: boolean }) {
+export function Screen({ page, crumbs, search, children, collapsed: start = false }: ScreenProps & { collapsed?: boolean }) {
   const [collapsed, setCollapsed] = useState(start);
   const theme = useTheme();
   return (
     <AppShell
       nav={
-        <NavMenu
-          modules={MODULES}
-          footerModules={FOOTER_MODULES}
-          activeModule={module}
-          section={SECTIONS[section]}
-          activePage={page}
-          collapsed={collapsed}
-          onCollapsedChange={setCollapsed}
-        />
+        <AppNavMenu menu={appMenu} footerMenu={appFooterMenu} page={page} collapsed={collapsed} onCollapsedChange={setCollapsed} />
       }
       topBar={
         <TopBar

@@ -41,7 +41,7 @@ const month: Day[] = Array.from({ length: 23 }, (_, i) => ({ label: String(i + 1
 function EmployeeProfile() {
   const [tab, setTab] = useState('overview');
   return (
-    <Screen module="hr" section="hr" page="employees" crumbs={[{ label: 'HR' }, { label: 'Employees', href: '#' }, { label: 'Tobi Adeyemi' }]}>
+    <Screen page="human-resources/employee-records" crumbs={[{ label: 'HR' }, { label: 'Employees', href: '#' }, { label: 'Tobi Adeyemi' }]}>
       <Page>
         <DetailHeader
           back={{ label: 'Employees' }}
@@ -117,7 +117,7 @@ function Attendance() {
     { key: 'status', header: 'Status', render: (r) => <StatusPill kind={r.status[0]}>{r.status[1]}</StatusPill> },
   ];
   return (
-    <Screen module="hr" section="hr" page="attendance" crumbs={[{ label: 'HR' }, { label: 'Attendance' }]}>
+    <Screen page="human-resources/attendance-management" crumbs={[{ label: 'HR' }, { label: 'Attendance' }]}>
       <Page>
         <PageHeader title="Attendance" description="Thursday, 24 October 2024" actions={<><Button variant="secondary" leadingIcon={<CalendarIcon />}>24 Oct 2024</Button><Button variant="secondary" leadingIcon={<DownloadIcon />}>Export</Button></>} />
         <Grid cols="4">
@@ -177,7 +177,7 @@ function Timesheets() {
     { key: 'status', header: 'Status', render: (r) => <StatusPill kind={r.status[0]}>{r.status[1]}</StatusPill> },
   ];
   return (
-    <Screen module="hr" section="hr" page="timesheets" crumbs={[{ label: 'HR' }, { label: 'Timesheets' }]}>
+    <Screen page="human-resources/timesheets" crumbs={[{ label: 'HR' }, { label: 'Timesheets' }]}>
       <Page>
         <PageHeader
           title="Timesheets"
@@ -201,7 +201,7 @@ function Timesheets() {
 function HROverview() {
   const [period, setPeriod] = useState('q');
   return (
-    <Screen module="hr" section="hr" page="overview" crumbs={[{ label: 'HR' }, { label: 'Overview' }]}>
+    <Screen page="human-resources/overview" crumbs={[{ label: 'HR' }, { label: 'Overview' }]}>
       <Page>
         <PageHeader title="Human Resources" description="Good morning, Ada. Here's your team today." />
         <Grid cols="4">

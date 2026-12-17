@@ -39,7 +39,7 @@ const months = ['May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct'];
 function PayrollDashboard({ collapsed = false }: { collapsed?: boolean }) {
   const [period, setPeriod] = useState('6m');
   return (
-    <Screen module="hr" section="payroll" page="dashboard" collapsed={collapsed} crumbs={[{ label: 'HR' }, { label: 'Payroll' }, { label: 'Dashboard' }]}>
+    <Screen page="human-resources/payroll-management/dashboard" collapsed={collapsed} crumbs={[{ label: 'HR' }, { label: 'Payroll' }, { label: 'Dashboard' }]}>
       <Page>
         <PageHeader
           title="Payroll"
@@ -141,7 +141,7 @@ function PayRuns({ panel = true }: { panel?: boolean }) {
   ];
   const sel = runs.filter((r) => selected.includes(r.id));
   return (
-    <Screen module="hr" section="payroll" page="pay runs" crumbs={[{ label: 'HR' }, { label: 'Payroll' }, { label: 'Pay runs' }]}>
+    <Screen page="human-resources/payroll-management/payroll-runs" crumbs={[{ label: 'HR' }, { label: 'Payroll' }, { label: 'Pay runs' }]}>
       <Page>
         <PageHeader title="Pay runs" description="Prepare, approve and pay salaries" actions={<Button leadingIcon={<PlusIcon />}>New pay run</Button>} />
         <TableCard

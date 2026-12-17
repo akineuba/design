@@ -34,7 +34,7 @@ type Story = StoryObj;
 function SalesOverview() {
   const [period, setPeriod] = useState('ytd');
   return (
-    <Screen module="sales" section="sales" page="overview" crumbs={[{ label: 'Sales' }, { label: 'Overview' }]}>
+    <Screen page="sales/overview" crumbs={[{ label: 'Sales' }, { label: 'Overview' }]}>
       <Page>
         <PageHeader
           title="Sales"
@@ -118,7 +118,7 @@ function Invoices() {
     { key: 'status', header: 'Status', render: (r) => <StatusPill kind={r.status[0]}>{r.status[1]}</StatusPill> },
   ];
   return (
-    <Screen module="sales" section="sales" page="invoices" crumbs={[{ label: 'Sales' }, { label: 'Invoices' }]} search="Search invoices">
+    <Screen page="sales/invoices" crumbs={[{ label: 'Sales' }, { label: 'Invoices' }]} search="Search invoices">
       <Page>
         <PageHeader title="Invoices" description="Bill customers and track what you're owed" actions={<><Button variant="secondary" leadingIcon={<DownloadIcon />}>Import</Button><Button leadingIcon={<PlusIcon />}>New invoice</Button></>} />
         <TableCard
@@ -152,7 +152,7 @@ const lines = [
 
 function InvoiceDetail() {
   return (
-    <Screen module="sales" section="sales" page="invoices" crumbs={[{ label: 'Sales' }, { label: 'Invoices', href: '#' }, { label: 'INV-0402' }]}>
+    <Screen page="sales/invoices" crumbs={[{ label: 'Sales' }, { label: 'Invoices', href: '#' }, { label: 'INV-0402' }]}>
       <Page>
         <DetailHeader
           back={{ label: 'Invoices' }}

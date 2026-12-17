@@ -8,4 +8,4 @@ const meta = { title: 'Components/Shell/AppShell', component: AppShell, paramete
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const Default: Story = { render: () => <Screen module="sales" section="sales" page="invoices" crumbs={[{ label: 'Sales' }, { label: 'Invoices' }]}><Page><PageHeader title="Invoices" description="Page content goes in a Page." /></Page></Screen> };
+export const Default: Story = { render: () => <Screen page="sales/invoices" crumbs={[{ label: 'Sales' }, { label: 'Invoices' }]}><Page><PageHeader title="Invoices" description="Page content goes in a Page." /></Page></Screen> };
