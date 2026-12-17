@@ -34,6 +34,7 @@ export * from './components/Legend/Legend';
 export * from './components/LineItems/LineItems';
 export * from './components/ListItem/ListItem';
 export * from './components/Logo/Logo';
+export * from './components/Meter/Meter';
 export * from './components/Modal/Modal';
 export * from './components/MoneyInput/MoneyInput';
 export * from './components/MultiSelect/MultiSelect';

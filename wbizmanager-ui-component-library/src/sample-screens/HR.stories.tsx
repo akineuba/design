@@ -28,8 +28,12 @@ import { ActionMenu } from '../components/ActionMenu/ActionMenu';
 import { Pagination } from '../components/Pagination/Pagination';
 import { Callout } from '../components/Callout/Callout';
 import { SummaryStrip } from '../components/SummaryStrip/SummaryStrip';
+import { Heading } from '../components/Typography/Typography';
+import { Meter } from '../components/Meter/Meter';
+import { IconBadge } from '../components/IconBadge/IconBadge';
+import { FilterPopover } from '../components/FilterPopover/FilterPopover';
 import type { Tone } from '../utils/tones';
-import { ActivityIcon, ClockIcon, DownloadIcon, EditIcon, EyeIcon, MailIcon, PhoneIcon, PlaneIcon, TickCircleIcon, UserCheckIcon, UsersIcon, WarningIcon, CalendarIcon, AwardIcon, ChevronLeftIcon, ChevronRightIcon, TrashIcon } from '../icons';
+import { ActivityIcon, ClockIcon, DownloadIcon, EditIcon, EyeIcon, MailIcon, PhoneIcon, PlaneIcon, TickCircleIcon, UserCheckIcon, UsersIcon, WarningIcon, CalendarIcon, AwardIcon, ChevronLeftIcon, ChevronRightIcon, TrashIcon, BoxIcon, BriefcaseIcon, CalculatorIcon, TrendUpIcon } from '../icons';
 
 const meta: Meta = { title: 'Sample Screens/HR', parameters: { layout: 'fullscreen' } };
 export default meta;
@@ -198,6 +202,37 @@ function Timesheets() {
   );
 }
 
+type TeamRow = { id: string; name: string; icon: JSX.Element; tone: Tone; headcount: number; attendance: number; leave: number; overtime: string; payroll: [StatusKind, string] };
+const teamRows: TeamRow[] = [
+  { id: 'ops', name: 'Operations', icon: <BoxIcon />, tone: 'sky', headcount: 214, attendance: 96, leave: 7, overtime: '612 h', payroll: ['success', 'Approved'] },
+  { id: 'proj', name: 'Projects', icon: <BriefcaseIcon />, tone: 'violet', headcount: 52, attendance: 78, leave: 4, overtime: '318 h', payroll: ['warning', 'In review'] },
+  { id: 'fin', name: 'Finance', icon: <CalculatorIcon />, tone: 'green', headcount: 26, attendance: 98, leave: 1, overtime: '40 h', payroll: ['success', 'Approved'] },
+  { id: 'sales', name: 'Sales', icon: <TrendUpIcon />, tone: 'amber', headcount: 64, attendance: 91, leave: 3, overtime: '122 h', payroll: ['neutral', 'Draft'] },
+];
+const teamCols: Column<TeamRow>[] = [
+  { key: 'name', header: 'Team', primary: true, render: (r) => <span className="flex items-center gap-2.5"><IconBadge icon={r.icon} tone={r.tone} /><span className="font-medium text-fg">{r.name}</span></span> },
+  { key: 'headcount', header: 'Headcount', align: 'right' },
+  { key: 'attendance', header: 'Attendance', align: 'center', render: (r) => <Meter value={r.attendance} aria-label={`${r.name} attendance`} /> },
+  { key: 'leave', header: 'On leave', align: 'right' },
+  { key: 'overtime', header: 'Overtime', align: 'right' },
+  { key: 'payroll', header: 'Payroll', render: (r) => <StatusPill kind={r.payroll[0]}>{r.payroll[1]}</StatusPill> },
+];
+
+function TeamsAtAGlance() {
+  const [month, setMonth] = useState('oct');
+  return (
+    <Stack>
+      <Heading level={3}>Teams at a glance</Heading>
+      <TableCard
+      toolbar={<TableToolbar start={<><SearchInput placeholder="Search teams" /><FilterPopover><Select label="Location" value="all" onChange={() => {}} options={[{ value: 'all', label: 'All locations' }, { value: 'lag', label: 'Lagos HQ' }]} /></FilterPopover></>} end={<><Select size="sm" value={month} onChange={setMonth} options={[{ value: 'oct', label: 'October 2024' }, { value: 'sep', label: 'September 2024' }]} /><Button size="sm" variant="secondary" leadingIcon={<DownloadIcon />}>Export</Button></>} />}
+      footer={<Pagination page={1} pageSize={4} total={12} noun="teams" />}
+    >
+      <Table columns={teamCols} rows={teamRows} rowKey={(r) => r.id} selectable rowActions={() => <Button size="sm" variant="tertiary">View</Button>} />
+      </TableCard>
+    </Stack>
+  );
+}
+
 function HROverview() {
   const [period, setPeriod] = useState('q');
   return (
@@ -238,6 +273,7 @@ function HROverview() {
             <ActivityTimeline events={[{ icon: <PhoneIcon />, tone: 'sky', title: 'Interview booked: UI designer', meta: 'Tomorrow, 10:00', time: '1h ago' }, { icon: <UsersIcon />, tone: 'violet', title: '3 new starters added', meta: 'Engineering', time: 'Yesterday' }]} />
           </Card>
         </Grid>
+        <TeamsAtAGlance />
       </Page>
     </Screen>
   );

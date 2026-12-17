@@ -33,7 +33,7 @@ Pick the type first; it decides the header, the summary pattern and the layout.
 10. **Use the presets:** `4` / `3` for stat rows, `2` for equal pairs, `2-1` for a wide chart plus a summary, `main-side` (1.6fr / 1fr) for detail pages.
 11. **When one column needs two cards, use `Stack`** so the column matches its neighbour's height.
 12. **Merge small related cards** rather than stacking short ones (one Details card with a two-column DescriptionList, not Personal + Employment cards).
-13. **Keep inline visuals compact** (attendance day strip 22px, progress bars 6px) so content, not padding, sets the row height.
+13. **Keep inline visuals compact** (attendance day strip 22px, progress bars 6px) so content, not padding, sets the row height. **Percentages in table rows use a `Meter`:** the half-circle gauge when the rate itself is the point (attendance, utilisation; one gauge column per table at most), the bar for progress towards a total or limit (budget used, onboarding done). Same props, so a column swaps by `variant` alone; colour comes from thresholds (blue fine, soft amber warning, soft rose critical). Labelled progress in cards stays a `ProgressBar`.
 14. **Tables size to their rows**; a TableCard never stretches to fill the page and takes the full width.
 
 ## 5. Colour
