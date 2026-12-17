@@ -5,6 +5,8 @@ const config: StorybookConfig = {
   addons: ['@storybook/addon-essentials', '@storybook/addon-a11y', '@storybook/addon-designs'],
   framework: { name: '@storybook/react-vite', options: {} },
   docs: { defaultName: 'Docs' },
+  // Serves the logo for the sidebar brand (manager.ts).
+  staticDirs: [{ from: '../src/assets', to: '/brand' }],
   core: { disableTelemetry: true },
 };
 

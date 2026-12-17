@@ -1,10 +1,8 @@
 import { Meta } from '@storybook/blocks';
-import logo from './assets/wbizmanager-logo.png';
 
 <Meta title="Introduction" />
 
-<div className="sb-unstyled font-sans">
-  <img src={logo} alt="wBizManager" className="mb-4 h-10 w-auto" />
+<div className="sb-unstyled font-sans" style={{ marginBottom: 56 }}>
   <h1 className="text-2xl font-heading tracking-tight text-fg">wBiz UI component library</h1>
   <p className="mt-2 max-w-2xl text-md text-fg-secondary">
     Components, tokens and usage rules for redesigning existing wBizManager pages and building new ones from FRDs.
@@ -22,9 +20,3 @@ import logo from './assets/wbizmanager-logo.png';
 - **Sample Screens**: full pages built only from the library (Payroll, Sales, HR, Accounts). Start new screens from the closest one.
 
 Use the **Theme** toolbar menu (or the toggle on component pages) to switch between light and dark.
-
-## What changed from the previous library
-
-- **New:** NavMenu with collapse, DetailHeader, PageTabs, Grid / Stack, StatCard, SummaryStrip, HighlightCard, TableCard with toolbar, FilterChip, BulkBar and Pagination, Tag, IconBadge, ProgressBar, BreakdownBar, Legend, BarChart, LineChart, DayStrip, ActivityTimeline, ProgressTimeline, DescriptionList, ListItem, DocumentTile, EmptyState, Callout.
-- **Carried over and restyled:** Button, Avatar (solid), StatusPill (pastel), Tabs (underline), Select, Input, Checkbox, RadioGroup, Switch, FileUpload, ActionMenu, Modal, SidePanel, TopBar, UserMenu, NotificationsPanel, Logo, Spinner.
-- **Dropped:** text SegmentedControl and ViewToggle (use a Select in cards, tabs in tables), FilterBar and FilterDropdown (FilterChip), SummaryCard (StatCard / SummaryStrip), StageProgress (ProgressTimeline), Alert (Callout), Accordion, RichTextField and ColumnCustomizer (to be redesigned when an FRD needs them).
