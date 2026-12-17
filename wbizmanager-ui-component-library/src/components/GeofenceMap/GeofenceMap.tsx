@@ -17,6 +17,8 @@ export interface GeofenceMapProps {
   person?: { name: string; time?: string };
   /** How far outside the fence, for the chip ("240 m away"). */
   distance?: string;
+  /** Finding the person's position: the pin pulses and the status chip reads "Locating…". */
+  locating?: boolean;
   className?: string;
 }
 
@@ -70,7 +72,7 @@ function Streets() {
  * person's pin and two chips (site, inside/outside). Use it on the check-in card. Accuracy and the
  * address go underneath in LocationAccuracy.
  */
-export function GeofenceMap({ site, status, person, distance, className }: GeofenceMapProps) {
+export function GeofenceMap({ site, status, person, distance, locating, className }: GeofenceMapProps) {
   const [zoom, setZoom] = useState(1);
   const pin = status === 'outside' ? { x: 78, y: 70 } : { x: 57, y: 47 };
   const s = statusChip[status];
@@ -81,12 +83,16 @@ export function GeofenceMap({ site, status, person, distance, className }: Geofe
         {status !== 'remote' && (
           <circle cx={460 * 0.57} cy={320 * 0.47} r="70" className="fill-[color-mix(in_srgb,var(--wbiz-color-brand)_7%,transparent)] stroke-brand" strokeWidth="1.5" strokeDasharray="5 5" />
         )}
-        <circle cx={460 * pin.x / 100} cy={320 * pin.y / 100} r="26" className="fill-[color-mix(in_srgb,var(--wbiz-color-brand)_16%,transparent)] stroke-[color-mix(in_srgb,var(--wbiz-color-brand)_35%,transparent)]" />
-        <circle cx={460 * pin.x / 100} cy={320 * pin.y / 100} r="7" className="fill-brand stroke-[var(--wbiz-color-surface)]" strokeWidth="3" />
+        {/* The pin glides to a new position when the location updates. */}
+        <g className="transition-transform duration-slow ease-in-out" style={{ transform: `translate(${460 * pin.x / 100}px, ${320 * pin.y / 100}px)` }}>
+          {locating && <circle r="26" className="animate-pulse-ring fill-[color-mix(in_srgb,var(--wbiz-color-brand)_22%,transparent)]" />}
+          <circle r="26" className={cx('fill-[color-mix(in_srgb,var(--wbiz-color-brand)_16%,transparent)] stroke-[color-mix(in_srgb,var(--wbiz-color-brand)_35%,transparent)] transition-opacity duration-base', locating && 'opacity-40')} />
+          <circle r="7" className="fill-brand stroke-[var(--wbiz-color-surface)]" strokeWidth="3" />
+        </g>
       </svg>
 
       {person && (
-        <span className={cx(chip, 'absolute -translate-x-1/2 -translate-y-[150%] gap-2 whitespace-nowrap pl-1 font-semibold')} style={{ left: `${pin.x}%`, top: `${pin.y}%` }}>
+        <span className={cx(chip, 'absolute -translate-x-1/2 -translate-y-[150%] gap-2 whitespace-nowrap pl-1 font-semibold transition-[left,top,opacity] duration-slow ease-in-out', locating && 'opacity-0')} style={{ left: `${pin.x}%`, top: `${pin.y}%` }}>
           <Avatar name={person.name} size="sm" color="blue" />
           {person.name.split(' ')[0]}{person.time && <span className="font-normal text-fg-muted">· {person.time}</span>}
         </span>
@@ -94,7 +100,9 @@ export function GeofenceMap({ site, status, person, distance, className }: Geofe
 
       <div className="pointer-events-none absolute inset-x-3 top-3 flex items-start justify-between gap-2">
         <span className={chip}><span className="size-icon text-brand">{status === 'remote' ? <HomeIcon /> : <MapPinIcon />}</span>{site}</span>
-        <span className={cx(chip, s.ink)}><span className={cx('size-dot rounded-full', s.dot)} />{s.label(distance)}</span>
+        {locating
+          ? <span key="locating" className={cx(chip, 'animate-fade-in text-fg-secondary')}><span className="size-dot animate-pulse rounded-full bg-brand" />Locating…</span>
+          : <span key={status} className={cx(chip, 'animate-fade-in', s.ink)}><span className={cx('size-dot rounded-full', s.dot)} />{s.label(distance)}</span>}
       </div>
 
       <div className="absolute bottom-3 right-3 flex flex-col overflow-hidden rounded-lg border border-line bg-surface shadow-md">
@@ -159,7 +167,7 @@ export function LocationAccuracy({ metres, meta, address, coords, className }: L
       <div>
         <div className="relative flex gap-1" aria-hidden>
           {['bg-brand', 'bg-[color-mix(in_srgb,var(--wbiz-color-brand)_55%,white)]', 'bg-amber-fill', 'bg-rose-fill'].map((c) => <span key={c} className={cx('h-1.5 flex-1 rounded-full', c)} />)}
-          <span className="absolute top-1/2 size-3.5 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-surface bg-fg shadow-xs" style={{ left: `${marker(metres)}%` }} />
+          <span className="absolute top-1/2 size-3.5 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-surface bg-fg shadow-xs transition-[left] duration-slow ease-out" style={{ left: `${marker(metres)}%` }} />
         </div>
         <div className="mt-1.5 flex justify-between text-2xs text-fg-faint tabular-nums"><span>≤25 m</span><span>≤50 m</span><span>≤100 m</span><span>100 m+</span></div>
       </div>

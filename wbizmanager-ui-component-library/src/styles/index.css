@@ -108,6 +108,21 @@
   animation: wbiz-flash 360ms var(--wbiz-ease-out) both;
 }
 
+/* Locating: a soft ring that grows out of the pin and fades, on repeat. */
+@keyframes wbiz-pulse-ring {
+  from { transform: scale(0.6); opacity: 0.7; }
+  to { transform: scale(1.9); opacity: 0; }
+}
+@utility animate-pulse-ring {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: wbiz-pulse-ring 1400ms var(--wbiz-ease-out) infinite;
+}
+/* A new item joining a list (a timeline event, a row of activity). */
+@utility animate-fade-up {
+  animation: wbiz-fade-up var(--wbiz-duration-enter) var(--wbiz-ease-out) both;
+}
+
 @utility animate-pop {
   transform-origin: top;
   animation: wbiz-pop var(--wbiz-duration-fast) var(--wbiz-ease-spring) both;
@@ -176,31 +191,31 @@
   [data-entrance] > :not(.wbiz-grid),
   [data-entrance] > .wbiz-grid > * {
     animation: wbiz-fade-up var(--wbiz-duration-enter) var(--wbiz-ease-out) both;
-    animation-delay: calc(var(--wbiz-row, 0) * 70ms + var(--wbiz-col, 0) * var(--wbiz-duration-stagger));
+    animation-delay: calc(var(--wbiz-offset, 0ms) + var(--wbiz-row, 0) * 70ms + var(--wbiz-col, 0) * var(--wbiz-duration-stagger));
   }
   /* Charts and meters start once their card has mostly arrived. */
   [data-entrance] .wbiz-grow-y {
     transform-box: fill-box;
     transform-origin: bottom;
     animation: wbiz-grow-y var(--wbiz-duration-slow) var(--wbiz-ease-out) both;
-    animation-delay: calc(var(--wbiz-row, 0) * 70ms + var(--wbiz-col, 0) * var(--wbiz-duration-stagger) + 180ms + var(--wbiz-i, 0) * 40ms);
+    animation-delay: calc(var(--wbiz-offset, 0ms) + var(--wbiz-row, 0) * 70ms + var(--wbiz-col, 0) * var(--wbiz-duration-stagger) + 180ms + var(--wbiz-i, 0) * 40ms);
   }
   [data-entrance] .wbiz-grow-x {
     transform-origin: left;
     animation: wbiz-grow-x var(--wbiz-duration-slow) var(--wbiz-ease-out) both;
-    animation-delay: calc(var(--wbiz-row, 0) * 70ms + var(--wbiz-col, 0) * var(--wbiz-duration-stagger) + 180ms + var(--wbiz-i, 0) * 40ms);
+    animation-delay: calc(var(--wbiz-offset, 0ms) + var(--wbiz-row, 0) * 70ms + var(--wbiz-col, 0) * var(--wbiz-duration-stagger) + 180ms + var(--wbiz-i, 0) * 40ms);
   }
   [data-entrance] .wbiz-reveal-x {
     animation: wbiz-reveal-x calc(var(--wbiz-duration-slow) * 1.5) var(--wbiz-ease-in-out) both;
-    animation-delay: calc(var(--wbiz-row, 0) * 70ms + var(--wbiz-col, 0) * var(--wbiz-duration-stagger) + 180ms);
+    animation-delay: calc(var(--wbiz-offset, 0ms) + var(--wbiz-row, 0) * 70ms + var(--wbiz-col, 0) * var(--wbiz-duration-stagger) + 180ms);
   }
   [data-entrance] .wbiz-sweep {
     animation: wbiz-sweep var(--wbiz-duration-slow) var(--wbiz-ease-out) both;
-    animation-delay: calc(var(--wbiz-row, 0) * 70ms + var(--wbiz-col, 0) * var(--wbiz-duration-stagger) + 180ms + var(--wbiz-i, 0) * 40ms);
+    animation-delay: calc(var(--wbiz-offset, 0ms) + var(--wbiz-row, 0) * 70ms + var(--wbiz-col, 0) * var(--wbiz-duration-stagger) + 180ms + var(--wbiz-i, 0) * 40ms);
   }
   [data-entrance] .wbiz-fade-late {
     animation: wbiz-fade-in var(--wbiz-duration-slow) var(--wbiz-ease-out) both;
-    animation-delay: calc(var(--wbiz-row, 0) * 70ms + var(--wbiz-col, 0) * var(--wbiz-duration-stagger) + 260ms + var(--wbiz-i, 0) * 30ms);
+    animation-delay: calc(var(--wbiz-offset, 0ms) + var(--wbiz-row, 0) * 70ms + var(--wbiz-col, 0) * var(--wbiz-duration-stagger) + 260ms + var(--wbiz-i, 0) * 30ms);
   }
 }
 

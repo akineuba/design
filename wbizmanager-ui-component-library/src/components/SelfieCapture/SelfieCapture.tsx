@@ -48,7 +48,9 @@ export function SelfieCapture({ src, onCapture, onRetake, takenAt, className }: 
           taken ? 'ring-2 ring-green-fill ring-offset-2 ring-offset-surface' : 'border-2 border-dashed border-line-strong bg-surface-panel text-fg-faint',
         )}
       >
-        {taken ? (src === 'demo' ? <DemoPortrait /> : <img src={src} alt="Your check-in selfie" className="size-full object-cover" />) : <span className="size-icon-lg"><CameraIcon /></span>}
+        {taken ? (
+          <span key={src} className="animate-scale-in size-full">{src === 'demo' ? <DemoPortrait /> : <img src={src} alt="Your check-in selfie" className="size-full object-cover" />}</span>
+        ) : <span className="size-icon-lg"><CameraIcon /></span>}
       </div>
       <div className="flex min-w-0 flex-col items-start gap-1">
         <p className="text-base font-medium text-fg">{taken ? 'Selfie taken' : 'Selfie'}</p>

@@ -25,7 +25,7 @@ export function BreakdownBar({ segments, legend = 'inline', className }: Breakdo
     <div className={cx('flex flex-col gap-2', className)}>
       <div className="flex h-2 gap-0.5 overflow-hidden rounded-full" role="img" aria-label="Breakdown">
         {segments.map((s, i) => (
-          <span key={i} style={{ width: `${(s.value / total) * 100}%`, background: chartVar(s.color), ['--wbiz-i' as string]: i }} className="wbiz-grow-x h-full first:rounded-l-full last:rounded-r-full" />
+          <span key={i} style={{ width: `${(s.value / total) * 100}%`, background: chartVar(s.color), ['--wbiz-i' as string]: i }} className="wbiz-grow-x h-full transition-[width] duration-slow ease-out first:rounded-l-full last:rounded-r-full" />
         ))}
       </div>
       {legend !== 'none' && (

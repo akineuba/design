@@ -12,3 +12,4 @@ On the check-in page, to answer one question first: **am I inside the site's geo
 - The street plan is drawn from tokens (light and dark). It is a picture, not an interactive map; zoom only scales it.
 - Coordinates are optional. Show the address; most people never need the numbers.
 - Accuracy: Good ≤ 50 m, Fair ≤ 100 m, Poor above. Poor readings get a **Refresh** in the card header, not extra text.
+- While a position is being found, pass `locating`: the pin pulses where it was last seen, the person chip hides and the status chip reads "Locating…". Show skeletons in place of LocationAccuracy until the reading lands, then the pin glides to its new spot.

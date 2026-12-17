@@ -14,11 +14,12 @@ export interface ActivityEvent {
 }
 
 /** Recent activity on a record or dashboard: tinted icon circles joined by a thin line. */
-export function ActivityTimeline({ events, className }: { events: ActivityEvent[]; className?: string }) {
+/** `animateNew`: events added after the first render fade up into place (live activity, e.g. today's check-ins). */
+export function ActivityTimeline({ events, animateNew, className }: { events: ActivityEvent[]; animateNew?: boolean; className?: string }) {
   return (
     <ol className={cx('flex flex-col', className)}>
       {events.map((e, i) => (
-        <li key={i} className="relative flex gap-2.5 pb-3 last:pb-0">
+        <li key={i} className={cx('relative flex gap-2.5 pb-3 last:pb-0', animateNew && 'animate-fade-up')}>
           {i < events.length - 1 && <span className="absolute left-3 top-6 bottom-0 w-px bg-line" aria-hidden />}
           <span className={cx('z-10 flex size-avatar-sm shrink-0 items-center justify-center rounded-full', toneBg[e.tone ?? 'brand'], toneInk[e.tone ?? 'brand'])} aria-hidden>
             <span className="size-icon-xs">{e.icon}</span>

@@ -6,3 +6,4 @@ Where a record is in its approval flow (replaces the old StageProgress): done = 
 
 ## Rules
 Records move forward only through the current step's action (Submit, Approve, Pay). Rejecting sends the record back and is shown on the step.
+- For live activity (today's check-ins and breaks), pass `animateNew` to ActivityTimeline so each new event fades up into place.
