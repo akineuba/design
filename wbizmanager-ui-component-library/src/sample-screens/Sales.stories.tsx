@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
-import { Screen } from './shell';
+import { Screen, onPhone } from './shell';
 import { Page, Grid, Stack } from '../components/Grid/Grid';
 import { PageHeader } from '../components/PageHeader/PageHeader';
 import { DetailHeader } from '../components/DetailHeader/DetailHeader';
@@ -164,7 +164,7 @@ function InvoiceDetail() {
         />
         <Grid cols="main-side">
           <Card padding="none">
-            <div className="mx-auto flex w-full max-w-paper flex-col gap-6 p-8">
+            <div className="mx-auto flex w-full max-w-paper flex-col gap-6 p-4 md:p-8">
               <div className="flex items-start justify-between">
                 <div>
                   <p className="text-2xl font-heading tracking-tight text-fg">Invoice</p>
@@ -223,3 +223,8 @@ function InvoiceDetail() {
 export const Overview: Story = { render: () => <SalesOverview /> };
 export const InvoicesList: Story = { name: 'Invoices', render: () => <Invoices /> };
 export const Invoice: Story = { name: 'Invoice detail', render: () => <InvoiceDetail /> };
+
+// The same screens on a phone (390px). UI Rules › Phones.
+export const OverviewPhone: Story = { ...Overview, name: 'Overview · phone', parameters: { ...Overview.parameters, ...onPhone } };
+export const InvoicesListPhone: Story = { ...InvoicesList, name: 'Invoices · phone', parameters: { ...InvoicesList.parameters, ...onPhone } };
+export const InvoicePhone: Story = { ...Invoice, name: 'Invoice detail · phone', parameters: { ...Invoice.parameters, ...onPhone } };

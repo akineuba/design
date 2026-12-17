@@ -41,3 +41,6 @@ function InvoiceLines({ readOnly }: { readOnly?: boolean }) {
 
 export const Editable: Story = { name: 'Invoice lines', render: () => <div className="max-w-page"><InvoiceLines /></div> };
 export const ReadOnly: Story = { name: 'Read only (view mode)', render: () => <div className="max-w-page"><InvoiceLines readOnly /></div> };
+
+// Phones (below 768px). UI Rules › Phones.
+export const OnAPhone: Story = { ...Editable, name: 'On a phone (stacked lines)', parameters: { viewport: { defaultViewport: 'phone' } } };

@@ -26,3 +26,6 @@ export const QuickSettings: Story = {
     </div>
   ),
 };
+
+// Phones (below 768px). UI Rules › Phones.
+export const OnAPhone: Story = { ...QuickSettings, name: 'On a phone (bottom sheet)', parameters: { viewport: { defaultViewport: 'phone' } } };

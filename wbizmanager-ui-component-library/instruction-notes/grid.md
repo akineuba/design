@@ -17,3 +17,6 @@ Every time cards sit side by side. `Grid` stretches each card to the row height 
 
 ## First visit
 Give `Page` its `entrance` id (the menu id, e.g. `"sales/invoices"`). The first time a page opens in a session its sections fade up in reading order, cards in a Grid 45ms apart, then charts grow and meters fill. Later visits show the page at rest. Leave `entrance` off for pages that shouldn't animate (settings forms, print views).
+
+## On phones
+Every preset stacks to one column in reading order (`4` goes two by two). `Page` padding drops to 16px.

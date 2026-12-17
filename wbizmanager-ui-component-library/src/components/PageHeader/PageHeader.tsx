@@ -19,7 +19,7 @@ export function PageHeader({ title, description, actions, className }: PageHeade
         <h1 className="text-xl font-heading tracking-tight text-fg">{title}</h1>
         {description && <p className="mt-0.5 text-base text-fg-muted">{description}</p>}
       </div>
-      {actions && <div className="flex shrink-0 flex-wrap items-center gap-2">{actions}</div>}
+      {actions && <div className="flex flex-wrap items-center gap-2 md:shrink-0">{actions}</div>}
     </header>
   );
 }

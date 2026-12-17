@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
-import { Screen } from './shell';
+import { Screen, onPhone } from './shell';
 import { Page, Grid, Stack } from '../components/Grid/Grid';
 import { PageHeader } from '../components/PageHeader/PageHeader';
 import { DetailHeader } from '../components/DetailHeader/DetailHeader';
@@ -114,10 +114,10 @@ function Attendance() {
   const [tab, setTab] = useState('today');
   const cols: Column<Row>[] = [
     { key: 'name', header: 'Employee', primary: true, render: (r) => <AvatarLabel name={r.name} meta={r.dept} /> },
-    { key: 'in', header: 'Clock in' },
-    { key: 'out', header: 'Clock out' },
-    { key: 'hours', header: 'Hours', align: 'right' },
-    { key: 'note', header: 'Note', render: (r) => (r.tag ? <Tag tone={r.tag[0]}>{r.tag[1]}</Tag> : null) },
+    { key: 'in', header: 'Clock in', mobileBare: true, mobileRender: (r) => (r.in && r.in !== '—' ? <span className="tabular-nums">{r.in} – {r.out && r.out !== '—' ? r.out : 'now'}</span> : null) },
+    { key: 'out', header: 'Clock out', mobile: 'hide' },
+    { key: 'hours', header: 'Hours', align: 'right', mobileBare: true, mobileRender: (r) => (r.hours && r.hours !== '—' ? <span className="font-medium tabular-nums text-fg">{r.hours}</span> : null) },
+    { key: 'note', header: 'Note', mobileBare: true, render: (r) => (r.tag ? <Tag tone={r.tag[0]}>{r.tag[1]}</Tag> : null) },
     { key: 'status', header: 'Status', render: (r) => <StatusPill kind={r.status[0]}>{r.status[1]}</StatusPill> },
   ];
   return (
@@ -171,13 +171,20 @@ function Timesheets() {
     ...days.map((d, i) => ({
       key: d,
       header: d,
+      // Phones: the five days collapse to their flags (overtime, late, leave); the total says the rest.
+      mobile: i === 0 ? ('meta' as const) : ('hide' as const),
+      mobileBare: true,
+      mobileRender: i === 0 ? (r: (typeof ts)[number]) => {
+        const tags = r.cells.flatMap((c, j) => (c?.tag ? [<Tag key={j} tone={c.tag[0]}>{days[j].slice(0, 3)} · {c.tag[1]}</Tag>] : []));
+        return tags.length ? <span className="flex flex-wrap gap-1">{tags}</span> : null;
+      } : undefined,
       render: (r: (typeof ts)[number]) => {
         const c = r.cells[i];
         if (!c) return <span className="text-fg-faint">—</span>;
         return <div className="flex flex-col items-start gap-0.5"><span className="tabular-nums">{c.h}</span>{c.tag && <Tag tone={c.tag[0]}>{c.tag[1]}</Tag>}</div>;
       },
     })),
-    { key: 'total', header: 'Total', align: 'right', render: (r) => <span className="font-semibold text-fg">{r.total}</span> },
+    { key: 'total', header: 'Total', align: 'right', mobileRender: (r) => <span className="font-semibold tabular-nums text-fg">{r.total}</span>, render: (r) => <span className="font-semibold text-fg">{r.total}</span> },
     { key: 'status', header: 'Status', render: (r) => <StatusPill kind={r.status[0]}>{r.status[1]}</StatusPill> },
   ];
   return (
@@ -283,3 +290,9 @@ export const Overview: Story = { render: () => <HROverview /> };
 export const EmployeeProfileStory: Story = { name: 'Employee profile', render: () => <EmployeeProfile /> };
 export const AttendanceStory: Story = { name: 'Attendance', render: () => <Attendance /> };
 export const TimesheetsStory: Story = { name: 'Timesheets', render: () => <Timesheets /> };
+
+// The same screens on a phone (390px). UI Rules › Phones.
+export const OverviewPhone: Story = { ...Overview, name: 'Overview · phone', parameters: { ...Overview.parameters, ...onPhone } };
+export const EmployeeProfileStoryPhone: Story = { ...EmployeeProfileStory, name: 'Employee profile · phone', parameters: { ...EmployeeProfileStory.parameters, ...onPhone } };
+export const AttendanceStoryPhone: Story = { ...AttendanceStory, name: 'Attendance · phone', parameters: { ...AttendanceStory.parameters, ...onPhone } };
+export const TimesheetsStoryPhone: Story = { ...TimesheetsStory, name: 'Timesheets · phone', parameters: { ...TimesheetsStory.parameters, ...onPhone } };

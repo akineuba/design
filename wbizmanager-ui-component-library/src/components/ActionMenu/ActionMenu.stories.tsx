@@ -7,3 +7,6 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Default: Story = { render: (a) => <div className="h-chart"><ActionMenu {...a} /></div> };
+
+// Phones (below 768px). UI Rules › Phones.
+export const OnAPhone: Story = { name: 'On a phone (action sheet)', render: (a) => <div className="h-chart"><ActionMenu {...a} defaultOpen /></div>, parameters: { viewport: { defaultViewport: 'phone' } } };

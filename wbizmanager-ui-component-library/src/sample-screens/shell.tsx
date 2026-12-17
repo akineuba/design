@@ -31,6 +31,9 @@ export const userMenu = (
 );
 export const notificationsPanel = <NotificationsPanel items={notifications} onViewAll={() => {}} />;
 
+/** Story parameters that open a story in the Phone viewport (390 × 844). See UI Rules › Phones. */
+export const onPhone = { viewport: { defaultViewport: 'phone' } };
+
 export interface ScreenProps {
   /** Menu id of the page ("sales/invoices"); opens its module and parent in the menu. */
   page: string;

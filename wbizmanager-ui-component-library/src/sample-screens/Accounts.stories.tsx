@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
-import { Screen } from './shell';
+import { Screen, onPhone } from './shell';
 import { Page, Grid } from '../components/Grid/Grid';
 import { PageHeader } from '../components/PageHeader/PageHeader';
 import { Card, CardLink } from '../components/Card/Card';
@@ -116,13 +116,14 @@ function BankReconciliation() {
           toolbar={<TableToolbar start={<><SearchInput placeholder="Search transactions" /><FilterChip label="Direction" /><FilterChip label="Date" /></>} />}
         >
           <div className="flex flex-col gap-2 px-3.5 pb-3.5">
-            <div className="grid grid-cols-[1fr_auto_1fr] gap-3 px-1 text-caption font-medium text-fg-muted">
+            <div className="hidden grid-cols-[1fr_auto_1fr] gap-3 px-1 text-caption font-medium text-fg-muted md:grid">
               <span>Bank statement</span><span className="w-col-sm text-center">Match</span><span>In your books</span>
             </div>
             {matches.map((m, i) => (
-              <div key={i} className="grid grid-cols-[1fr_auto_1fr] items-center gap-3">
+              // Phones: bank line, then the book line, then the match status and button underneath.
+              <div key={i} className="grid grid-cols-1 items-center gap-2 max-md:rounded-xl max-md:border max-md:border-line-subtle max-md:p-2 md:grid-cols-[1fr_auto_1fr] md:gap-3">
                 <LineBox l={m.bank} />
-                <div className="flex w-col-sm flex-col items-center gap-1">
+                <div className="flex w-col-sm flex-col items-center gap-1 max-md:order-last max-md:w-auto max-md:flex-row max-md:justify-between max-md:px-1">
                   {m.kind === 'exact' && <StatusPill kind="success">Exact match</StatusPill>}
                   {m.kind === 'partial' && <StatusPill kind="warning">Partial</StatusPill>}
                   {m.kind !== 'none' && <Button size="sm" variant={m.kind === 'exact' ? 'primary' : 'secondary'} leadingIcon={<LinkIcon />}>Match</Button>}
@@ -147,3 +148,7 @@ function BankReconciliation() {
 
 export const Overview: Story = { render: () => <AccountsOverview /> };
 export const BankReconciliationStory: Story = { name: 'Bank reconciliation', render: () => <BankReconciliation /> };
+
+// The same screens on a phone (390px). UI Rules › Phones.
+export const OverviewPhone: Story = { ...Overview, name: 'Overview · phone', parameters: { ...Overview.parameters, ...onPhone } };
+export const BankReconciliationStoryPhone: Story = { ...BankReconciliationStory, name: 'Bank reconciliation · phone', parameters: { ...BankReconciliationStory.parameters, ...onPhone } };

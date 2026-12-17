@@ -6,3 +6,6 @@ The **Filters** button in a TableToolbar, for the filters people use less often.
 - One field per row. Two short fields may share a row in a 2-column Grid.
 - Use the right field: Select or MultiSelect for lists, DateRangePicker for dates, NumberInput for ranges of numbers.
 - Footer: "Clear all" on the left; Cancel (red) and Apply on the right. Applied filters also show as removable FilterChips on the toolbar.
+
+## On phones
+Opens as a bottom sheet (see Popover).

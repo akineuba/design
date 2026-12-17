@@ -9,3 +9,6 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Default: Story = { render: () => <Screen page="sales/invoices" crumbs={[{ label: 'Sales' }, { label: 'Invoices' }]}><Page entrance="sales/invoices"><PageHeader title="Invoices" description="Page content goes in a Page." /></Page></Screen> };
+
+// Phones (below 768px). UI Rules › Phones.
+export const OnAPhone: Story = { ...Default, name: 'On a phone (menu drawer)', parameters: { viewport: { defaultViewport: 'phone' } } };

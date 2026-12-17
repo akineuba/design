@@ -21,3 +21,6 @@ export const WorkMode: Story = {
     return <ChoiceTiles {...a} value={v} onChange={setV} className="w-[420px]" />;
   },
 };
+
+// Phones (below 768px). UI Rules › Phones.
+export const OnAPhone: Story = { ...WorkMode, name: 'On a phone (icon above label)', parameters: { viewport: { defaultViewport: 'phone' } } };

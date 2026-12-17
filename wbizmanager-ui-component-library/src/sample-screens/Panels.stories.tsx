@@ -1,6 +1,6 @@
 import { useState, type ReactNode } from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
-import { Screen } from './shell';
+import { Screen, onPhone } from './shell';
 import { Page } from '../components/Grid/Grid';
 import { PageHeader } from '../components/PageHeader/PageHeader';
 import { Button } from '../components/Button/Button';
@@ -131,3 +131,10 @@ export const Confirm: Story = {
   render: () => <CustomersPage overlay={<ConfirmDialog open onClose={() => {}} onConfirm={() => {}} tone="danger" title="Delete Coral Health?" description="They have no invoices, so nothing else changes. This can't be undone." confirmLabel="Delete customer" cancelLabel="Keep customer" />} />,
 };
 export const Toasted: Story = { name: 'Toast after saving', render: () => <CustomersPage toast={<Toast title="Customer saved" description="Quantum Solutions Ltd" action={{ label: 'View', onClick: () => {} }} onClose={() => {}} />} /> };
+
+// The same screens on a phone (390px). UI Rules › Phones.
+export const ViewRecordPhone: Story = { ...ViewRecord, name: 'Side panel: view a record · phone', parameters: { ...ViewRecord.parameters, ...onPhone } };
+export const NewBillPhone: Story = { ...NewBill, name: 'Side panel: new bill · phone', parameters: { ...NewBill.parameters, ...onPhone } };
+export const FiltersPhone: Story = { ...Filters, name: 'Popup: filters · phone', parameters: { ...Filters.parameters, ...onPhone } };
+export const QuickAddPhone: Story = { ...QuickAdd, name: 'Modal: quick add · phone', parameters: { ...QuickAdd.parameters, ...onPhone } };
+export const ConfirmPhone: Story = { ...Confirm, name: 'Confirm dialog · phone', parameters: { ...Confirm.parameters, ...onPhone } };

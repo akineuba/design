@@ -20,3 +20,6 @@ Use `NavMenu` directly only for a custom menu (a portal with three pages).
 
 ## Motion
 Opening a page with sub-pages slides them in from the right; the back link slides the level above in from the left; picking another module fades its pages in. The active module icon grows slightly. `AppNavMenu` sets this for you (`sectionMotion` on `NavMenu`).
+
+## On phones
+Shown as a drawer from the left (AppShell handles it). The collapse button is hidden there.

@@ -24,13 +24,14 @@ export interface CalloutProps {
 export function Callout({ kind = 'info', title, children, action, className }: CalloutProps) {
   const t = tone[kind];
   return (
-    <div role={kind === 'danger' || kind === 'warning' ? 'alert' : 'status'} className={cx('flex items-start gap-2.5 rounded-lg px-3 py-2.5', toneBg[t], className)}>
+    <div role={kind === 'danger' || kind === 'warning' ? 'alert' : 'status'} className={cx('flex flex-wrap items-start gap-x-2.5 gap-y-2 rounded-lg px-3 py-2.5 md:flex-nowrap', toneBg[t], className)}>
       <span className={cx('mt-0.5 size-icon shrink-0', toneInk[t])} aria-hidden>{icons[kind]}</span>
       <div className="min-w-0 flex-1 text-table">
         {title && <p className={cx('font-semibold', toneInk[t])}>{title}</p>}
         {children && <div className="text-fg-secondary">{children}</div>}
       </div>
-      {action && <div className="shrink-0">{action}</div>}
+      {/* Phones: the action drops under the text, lined up with it. */}
+      {action && <div className="shrink-0 basis-full pl-6.5 md:basis-auto md:pl-0">{action}</div>}
     </div>
   );
 }

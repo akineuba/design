@@ -6,3 +6,6 @@ A small panel anchored to a button for **settings and pickers**: report options,
 - Title, content, then footer. The footer has Cancel (destructive, red) and Apply (primary) on the right, with an optional text action ("Clear all") or a count on the left.
 - Changes made inside it are a draft until Apply. Outside click and Escape close it without applying.
 - One popover open at a time. Never open a popover from inside another popover.
+
+## On phones
+Opens as a bottom sheet over a dim backdrop, full width, with a grab handle. Tapping the backdrop closes it. This covers FilterPopover, ColumnCustomizer and DatePicker too.

@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
-import { Screen } from './shell';
+import { Screen, onPhone } from './shell';
 import { Page, Grid, Stack } from '../components/Grid/Grid';
 import { PageHeader } from '../components/PageHeader/PageHeader';
 import { Card, CardLink } from '../components/Card/Card';
@@ -205,3 +205,8 @@ export const Dashboard: Story = { render: () => <PayrollDashboard /> };
 export const PayRunsWithPanel: Story = { name: 'Pay runs (side panel)', render: () => <PayRuns /> };
 export const PayRunsTable: Story = { name: 'Pay runs', render: () => <PayRuns panel={false} /> };
 export const DashboardCollapsedMenu: Story = { name: 'Dashboard (collapsed menu)', render: () => <PayrollDashboard collapsed /> };
+
+// The same screens on a phone (390px). UI Rules › Phones.
+export const DashboardPhone: Story = { ...Dashboard, name: 'Dashboard · phone', parameters: { ...Dashboard.parameters, ...onPhone } };
+export const PayRunsTablePhone: Story = { ...PayRunsTable, name: 'Pay runs · phone', parameters: { ...PayRunsTable.parameters, ...onPhone } };
+export const PayRunsWithPanelPhone: Story = { ...PayRunsWithPanel, name: 'Pay runs (side panel) · phone', parameters: { ...PayRunsWithPanel.parameters, ...onPhone } };

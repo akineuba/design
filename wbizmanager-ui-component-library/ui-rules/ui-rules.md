@@ -92,6 +92,14 @@ Pick the type first; it decides the header, the summary pattern and the layout.
 54. **Loading uses skeletons, not spinners, in cards and tables.** A skeleton has the shape of what's coming (`SkeletonStatCard`, `SkeletonCard`, `Table loading`), keeps the real titles and headers, and the content fades in when ready (`Loadable`). Spinners are only for buttons that are busy.
 55. **Never animate** while someone types, row order on sort or paging, anything longer than about 700ms, or anything that loops (except a skeleton's shimmer). With reduced motion turned on, everything simply appears.
 
-## 12. Building
-56. **Use the library's components and tokens only**: no raw hex values or pixel sizes. Icons come from `src/icons` (Lucide) only.
-57. **Reuse before building.** If a screen needs something new, build it generically (named for what it is, not the feature) and add it here with an Instruction Note.
+## 12. Phones
+56. **One breakpoint: 768px (`md`).** Below it the layout is for phones; at and above it, everything is as described above. Design the desktop screen first, then check it at 390px wide (the Phone viewport in the toolbar).
+57. **The shell folds away.** The NavMenu leaves the page and opens as a drawer from the TopBar's menu button. The TopBar keeps only the menu button, the logo mark, search (as an icon), notifications and the avatar. The breadcrumb, Tour and the light/dark switch are hidden. Page padding drops to 16px.
+58. **Everything becomes one column.** Grid presets stack in reading order; a SummaryStrip goes two by two; page and record actions wrap under the title; choice tiles put the icon above the label.
+59. **Tables become stacked rows.** Each row shows its name top left, its status top right and a short line of details underneath. Use the column's `mobile` setting to say which is which and to hide what a phone doesn't need. Use `mobileRender` to merge columns ("08:41 – 17:30" instead of separate In and Out). Row tickboxes are left out on phones, because bulk actions and exports are desktop tasks.
+60. **Panels come from the bottom or fill the screen.** Popovers (filters, columns, date pickers) and "⋯" menus open as bottom sheets over a dim backdrop. Side panels fill the screen. Modals and confirmations stay centred with 16px margins. Toasts stay at the top centre.
+61. **Touch targets are at least 36px tall,** and nothing relies on hover: actions that appear on hover on desktop (like removing a line) are always visible on phones.
+
+## 13. Building
+62. **Use the library's components and tokens only**: no raw hex values or pixel sizes. Icons come from `src/icons` (Lucide) only.
+63. **Reuse before building.** If a screen needs something new, build it generically (named for what it is, not the feature) and add it here with an Instruction Note.

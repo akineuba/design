@@ -7,3 +7,6 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Default: Story = { render: (a) => <div className="h-screen bg-surface-page"><TopBar {...a} /></div> };
+
+// Phones (below 768px). UI Rules › Phones.
+export const OnAPhone: Story = { ...Default, name: 'On a phone', parameters: { viewport: { defaultViewport: 'phone' } } };

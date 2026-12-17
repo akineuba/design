@@ -9,3 +9,6 @@ Totals for the records in a table, on **list and work pages** (Invoices, Bills, 
 
 ## Never
 On the same page as StatCards. Detail pages use a side Card instead.
+
+## On phones
+Segments go two by two; an odd last one spans the row.

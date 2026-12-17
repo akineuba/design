@@ -1,6 +1,7 @@
+import { cx } from '../utils/cx';
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
-import { Screen } from './shell';
+import { Screen, onPhone } from './shell';
 import { Page, Grid, Stack } from '../components/Grid/Grid';
 import { PageHeader } from '../components/PageHeader/PageHeader';
 import { PageTabs, Tabs } from '../components/Tabs/Tabs';
@@ -598,13 +599,13 @@ function History({ origin, speed, today, fix9Sent, flash, onFix, onViewRequests 
   const rows = tab === 'flagged' ? all.filter((r) => r.flag || r.fix) : all;
   const cols: Column<DayRow>[] = [
     { key: 'date', header: 'Date', primary: true, width: '120px' },
-    { key: 'mode', header: 'Where', render: (r) => (r.mode ? <span className="inline-flex items-center gap-1.5"><span className="size-icon text-fg-muted">{modeIcon[r.mode]}</span>{r.mode}</span> : <span className="text-fg-faint">—</span>) },
-    { key: 'source', header: 'Source', render: (r) => (r.source ? <span className="inline-flex items-center gap-1.5 text-fg-muted"><span className="size-icon-sm">{sourceIcon[r.source]}</span>{r.source}</span> : null) },
-    { key: 'in', header: 'In', render: (r) => <span className="tabular-nums">{r.in ?? '—'}</span> },
-    { key: 'out', header: 'Out', render: (r) => (r.auto ? <span className="tabular-nums text-rose-ink">{r.out} · auto</span> : <span className="tabular-nums">{r.out ?? '—'}</span>) },
-    { key: 'hours', header: 'Hours', align: 'right', render: (r) => <span className="tabular-nums">{r.hours}</span> },
+    { key: 'mode', header: 'Where', mobileBare: true, mobileRender: (r) => (r.mode ? <span className="inline-flex items-center gap-1.5"><span className="size-icon text-fg-muted">{modeIcon[r.mode]}</span>{r.mode}</span> : null), render: (r) => (r.mode ? <span className="inline-flex items-center gap-1.5"><span className="size-icon text-fg-muted">{modeIcon[r.mode]}</span>{r.mode}</span> : <span className="text-fg-faint">—</span>) },
+    { key: 'source', header: 'Source', mobile: 'hide', render: (r) => (r.source ? <span className="inline-flex items-center gap-1.5 text-fg-muted"><span className="size-icon-sm">{sourceIcon[r.source]}</span>{r.source}</span> : null) },
+    { key: 'in', header: 'In', mobileBare: true, mobileRender: (r) => (r.in ? <span className={cx('tabular-nums', r.auto && 'text-rose-ink')}>{r.in} – {r.out ?? 'now'}{r.auto ? ' · auto' : ''}</span> : null), render: (r) => <span className="tabular-nums">{r.in ?? '—'}</span> },
+    { key: 'out', header: 'Out', mobile: 'hide', render: (r) => (r.auto ? <span className="tabular-nums text-rose-ink">{r.out} · auto</span> : <span className="tabular-nums">{r.out ?? '—'}</span>) },
+    { key: 'hours', header: 'Hours', align: 'right', mobileBare: true, mobileRender: (r) => (r.in ? <span className="tabular-nums font-medium text-fg">{r.hours}</span> : null), render: (r) => <span className="tabular-nums">{r.hours}</span> },
     { key: 'status', header: 'Status', render: (r) => <StatusPill kind={r.status[0]}>{r.status[1]}</StatusPill> },
-    { key: 'flag', header: 'Note', render: (r) => (r.flag ? <Tag tone={r.flag[0]}>{r.flag[1]}</Tag> : null) },
+    { key: 'flag', header: 'Note', mobileBare: true, render: (r) => (r.flag ? <Tag tone={r.flag[0]}>{r.flag[1]}</Tag> : null) },
   ];
   return (
     <>
@@ -762,10 +763,10 @@ function Requests({ rows: all, flash, onNew, onView, onWithdraw }: { rows: Reque
   const rows = tab === 'all' ? all : all.filter((r) => r.status === tab);
   const cols: Column<RequestRow>[] = [
     { key: 'date', header: 'Day', primary: true, width: '110px' },
-    { key: 'type', header: 'Type', render: (r) => <Tag tone={typeTone[r.type]}>{typeLabel(r.type)}</Tag> },
-    { key: 'change', header: 'Change', render: (r) => <TimeChange from={r.from} to={r.to} /> },
-    { key: 'reason', header: 'Reason', render: (r) => <span className="line-clamp-1 text-fg-secondary">{r.reason}</span> },
-    { key: 'approver', header: 'Approver', render: (r) => <AvatarLabel name={r.approver} size="xs" /> },
+    { key: 'type', header: 'Type', mobileBare: true, render: (r) => <Tag tone={typeTone[r.type]}>{typeLabel(r.type)}</Tag> },
+    { key: 'change', header: 'Change', mobileBare: true, render: (r) => <TimeChange from={r.from} to={r.to} /> },
+    { key: 'reason', header: 'Reason', mobile: 'hide', render: (r) => <span className="line-clamp-1 text-fg-secondary">{r.reason}</span> },
+    { key: 'approver', header: 'Approver', mobile: 'hide', render: (r) => <AvatarLabel name={r.approver} size="xs" /> },
     { key: 'status', header: 'Status', render: (r) => <StatusPill kind={reqStatus[r.status][0]}>{reqStatus[r.status][1]}</StatusPill> },
   ];
   return (
@@ -895,3 +896,6 @@ export const MyAttendanceStory: StoryObj<{ speed: number }> = {
   },
   render: ({ speed }) => <ToastProvider><MyAttendance key={speed} speed={speed} /></ToastProvider>,
 };
+
+// The same screen on a phone (390px). UI Rules › Phones.
+export const MyAttendancePhone: StoryObj<{ speed: number }> = { ...MyAttendanceStory, name: 'My attendance · phone', parameters: { ...MyAttendanceStory.parameters, ...onPhone } };

@@ -47,7 +47,7 @@ export function ChoiceTiles({ options, value, onChange, className, 'aria-label':
             onClick={() => onChange?.(o.value)}
             onKeyDown={(e) => move(e, i)}
             className={cx(
-              'flex h-control-lg items-center justify-center gap-2 rounded-lg border px-3 text-base font-medium transition-[color,background-color,border-color] duration-instant ease-out focus-visible:shadow-focus focus-visible:outline-none disabled:opacity-50',
+              'flex min-h-control-lg flex-col items-center justify-center gap-1 whitespace-nowrap rounded-lg border px-2 py-2 text-sm md:flex-row md:gap-2 md:px-3 md:py-0 md:text-base font-medium transition-[color,background-color,border-color] duration-instant ease-out focus-visible:shadow-focus focus-visible:outline-none disabled:opacity-50',
               on ? 'border-brand bg-brand-subtle text-brand-ink' : 'border-line bg-surface text-fg-secondary hover:border-line-strong hover:bg-surface-hover',
             )}
           >

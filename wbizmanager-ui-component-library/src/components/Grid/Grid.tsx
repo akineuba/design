@@ -32,7 +32,7 @@ export function Grid({ cols: c = '2', children, className }: GridProps) {
 
 /** A vertical stack of cards inside one grid column (keeps the column's total height equal to its neighbour). */
 export function Stack({ children, className }: { children: ReactNode; className?: string }) {
-  return <div className={cx('flex min-w-0 flex-col gap-3 [&>*]:flex-1', className)}>{children}</div>;
+  return <div className={cx('flex min-w-0 flex-col gap-3 [&>*]:h-auto [&>*]:flex-1', className)}>{children}</div>;
 }
 
 export interface PageProps {
@@ -49,5 +49,5 @@ export interface PageProps {
 /** Page body: 20px / 24px padding and 12px between sections. */
 export function Page({ children, entrance, className }: PageProps) {
   const first = useFirstVisit(entrance);
-  return <div data-entrance={first || undefined} className={cx('flex flex-col gap-3 px-6 py-5', className)}>{children}</div>;
+  return <div data-entrance={first || undefined} className={cx('flex flex-col gap-3 px-4 py-4 md:px-6 md:py-5', className)}>{children}</div>;
 }

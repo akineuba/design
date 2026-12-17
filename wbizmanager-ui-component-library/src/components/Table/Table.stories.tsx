@@ -16,3 +16,6 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = { render: () => { const [sel, setSel] = useState<string[]>(['2']); return <div className="overflow-hidden rounded-xl border border-line bg-surface"><Table columns={cols} rows={rows} rowKey={(r) => r.id} selectable selected={sel} onSelectedChange={setSel} rowActions={() => <ActionMenu items={[{ label: 'View', icon: <EyeIcon /> }, { label: 'Edit', icon: <EditIcon /> }, { label: 'Delete', icon: <TrashIcon />, tone: 'danger' }]} />} /></div>; } };
 export const Empty: Story = { render: () => <div className="overflow-hidden rounded-xl border border-line bg-surface"><Table columns={cols} rows={[]} rowKey={(r) => r.id} empty={<EmptyState title="No employees match" description="Try another department." />} /></div> };
+
+// Phones (below 768px). UI Rules › Phones.
+export const OnAPhone: Story = { ...Default, name: 'On a phone (stacked rows)', parameters: { viewport: { defaultViewport: 'phone' } } };

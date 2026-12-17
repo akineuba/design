@@ -5,3 +5,6 @@
 - The record name or number column is `locked` and can't be hidden. At least one column always stays visible.
 - Report options ("Show zero balances", "Include inactive accounts") go under Options as Switches.
 - Changes are a draft until Apply. Cancel (red) discards them. Save the choice per user and per table.
+
+## On phones
+Opens as a bottom sheet (see Popover).

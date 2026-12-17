@@ -32,3 +32,6 @@ function Demo() {
   );
 }
 export const InAToolbar: Story = { name: 'In a table toolbar', render: () => <Demo /> };
+
+// Phones (below 768px). UI Rules › Phones.
+export const OnAPhone: Story = { ...InAToolbar, name: 'On a phone (bottom sheet)', parameters: { viewport: { defaultViewport: 'phone' } } };

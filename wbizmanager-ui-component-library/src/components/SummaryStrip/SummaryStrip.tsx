@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import type { CSSProperties, ReactNode } from 'react';
 import { cx } from '../../utils/cx';
 import type { Tone } from '../../utils/tones';
 import { BreakdownBar, type BreakdownSegment } from '../BreakdownBar/BreakdownBar';
@@ -31,9 +31,10 @@ export function SummaryStrip({ segments, breakdown, className }: SummaryStripPro
   const shown = segments.slice(0, 4);
   return (
     <div className={cx('border-b border-line', className)}>
-      <dl className="grid divide-x divide-line-subtle" style={{ gridTemplateColumns: `repeat(${shown.length}, minmax(0, 1fr))` }}>
+      {/* Phones: two per row (an odd last one spans both). 1px gaps over the line colour draw the dividers. */}
+      <dl className="grid grid-cols-2 gap-px bg-line-subtle md:grid-cols-[repeat(var(--n),minmax(0,1fr))]" style={{ '--n': shown.length } as CSSProperties}>
         {shown.map((s, i) => (
-          <div key={i} className="min-w-0 px-3.5 py-3">
+          <div key={i} className="min-w-0 bg-surface px-3.5 py-3 max-md:last:odd:col-span-2">
             <dt className="truncate text-sm text-fg-muted">{s.label}</dt>
             <dd className={cx('mt-0.5 text-strip font-semibold tracking-tight tabular-nums', s.tone ? valueTone[s.tone] : 'text-fg')}>{s.value}</dd>
             {s.context && <dd className="truncate text-caption text-fg-muted">{s.context}</dd>}

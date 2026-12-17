@@ -50,7 +50,7 @@ export function DetailHeader({ back, leading, title, status, meta, actions, clas
             )}
           </div>
         </div>
-        {actions && <div className="flex shrink-0 flex-wrap items-center gap-2">{actions}</div>}
+        {actions && <div className="flex flex-wrap items-center gap-2 md:shrink-0">{actions}</div>}
       </div>
     </header>
   );

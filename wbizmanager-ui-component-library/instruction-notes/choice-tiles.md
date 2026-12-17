@@ -10,3 +10,6 @@ Choosing one of **2–4 options that each have a clear icon**, where the choice 
 - One short word or two per tile, no descriptions. Explain consequences elsewhere (the GeofenceMap chip already says whether the location is checked).
 - Remember the last choice and preselect it.
 - Arrow keys move between tiles.
+
+## On phones
+The icon sits above the label so three tiles fit in a row.
