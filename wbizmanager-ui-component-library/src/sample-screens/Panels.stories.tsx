@@ -4,7 +4,7 @@ import { Screen } from './shell';
 import { Page } from '../components/Grid/Grid';
 import { PageHeader } from '../components/PageHeader/PageHeader';
 import { Button } from '../components/Button/Button';
-import { TableCard, TableToolbar } from '../components/TableCard/TableCard';
+import { TableCard, TableToolbar, BulkBar } from '../components/TableCard/TableCard';
 import { Tabs } from '../components/Tabs/Tabs';
 import { SearchInput } from '../components/SearchInput/SearchInput';
 import { FilterChip } from '../components/FilterChip/FilterChip';
@@ -46,6 +46,7 @@ function CustomersPage({ panel, filtersOpen, columnsOpen, overlay, toast }: { pa
   const [tab, setTab] = useState('all');
   const [view, setView] = useState('list');
   const [dept, setDept] = useState<string[]>(['lagos']);
+  const [sel, setSel] = useState<string[]>([]);
   const cols: Column<Cust>[] = [
     { key: 'name', header: 'Customer', primary: true, render: (r) => <AvatarLabel name={r.name} meta={r.email} /> },
     { key: 'id', header: 'ID' },
@@ -77,9 +78,10 @@ function CustomersPage({ panel, filtersOpen, columnsOpen, overlay, toast }: { pa
               </>}
             />
           }
+          bulkBar={sel.length ? <BulkBar count={sel.length} onClear={() => setSel([])} actions={<><Button size="sm" variant="secondary" leadingIcon={<DownloadIcon />}>Export</Button><Button size="sm" variant="destructive" leadingIcon={<TrashIcon />}>Delete</Button></>} /> : undefined}
           footer={<Pagination page={1} pageSize={7} total={128} noun="customers" />}
         >
-          <Table columns={cols} rows={customers} rowKey={(r) => r.id} activeKey={panel ? 'CUS-0042' : undefined} rowActions={(r) => <ActionMenu label={`Actions for ${r.name}`} items={[{ label: 'View', icon: <EyeIcon /> }, { label: 'Edit', icon: <EditIcon /> }, { label: 'New invoice', icon: <PenIcon /> }, { label: 'Delete', icon: <TrashIcon />, tone: 'danger' }]} />} />
+          <Table columns={cols} rows={customers} rowKey={(r) => r.id} selectable selected={sel} onSelectedChange={setSel} activeKey={panel ? 'CUS-0042' : undefined} rowActions={(r) => <ActionMenu label={`Actions for ${r.name}`} items={[{ label: 'View', icon: <EyeIcon /> }, { label: 'Edit', icon: <EditIcon /> }, { label: 'New invoice', icon: <PenIcon /> }, { label: 'Delete', icon: <TrashIcon />, tone: 'danger' }]} />} />
         </TableCard>
       </Page>
       {panel}

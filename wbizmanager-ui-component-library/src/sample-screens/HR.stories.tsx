@@ -119,7 +119,7 @@ function Attendance() {
   return (
     <Screen page="human-resources/attendance-management" crumbs={[{ label: 'HR' }, { label: 'Attendance' }]}>
       <Page>
-        <PageHeader title="Attendance" description="Thursday, 24 October 2024" actions={<><Button variant="secondary" leadingIcon={<CalendarIcon />}>24 Oct 2024</Button><Button variant="secondary" leadingIcon={<DownloadIcon />}>Export</Button></>} />
+        <PageHeader title="Attendance" description="Thursday, 24 October 2024" actions={<><Button variant="secondary" leadingIcon={<CalendarIcon />}>24 Oct 2024</Button></>} />
         <Grid cols="4">
           <StatCard icon={<UserCheckIcon />} tone="green" label="Present today" value="212" context="of 248 employees" />
           <StatCard icon={<ClockIcon />} tone="amber" label="Late arrivals" value="14" trend={{ value: '3', direction: 'down', label: 'vs yesterday' }} />
@@ -140,10 +140,10 @@ function Attendance() {
         </Grid>
         <TableCard
           tabs={<Tabs value={tab} onChange={setTab} items={[{ id: 'today', label: 'Today' }, { id: 'late', label: 'Late' }, { id: 'absent', label: 'Absent' }, { id: 'leave', label: 'On leave' }]} />}
-          toolbar={<TableToolbar start={<><SearchInput placeholder="Search employees" /><FilterChip label="Department" /><FilterChip label="Location" value="Lagos HQ" /></>} />}
+          toolbar={<TableToolbar start={<><SearchInput placeholder="Search employees" /><FilterChip label="Department" /><FilterChip label="Location" value="Lagos HQ" /></>} end={<Button size="sm" variant="secondary" leadingIcon={<DownloadIcon />}>Export</Button>} />}
           footer={<Pagination page={1} pageSize={6} total={248} noun="employees" />}
         >
-          <Table columns={cols} rows={today} rowKey={(r) => r.name} rowActions={() => <ActionMenu items={[{ label: 'View timesheet', icon: <EyeIcon /> }, { label: 'Edit entry', icon: <EditIcon /> }]} />} />
+          <Table columns={cols} rows={today} rowKey={(r) => r.name} selectable rowActions={() => <ActionMenu items={[{ label: 'View timesheet', icon: <EyeIcon /> }, { label: 'Edit entry', icon: <EditIcon /> }]} />} />
         </TableCard>
       </Page>
     </Screen>

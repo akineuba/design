@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { useState, type ReactNode } from 'react';
 import { cx } from '../../utils/cx';
 import { Checkbox } from '../Checkbox/Checkbox';
 
@@ -39,10 +39,14 @@ const align = { left: 'text-left', right: 'text-right', center: 'text-center' };
  * Dense data table: 11.5px muted headers, 12.5px cells, 7px × 10px padding, 1px row dividers.
  * Sizes to its rows (never stretched to fill a card). Use inside a TableCard.
  */
-export function Table<T>({ columns, rows, rowKey, selectable, selected = [], onSelectedChange, rowActions, onRowClick, activeKey, empty, className }: TableProps<T>) {
+export function Table<T>({ columns, rows, rowKey, selectable, selected: ctl, onSelectedChange, rowActions, onRowClick, activeKey, empty, className }: TableProps<T>) {
+  // Uncontrolled unless `selected` is passed, so tickboxes always work.
+  const [inner, setInner] = useState<string[]>([]);
+  const selected = ctl ?? inner;
+  const setSelected = (ids: string[]) => { setInner(ids); onSelectedChange?.(ids); };
   const all = rows.length > 0 && rows.every((r) => selected.includes(rowKey(r)));
   const some = !all && rows.some((r) => selected.includes(rowKey(r)));
-  const toggle = (id: string) => onSelectedChange?.(selected.includes(id) ? selected.filter((s) => s !== id) : [...selected, id]);
+  const toggle = (id: string) => setSelected(selected.includes(id) ? selected.filter((s) => s !== id) : [...selected, id]);
   const th = 'h-8 border-b border-line px-2.5 text-caption font-medium text-fg-muted whitespace-nowrap';
   return (
     <div className={cx('overflow-x-auto', className)}>
@@ -51,7 +55,7 @@ export function Table<T>({ columns, rows, rowKey, selectable, selected = [], onS
           <tr>
             {selectable && (
               <th className={cx(th, 'w-8 pl-3.5 pr-0')}>
-                <Checkbox aria-label="Select all rows" checked={all} indeterminate={some} onChange={() => onSelectedChange?.(all ? [] : rows.map(rowKey))} />
+                <Checkbox aria-label="Select all rows" checked={all} indeterminate={some} onChange={() => setSelected(all ? [] : rows.map(rowKey))} />
               </th>
             )}
             {columns.map((c, i) => (

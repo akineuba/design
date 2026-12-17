@@ -51,7 +51,7 @@ Pick the type first; it decides the header, the summary pattern and the layout.
 24. **Never tabs inside a card.** A card switches its view with a 28px `Select` in its header (period, metric).
 
 ## 7. Tables and lists
-25. **The TableCard order is fixed:** SummaryStrip → Tabs → Toolbar (search, FilterChips; Columns / Export right) → Table → Pagination. A BulkBar replaces the toolbar while rows are selected.
+25. **The TableCard order is fixed:** SummaryStrip → Tabs → Toolbar (search, FilterChips; Columns / Export right) → Table → Pagination. A BulkBar replaces the toolbar while rows are selected. **Every table that can be exported has tickboxes** (`selectable`), so people can export just the rows they pick: Export in the BulkBar exports the selection, Export in the toolbar exports everything in the current view.
 26. **Density:** headers 11.5px muted, cells 12.5px, 7px × 10px padding, 1px dividers; selected rows light blue.
 27. **The record-name column is dark and medium weight;** people and companies get an AvatarLabel. Money is right-aligned. Document numbers that open a record are blue links. Overdue dates are rose with a second line.
 28. **Row actions live in the "⋯" menu:** View, Edit, related actions, then destructive actions last in red.

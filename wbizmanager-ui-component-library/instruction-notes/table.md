@@ -7,5 +7,6 @@
 - Money and counts are right-aligned with tabular numbers.
 - Document numbers that open a record are blue links. Overdue dates are rose with a second line ("Overdue by 5 days").
 - Status column uses `StatusPill`; last column is the "⋯" `ActionMenu`.
+- **Tables that can be exported are always `selectable`** (tickboxes), so a selection can be exported from the `BulkBar`. Toolbar Export exports the whole filtered view.
 - Selectable tables pair with a `BulkBar`. Clicking a row opens the record in a `SidePanel`; that row stays highlighted.
 - Every table has loading, empty (nothing yet) and no-results states.
