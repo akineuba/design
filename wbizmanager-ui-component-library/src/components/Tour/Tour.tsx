@@ -29,7 +29,8 @@ const PAD = 6; // around the highlighted element
 const EDGE = 12; // from the screen edge
 const CARD_W = 300;
 
-const find = (s: TourStep) => document.querySelector<HTMLElement>(s.selector ?? `[data-tour="${s.target}"]`);
+/** First match that is actually on screen: some components render a phone and a desktop copy. */
+const find = (s: TourStep) => [...document.querySelectorAll<HTMLElement>(s.selector ?? `[data-tour="${s.target}"]`)].find((el) => el.getClientRects().length > 0) ?? null;
 const shown = (el: HTMLElement | null) => !!el && el.getClientRects().length > 0;
 
 /**
