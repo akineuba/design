@@ -141,7 +141,7 @@ function PayrollApp({ start = DASHBOARD }: { start?: string }) {
           first={start === RUNS} rows={runs} tab={tab} setTab={setTab} flash={flash} active={open ?? undefined}
           onOpen={setOpen} onNew={() => setCreating(true)} onApprove={approve} onDuplicate={duplicate}
           onDelete={(id) => setConfirm({ kind: 'delete', id })}
-          onExport={(n) => toast({ title: 'Export ready', description: `${n} pay runs · CSV` })}
+          onExport={(n) => toast({ title: 'Download ready', description: `${n} pay runs · CSV` })}
         />
       )}
       {!COVERED.includes(view) && <NotInSample id={view} covered={COVERED} onGo={go} />}
@@ -244,7 +244,7 @@ function Dashboard({ first, october: o, runs, events, onOpen, onRuns, onNew, onP
       <PageHeader
         title="Payroll"
         description="October 2024 · 248 employees on payroll"
-        actions={<><Button variant="secondary" leadingIcon={<DownloadIcon />} onClick={() => onRemit('Payroll summary export')}>Export</Button><Button leadingIcon={<PlusIcon />} onClick={onNew}>New pay run</Button></>}
+        actions={<><Button variant="secondary" leadingIcon={<DownloadIcon />} onClick={() => onRemit('Payroll summary download')}>Download</Button><Button leadingIcon={<PlusIcon />} onClick={onNew}>New pay run</Button></>}
       />
       <Grid cols="4">
         <StatCard icon={<WalletIcon />} label="Net pay · Oct" value="₦15.2M" trend={{ value: '4.2%', direction: 'up', label: 'vs Sep' }} spark={cost['6m'].net} onClick={() => onOpen(o.id)} />
@@ -345,14 +345,14 @@ function Runs({ first, rows, tab, setTab, flash, active, onOpen, onNew, onApprov
           />
         }
         tabs={<Tabs value={tab} onChange={(t) => { setTab(t); setSelected([]); }} items={[{ id: 'all', label: 'All' }, { id: 'draft', label: 'Draft' }, { id: 'review', label: 'In review' }, { id: 'approval', label: 'Awaiting approval' }, { id: 'ready', label: 'Ready to pay' }, { id: 'paid', label: 'Paid' }]} />}
-        toolbar={<TableToolbar start={<SearchInput placeholder="Search pay runs" value={q} onChange={(e) => setQ(e.target.value)} />} end={<Button size="sm" variant="secondary" leadingIcon={<DownloadIcon />} onClick={() => onExport(shown.length)}>Export</Button>} />}
+        toolbar={<TableToolbar start={<SearchInput placeholder="Search pay runs" value={q} onChange={(e) => setQ(e.target.value)} />} end={<Button size="sm" variant="secondary" leadingIcon={<DownloadIcon />} onClick={() => onExport(shown.length)}>Download</Button>} />}
         bulkBar={selected.length ? (
           <BulkBar
             count={selected.length}
             summary={`Net ${m(sel.reduce((s, r) => s + r.net, 0))}`}
             onClear={() => setSelected([])}
             actions={<>
-              <Button size="sm" variant="secondary" leadingIcon={<DownloadIcon />} onClick={() => { onExport(selected.length); setSelected([]); }}>Export</Button>
+              <Button size="sm" variant="secondary" leadingIcon={<DownloadIcon />} onClick={() => { onExport(selected.length); setSelected([]); }}>Download</Button>
               <Button size="sm" leadingIcon={<TickCircleIcon />} disabled={!approvable.length} onClick={() => { onApprove(approvable.map((r) => r.id)); setSelected([]); }}>{approvable.length && approvable.length !== sel.length ? `Approve ${approvable.length}` : 'Approve'}</Button>
             </>}
           />

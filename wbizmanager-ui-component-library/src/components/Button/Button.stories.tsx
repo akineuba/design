@@ -16,7 +16,7 @@ export const Variants: Story = {
   render: () => (
     <div className="flex flex-wrap items-center gap-2">
       <Button leadingIcon={<PlusIcon />}>New invoice</Button>
-      <Button variant="secondary" leadingIcon={<DownloadIcon />}>Export</Button>
+      <Button variant="secondary" leadingIcon={<DownloadIcon />}>Download</Button>
       <Button variant="tertiary" leadingIcon={<CompassIcon />}>Tour</Button>
       <Button variant="destructive" leadingIcon={<CloseCircleIcon />}>Cancel</Button>
     </div>

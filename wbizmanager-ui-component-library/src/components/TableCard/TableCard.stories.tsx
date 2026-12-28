@@ -27,7 +27,7 @@ export const FullPattern: Story = {
       <TableCard
         summary={<SummaryStrip segments={[{ label: 'Outstanding', value: '₦33.3M', context: '64 invoices' }, { label: 'Overdue', value: '₦6.7M', context: '9 invoices', tone: 'rose' }, { label: 'Paid last 30 days', value: '₦21.4M', context: '57 invoices' }]} />}
         tabs={<Tabs value={tab} onChange={setTab} items={[{ id: 'all', label: 'All' }, { id: 'sent', label: 'Sent' }, { id: 'paid', label: 'Paid' }]} />}
-        toolbar={<TableToolbar start={<><SearchInput placeholder="Search invoices" /><FilterChip label="Customer" /><FilterChip label="Date" value="This quarter" /></>} end={<><Button size="sm" variant="secondary" leadingIcon={<ColumnsIcon />}>Columns</Button><Button size="sm" variant="secondary" leadingIcon={<DownloadIcon />}>Export</Button></>} />}
+        toolbar={<TableToolbar start={<><SearchInput placeholder="Search invoices" /><FilterChip label="Customer" /><FilterChip label="Date" value="This quarter" /></>} end={<><Button size="sm" variant="secondary" leadingIcon={<ColumnsIcon />}>Columns</Button><Button size="sm" variant="secondary" leadingIcon={<DownloadIcon />}>Download</Button></>} />}
         bulkBar={sel.length ? <BulkBar count={sel.length} summary="Total ₦3.2M" onClear={() => setSel([])} actions={<Button size="sm" leadingIcon={<TickCircleIcon />}>Mark as paid</Button>} /> : undefined}
         footer={<Pagination page={1} pageSize={3} total={64} noun="invoices" />}
       >

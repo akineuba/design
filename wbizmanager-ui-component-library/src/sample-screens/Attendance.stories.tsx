@@ -72,7 +72,7 @@ const tourSteps: TourStep[] = [
   { target: 'att-checkin', title: 'Clock in', body: 'Clock in here when you start work. Pick where you’re working, take a quick selfie and, if you’re late, say why. Once you’re in, this button turns into Clock out.' },
   { target: 'att-today', title: 'Your hours today', body: 'The timer runs while you’re on the clock and pauses on a break. The bar shows how much of your 8 hours you’ve done.' },
   { target: 'att-cards', title: 'Your month at a glance', body: 'How many days you were present, late, remote or on leave in December. Tap a card to show only those days.' },
-  { target: 'att-filters', title: 'Find a day', body: 'Search for a day, or use Filters to show only a status or where you worked. Export downloads what you see.' },
+  { target: 'att-filters', title: 'Find a day', body: 'Search for a day, or use Filters to show only a status or where you worked. Download saves what you see.' },
   { target: 'att-table', title: 'Every day, one line', body: 'Each day shows its status, where you worked, when you clocked in and out, and the hours you worked.' },
   { selector: '[data-tour="att-fix"]', title: 'Fix a missed day', body: 'Days with a problem are marked in red. Click the row to see what happened and send a fix for approval.' },
 ];
@@ -234,7 +234,7 @@ function MyAttendance() {
             {only && <FilterChip label="Status" value={only} onClear={() => setStatus(null)} />}
             {whereF && <FilterChip label="Where" value={whereF} onClear={() => setWhereFilter(null)} />}
           </>}
-          end={<Button size="sm" variant="secondary" leadingIcon={<DownloadIcon />}>Export</Button>} /></div>}>
+          end={<Button size="sm" variant="secondary" leadingIcon={<DownloadIcon />}>Download</Button>} /></div>}>
           <div data-tour="att-table">
             <Table
               columns={[

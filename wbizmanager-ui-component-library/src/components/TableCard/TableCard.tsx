@@ -7,7 +7,7 @@ export interface TableCardProps {
   summary?: ReactNode;
   /** Tabs (variant table) for fixed subsets: All / Draft / Sent / Paid. */
   tabs?: ReactNode;
-  /** TableToolbar: search, filter chips, Columns / Export. */
+  /** TableToolbar: search, filter chips, Columns / Download. */
   toolbar?: ReactNode;
   /** BulkBar, shown while rows are selected; it replaces the toolbar. */
   bulkBar?: ReactNode;
@@ -37,7 +37,7 @@ export function TableCard({ summary, tabs, toolbar, bulkBar, children, footer, c
 export interface TableToolbarProps {
   /** SearchInput then FilterChips, left side. */
   start?: ReactNode;
-  /** Columns / Export small secondary buttons, right side. Add New belongs in the PageHeader. */
+  /** Columns / Download small secondary buttons, right side. Add New belongs in the PageHeader. */
   end?: ReactNode;
   className?: string;
 }
@@ -56,7 +56,7 @@ export interface BulkBarProps {
   count: number;
   /** "Total ₦4.2M" or similar for the selected rows. */
   summary?: ReactNode;
-  /** Small buttons for the selection (Approve, Export, Delete last in red). */
+  /** Small buttons for the selection (Approve, Download, Delete last in red). */
   actions?: ReactNode;
   onClear?: () => void;
   className?: string;

@@ -52,7 +52,7 @@ Pick the type first; it decides the header, the summary pattern and the layout.
 24. **Never tabs inside a card.** A card switches its view with a 28px `Select` in its header (period, metric).
 
 ## 7. Tables and lists
-25. **The TableCard order is fixed:** SummaryStrip → Tabs → Toolbar (search, FilterChips; Columns / Export right) → Table → Pagination. A BulkBar replaces the toolbar while rows are selected. **Every table that can be exported has tickboxes** (`selectable`), so people can export just the rows they pick: Export in the BulkBar exports the selection, Export in the toolbar exports everything in the current view.
+25. **The TableCard order is fixed:** SummaryStrip → Tabs → Toolbar (search, FilterChips; Columns / Download right) → Table → Pagination. A BulkBar replaces the toolbar while rows are selected. **Every table that can be downloaded has tickboxes** (`selectable`), so people can download just the rows they pick: Download in the BulkBar saves the selection, Download in the toolbar saves everything in the current view.
 26. **Density:** headers 11.5px muted, cells 12.5px, 7px × 10px padding, 1px dividers; selected rows light blue.
 27. **The record-name column is dark and medium weight;** people and companies get an AvatarLabel. Money is right-aligned. Document numbers that open a record are blue links. Overdue dates are rose with a second line.
 28. **Row actions live in the "⋯" menu:** View, Edit, related actions, then destructive actions last in red.
@@ -96,7 +96,7 @@ Pick the type first; it decides the header, the summary pattern and the layout.
 56. **One breakpoint: 768px (`md`).** Below it the layout is for phones; at and above it, everything is as described above. Design the desktop screen first, then check it at 390px wide (the Phone viewport in the toolbar).
 57. **The shell folds away.** The NavMenu leaves the page and opens as a drawer from the TopBar's menu button. The TopBar keeps only the menu button, the logo mark, search (as an icon), notifications and the avatar. The breadcrumb, Tour and the light/dark switch are hidden. Page padding drops to 16px.
 58. **Everything becomes one column.** Grid presets stack in reading order; a SummaryStrip goes two by two; page and record actions wrap under the title; choice tiles put the icon above the label.
-59. **Tables become stacked rows.** Each row shows its name top left, its status top right and a short line of details underneath. Use the column's `mobile` setting to say which is which and to hide what a phone doesn't need. Use `mobileRender` to merge columns ("08:41 – 17:30" instead of separate In and Out). Row tickboxes are left out on phones, because bulk actions and exports are desktop tasks.
+59. **Tables become stacked rows.** Each row shows its name top left, its status top right and a short line of details underneath. Use the column's `mobile` setting to say which is which and to hide what a phone doesn't need. Use `mobileRender` to merge columns ("08:41 – 17:30" instead of separate In and Out). Row tickboxes are left out on phones, because bulk actions and downloads are desktop tasks.
 60. **Panels come from the bottom or fill the screen.** Popovers (filters, columns, date pickers) and "⋯" menus open as bottom sheets over a dim backdrop. Side panels fill the screen. Modals and confirmations stay centred with 16px margins. Toasts stay at the top centre.
 61. **Touch targets are at least 36px tall,** and nothing relies on hover: actions that appear on hover on desktop (like removing a line) are always visible on phones.
 

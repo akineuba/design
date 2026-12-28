@@ -119,7 +119,7 @@ export function MotionInteractions() {
     <Section title="Interactions" intro="These always play. They answer the click: something pressed, something opened, something moved. Try each one.">
       <div className="grid items-start gap-3 md:grid-cols-3">
         <Demo label="Buttons: colour 120ms, press 0.97">
-          <div className="flex flex-wrap gap-2"><Button>Approve</Button><Button variant="secondary">Export</Button><Button variant="destructive">Cancel</Button></div>
+          <div className="flex flex-wrap gap-2"><Button>Approve</Button><Button variant="secondary">Download</Button><Button variant="destructive">Cancel</Button></div>
         </Demo>
         <Demo label="Tabs: underline slides (spring)">
           <Tabs value={tab} onChange={setTab} items={[{ id: 'all', label: 'All' }, { id: 'draft', label: 'Draft' }, { id: 'sent', label: 'Sent' }, { id: 'overdue', label: 'Overdue' }]} />

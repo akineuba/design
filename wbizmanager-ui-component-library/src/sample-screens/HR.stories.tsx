@@ -34,6 +34,7 @@ import { RingProgress } from '../components/RingProgress/RingProgress';
 import { LineChart } from '../components/Charts/LineChart';
 import { CalendarStrip } from '../components/CalendarStrip/CalendarStrip';
 import { LinkTile } from '../components/LinkTile/LinkTile';
+import { Meter } from '../components/Meter/Meter';
 import { OrgNavigator } from '../components/OrgNavigator/OrgNavigator';
 import { org, orgTop, orgFilters, orgMatch, orgCount, type OrgFilter } from './org-data';
 import { IconBadge } from '../components/IconBadge/IconBadge';
@@ -50,6 +51,7 @@ import {
   ClockIcon, DownloadIcon, EditIcon, EyeIcon, MailIcon, PlaneIcon, TickCircleIcon, UserCheckIcon, UsersIcon, WarningIcon,
   AwardIcon, ChevronLeftIcon, ChevronRightIcon, TrashIcon, BriefcaseIcon, SearchIcon, UploadIcon, PlusIcon, SaveIcon, CalendarIcon,
   GiftIcon, ClipboardCheckIcon, ClipboardListIcon, LockIcon, CalendarDaysIcon, TargetIcon, TrainingIcon, BookIcon, BanknoteIcon, CoinIcon, ReceiptIcon, RefreshIcon, UserIcon,
+  LaptopIcon, LayersIcon, BarChartIcon, BoxIcon, TrendUpIcon, CalculatorIcon,
 } from '../icons';
 
 const meta: Meta = { title: 'Sample Screens/HR', parameters: { layout: 'fullscreen' } };
@@ -199,7 +201,7 @@ function HRApp({ start = OVERVIEW }: { start?: string }) {
         <Timesheets
           rows={sheetRows} week={week} setWeek={setWeek} flash={tsFlash} active={sheetOpen ?? undefined}
           onOpen={setSheetOpen} onApprove={approveSheets} onQuery={setQuerying} onApproveAll={() => setConfirmAll(true)}
-          onExport={(n) => toast({ title: 'Export ready', description: `${n} timesheets · CSV` })}
+          onExport={(n) => toast({ title: 'Download ready', description: `${n} timesheets · CSV` })}
         />
       )}
       {!COVERED.includes(view) && <NotInSample id={view} covered={COVERED} onGo={go} />}
@@ -265,6 +267,55 @@ function HRApp({ start = OVERVIEW }: { start?: string }) {
  * ---------------------------------------------------------------------------------------------- */
 
 /* Today is Monday 28 December 2026 (Boxing Day holiday, moved from Saturday). */
+
+/* Teams at a glance: one row per department, for the month picked. */
+type TeamRow = { id: string; name: string; icon: JSX.Element; headcount: number; attendance: number; leave: number; overtime: number; payroll: [StatusKind, string] };
+const teamIcons: Record<string, JSX.Element> = { Engineering: <LaptopIcon />, 'Product Management': <LayersIcon />, Data: <BarChartIcon />, Operations: <BoxIcon />, 'Corporate Sales': <TrendUpIcon />, Finance: <CalculatorIcon />, HR: <UsersIcon /> };
+const teamMonths: Record<string, Record<string, [number, number, [StatusKind, string]]>> = {
+  dec: { Engineering: [94, 212, ['warning', 'In review']], 'Product Management': [91, 64, ['warning', 'In review']], Data: [98, 6, ['success', 'Approved']], Operations: [78, 18, ['info', 'Draft']], 'Corporate Sales': [85, 0, ['info', 'Draft']], Finance: [97, 4, ['success', 'Approved']], HR: [99, 2, ['success', 'Approved']] },
+  nov: { Engineering: [96, 188, ['success', 'Approved']], 'Product Management': [93, 52, ['success', 'Approved']], Data: [97, 4, ['success', 'Approved']], Operations: [88, 22, ['success', 'Approved']], 'Corporate Sales': [92, 0, ['success', 'Approved']], Finance: [98, 6, ['success', 'Approved']], HR: [97, 0, ['success', 'Approved']] },
+};
+const teamRows = (month: string): TeamRow[] => [...new Set(org.map((p) => p.group))].map((g) => {
+  const people = org.filter((p) => p.group === g);
+  const [attendance, overtime, payroll] = teamMonths[month][g];
+  return { id: g, name: g, icon: teamIcons[g], headcount: people.length, attendance, leave: month === 'dec' ? people.filter((p) => p.flags.includes('leave')).length : 0, overtime, payroll };
+});
+
+function TeamsAtAGlance({ onView }: { onView: (team: string) => void }) {
+  const [q, setQ] = useState('');
+  const [month, setMonth] = useState('dec');
+  const rows = teamRows(month).filter((r) => r.name.toLowerCase().includes(q.toLowerCase()));
+  const cols: Column<TeamRow>[] = [
+    { key: 'name', header: 'Team', primary: true, render: (r) => <span className="flex items-center gap-2.5"><IconBadge icon={r.icon} /><span className="font-medium text-fg">{r.name}</span></span> },
+    { key: 'headcount', header: 'Headcount', align: 'right' },
+    { key: 'attendance', header: 'Attendance', align: 'center', render: (r) => <Meter value={r.attendance} aria-label={`${r.name} attendance`} /> },
+    { key: 'leave', header: 'On leave', align: 'right' },
+    { key: 'overtime', header: 'Overtime', align: 'right', render: (r) => `${r.overtime} h` },
+    { key: 'status', header: 'Payroll', render: (r) => <StatusPill kind={r.payroll[0]}>{r.payroll[1]}</StatusPill> },
+  ];
+  return (
+    <Stack>
+      <Heading level={3}>Teams at a glance</Heading>
+      <TableCard
+        toolbar={<TableToolbar
+          start={<SearchInput placeholder="Search teams" value={q} onChange={(e) => setQ(e.target.value)} className="w-full sm:w-64" />}
+          end={<Select size="sm" value={month} onChange={setMonth} options={[{ value: 'dec', label: 'December 2026' }, { value: 'nov', label: 'November 2026' }]} />}
+        />}
+        footer={<Pagination page={1} pageSize={Math.max(rows.length, 1)} total={rows.length} noun="teams" />}
+      >
+        <Table
+          key={month}
+          columns={cols}
+          rows={rows}
+          rowKey={(r) => r.id}
+          selectable
+          rowActions={(r) => <Button size="sm" variant="tertiary" onClick={() => onView(r.name)}>View</Button>}
+          empty={<EmptyState title="No teams match" description={`Nothing called “${q}”.`} />}
+        />
+      </TableCard>
+    </Stack>
+  );
+}
 
 type EvKind = 'leave' | 'birthday' | 'anniversary' | 'probation';
 const evMeta: Record<EvKind, { icon: JSX.Element; tone: Tone; label: string }> = {
@@ -351,7 +402,7 @@ function Overview({ first, approvals, onDecide, onGo, onPerson, onAttendance }: 
         description="Monday, 28 December 2026 · figures from 08:03"
         actions={<>
           <Button variant="secondary" leadingIcon={<RefreshIcon />} loading={!!refreshing} onClick={() => refresh('r', () => toast({ title: 'Figures refreshed', description: 'As of just now' }))}>Refresh</Button>
-          <Button variant="secondary" leadingIcon={<DownloadIcon />} onClick={() => toast({ title: 'Export ready', description: 'HR overview · Excel' })}>Export</Button>
+          <Button variant="secondary" leadingIcon={<DownloadIcon />} onClick={() => toast({ title: 'Download ready', description: 'HR overview · Excel' })}>Download</Button>
           <ActionMenu variant="primary" label="Add" items={[
             { label: 'Employee', icon: <UserIcon />, onSelect: () => onGo(EMPLOYEES) },
             { label: 'Leave request', icon: <PlaneIcon />, onSelect: () => onAttendance('leave') },
@@ -472,6 +523,8 @@ function Overview({ first, approvals, onDecide, onGo, onPerson, onAttendance }: 
         </Card>
       </Grid>
 
+      <TeamsAtAGlance onView={(t) => toast({ title: t, description: 'Opens the team in Employee records' })} />
+
       <Stack>
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div>
@@ -520,9 +573,9 @@ function Employees({ first, rows, flash, onOpen, onDeactivate }: { first: boolea
         tabs={<Tabs value={tab} onChange={(t) => { setTab(t); setSel([]); }} items={[{ id: 'all', label: 'All' }, { id: 'active', label: 'Active' }, { id: 'leave', label: 'On leave' }, { id: 'inactive', label: 'Inactive' }]} />}
         toolbar={<TableToolbar
           start={<><SearchInput placeholder="Search employees" value={q} onChange={(e) => setQ(e.target.value)} /><FilterPopover count={dept ? 1 : 0} onApply={() => setDept(pending)} onClear={() => { setDept(''); setPending(''); }}><Select label="Department" value={pending} onChange={setPending} placeholder="Any department" options={['Engineering', 'Finance', 'HR', 'Operations', 'Sales'].map((d) => ({ value: d, label: d }))} /></FilterPopover></>}
-          end={<Button size="sm" variant="secondary" leadingIcon={<DownloadIcon />} onClick={() => toast({ title: 'Export ready', description: `${shown.length} employees · CSV` })}>Export</Button>}
+          end={<Button size="sm" variant="secondary" leadingIcon={<DownloadIcon />} onClick={() => toast({ title: 'Download ready', description: `${shown.length} employees · CSV` })}>Download</Button>}
         />}
-        bulkBar={sel.length ? <BulkBar count={sel.length} onClear={() => setSel([])} actions={<><Button size="sm" variant="secondary" leadingIcon={<MailIcon />} onClick={() => { toast({ title: `Message sent to ${sel.length} people` }); setSel([]); }}>Message</Button><Button size="sm" variant="secondary" leadingIcon={<DownloadIcon />} onClick={() => { toast({ title: 'Export ready', description: `${sel.length} employees · CSV` }); setSel([]); }}>Export</Button></>} /> : undefined}
+        bulkBar={sel.length ? <BulkBar count={sel.length} onClear={() => setSel([])} actions={<><Button size="sm" variant="secondary" leadingIcon={<MailIcon />} onClick={() => { toast({ title: `Message sent to ${sel.length} people` }); setSel([]); }}>Message</Button><Button size="sm" variant="secondary" leadingIcon={<DownloadIcon />} onClick={() => { toast({ title: 'Download ready', description: `${sel.length} employees · CSV` }); setSel([]); }}>Download</Button></>} /> : undefined}
         footer={<Pagination page={1} pageSize={Math.max(shown.length, 1)} total={248} noun="employees" />}
       >
         <Table
@@ -694,7 +747,7 @@ function Attendance({ rows, tab, setTab, flash, onOpen, onPerson, onRemind }: { 
   const count = (k: AttKind) => rows.filter((r) => r.kind === k).length;
   return (
     <View id={ATTENDANCE} skeleton={<SkeletonDashboard />}>
-      <PageHeader title="Attendance" description="Thursday, 24 October 2024 · Lagos HQ" actions={<Button variant="secondary" leadingIcon={<DownloadIcon />} onClick={() => toast({ title: 'Export ready', description: 'Attendance, 24 Oct · CSV' })}>Export day</Button>} />
+      <PageHeader title="Attendance" description="Thursday, 24 October 2024 · Lagos HQ" actions={<Button variant="secondary" leadingIcon={<DownloadIcon />} onClick={() => toast({ title: 'Download ready', description: 'Attendance, 24 Oct · CSV' })}>Download day</Button>} />
       <Grid cols="4">
         <StatCard icon={<UserCheckIcon />} tone="green" label="Present today" value={String(205 + count('present'))} context="of 248 employees" onClick={() => setTab('today')} />
         <StatCard icon={<ClockIcon />} tone="amber" label="Late arrivals" value={String(13 + count('late'))} trend={{ value: '3', direction: 'down', label: 'vs yesterday' }} onClick={() => setTab('late')} />
@@ -814,8 +867,8 @@ function Timesheets({ rows, week: w, setWeek, flash, active, onOpen, onApprove, 
           { label: 'Queried', value: String(queried.length + (w === 0 ? 2 : 0)), context: 'timesheets', tone: queried.length ? 'rose' : undefined },
         ]} />}
         tabs={<Tabs value={tab} onChange={(t) => { setTab(t); setSel([]); }} items={[{ id: 'all', label: 'All' }, { id: 'submitted', label: 'Submitted' }, { id: 'approved', label: 'Approved' }, { id: 'queried', label: 'Queried' }]} />}
-        toolbar={<TableToolbar start={<span className="text-caption text-fg-muted">Click a row to see the days</span>} end={<Button size="sm" variant="secondary" leadingIcon={<DownloadIcon />} onClick={() => onExport(shown.length)}>Export</Button>} />}
-        bulkBar={sel.length ? <BulkBar count={sel.length} onClear={() => setSel([])} actions={<><Button size="sm" variant="secondary" leadingIcon={<DownloadIcon />} onClick={() => { onExport(sel.length); setSel([]); }}>Export</Button><Button size="sm" leadingIcon={<TickCircleIcon />} disabled={!selSubmitted.length} onClick={() => { onApprove(selSubmitted.map((r) => r.name)); setSel([]); }}>Approve</Button></>} /> : undefined}
+        toolbar={<TableToolbar start={<span className="text-caption text-fg-muted">Click a row to see the days</span>} end={<Button size="sm" variant="secondary" leadingIcon={<DownloadIcon />} onClick={() => onExport(shown.length)}>Download</Button>} />}
+        bulkBar={sel.length ? <BulkBar count={sel.length} onClear={() => setSel([])} actions={<><Button size="sm" variant="secondary" leadingIcon={<DownloadIcon />} onClick={() => { onExport(sel.length); setSel([]); }}>Download</Button><Button size="sm" leadingIcon={<TickCircleIcon />} disabled={!selSubmitted.length} onClick={() => { onApprove(selSubmitted.map((r) => r.name)); setSel([]); }}>Approve</Button></>} /> : undefined}
         footer={<Pagination page={1} pageSize={Math.max(shown.length, 1)} total={248} noun="timesheets" />}
       >
         <div key={w} className="contents animate-fade-in">

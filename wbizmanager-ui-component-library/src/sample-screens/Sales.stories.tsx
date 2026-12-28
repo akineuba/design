@@ -433,7 +433,7 @@ function Invoices({ rows, tab, setTab, flash, onOpen, onNew, onPay, onRemind, on
             </>}
             end={<>
               <ColumnCustomizer columns={all.map((c) => ({ key: c.key as string, label: c.header as string, locked: c.key === 'customer' }))} visible={visible} onApply={({ visible: v }) => setVisible(v)} />
-              <Button size="sm" variant="secondary" leadingIcon={<DownloadIcon />} onClick={() => toast({ title: 'Export ready', description: `${shown.length} invoices · CSV` })}>Export</Button>
+              <Button size="sm" variant="secondary" leadingIcon={<DownloadIcon />} onClick={() => toast({ title: 'Download ready', description: `${shown.length} invoices · CSV` })}>Download</Button>
             </>}
           />
         }
@@ -443,7 +443,7 @@ function Invoices({ rows, tab, setTab, flash, onOpen, onNew, onPay, onRemind, on
             summary={`Balance ${naira(sel.reduce((s, r) => s + balance(r), 0))}`}
             onClear={() => setSelected([])}
             actions={<>
-              <Button size="sm" variant="secondary" leadingIcon={<DownloadIcon />} onClick={() => { toast({ title: 'Export ready', description: `${selected.length} invoices · CSV` }); setSelected([]); }}>Export</Button>
+              <Button size="sm" variant="secondary" leadingIcon={<DownloadIcon />} onClick={() => { toast({ title: 'Download ready', description: `${selected.length} invoices · CSV` }); setSelected([]); }}>Download</Button>
               <Button size="sm" leadingIcon={<SendIcon />} onClick={() => { sel.filter((r) => balance(r) > 0 && r.status !== 'draft' && r.status !== 'void').forEach((r) => onRemind(r.id)); setSelected([]); }}>Send reminders</Button>
             </>}
           />
@@ -629,12 +629,12 @@ function Customers({ first, rows, flash, active, onOpen, onEdit, onNew, onQuickA
             </>}
             end={<>
               {view === 'list' && <ColumnCustomizer columns={all.map((c) => ({ key: c.key as string, label: c.header as string, locked: c.key === 'name' }))} visible={visible} onApply={({ visible: v }) => setVisible(v)} />}
-              <Button size="sm" variant="secondary" leadingIcon={<DownloadIcon />} onClick={() => toast({ title: 'Export ready', description: `${shown.length} customers · CSV` })}>Export</Button>
+              <Button size="sm" variant="secondary" leadingIcon={<DownloadIcon />} onClick={() => toast({ title: 'Download ready', description: `${shown.length} customers · CSV` })}>Download</Button>
               <ViewToggle aria-label="Customers view" value={view} onChange={setView} options={[{ value: 'list', label: 'List view', icon: <ListIcon /> }, { value: 'grid', label: 'Card view', icon: <GridIcon /> }]} />
             </>}
           />
         }
-        bulkBar={sel.length ? <BulkBar count={sel.length} onClear={() => setSel([])} actions={<><Button size="sm" variant="secondary" leadingIcon={<DownloadIcon />} onClick={() => { toast({ title: 'Export ready', description: `${sel.length} customers · CSV` }); setSel([]); }}>Export</Button><Button size="sm" variant="destructive" leadingIcon={<TrashIcon />} onClick={() => { onDelete(sel); setSel([]); }}>Delete</Button></>} /> : undefined}
+        bulkBar={sel.length ? <BulkBar count={sel.length} onClear={() => setSel([])} actions={<><Button size="sm" variant="secondary" leadingIcon={<DownloadIcon />} onClick={() => { toast({ title: 'Download ready', description: `${sel.length} customers · CSV` }); setSel([]); }}>Download</Button><Button size="sm" variant="destructive" leadingIcon={<TrashIcon />} onClick={() => { onDelete(sel); setSel([]); }}>Delete</Button></>} /> : undefined}
         footer={<Pagination page={1} pageSize={Math.max(shown.length, 1)} total={128} noun="customers" />}
       >
         {view === 'list' ? (

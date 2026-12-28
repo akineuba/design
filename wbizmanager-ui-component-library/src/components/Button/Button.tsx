@@ -7,7 +7,7 @@ export type ButtonSize = 'sm' | 'md';
 
 export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   /**
-   * primary: the one main action of an area. secondary: supporting actions (Export, Columns).
+   * primary: the one main action of an area. secondary: supporting actions (Download, Columns).
    * tertiary: low-emphasis text button (Tour, Reset, "View all"). destructive: red label and border,
    * for Cancel / Close / Discard / Reject and Delete. inverse: white button on a HighlightCard only.
    */

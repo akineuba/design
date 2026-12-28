@@ -2,7 +2,7 @@
 One card, in this order:
 1. `SummaryStrip` (optional, list pages only)
 2. `Tabs` (variant table) for fixed subsets
-3. `TableToolbar`: search + FilterChips left; Columns / Export right
+3. `TableToolbar`: search + FilterChips left; Columns / Download right
 4. `BulkBar` replaces the toolbar while rows are selected (count, total, actions)
 5. `Table`
 6. `Pagination`

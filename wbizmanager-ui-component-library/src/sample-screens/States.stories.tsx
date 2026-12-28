@@ -33,7 +33,7 @@ type Story = StoryObj;
 
 const none = [] as Record<string, string>[];
 const cols = (h: string[]) => h.map((x) => ({ key: x, header: x }));
-const exportBtns = <><Button size="sm" variant="secondary" leadingIcon={<ColumnsIcon />}>Columns</Button><Button size="sm" variant="secondary" leadingIcon={<ExportIcon />}>Export</Button></>;
+const exportBtns = <><Button size="sm" variant="secondary" leadingIcon={<ColumnsIcon />}>Columns</Button><Button size="sm" variant="secondary" leadingIcon={<ExportIcon />}>Download</Button></>;
 
 export const NothingYet: Story = {
   name: 'Invoices · nothing yet',

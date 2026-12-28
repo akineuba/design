@@ -39,7 +39,7 @@ function Teams({ variant }: { variant: 'gauge' | 'bar' }) {
   ];
   return (
     <TableCard
-      toolbar={<TableToolbar start={<SearchInput placeholder="Search teams" />} end={<Button size="sm" variant="secondary" leadingIcon={<DownloadIcon />}>Export</Button>} />}
+      toolbar={<TableToolbar start={<SearchInput placeholder="Search teams" />} end={<Button size="sm" variant="secondary" leadingIcon={<DownloadIcon />}>Download</Button>} />}
       footer={<Pagination page={1} pageSize={4} total={12} noun="teams" />}
     >
       <Table columns={cols} rows={teams} rowKey={(r) => r.id} selectable />
