@@ -128,6 +128,9 @@
   --spacing-side-panel-sm: var(--wbiz-size-side-panel-sm);
   --spacing-toast: var(--wbiz-size-toast);
   --spacing-calendar: var(--wbiz-size-calendar);
+  --spacing-cal-day: var(--wbiz-size-cal-day);
+  --spacing-cal-day-h: var(--wbiz-size-cal-day-h);
+  --spacing-day-detail: var(--wbiz-size-day-detail);
   --spacing-px: 1px;
 
   --text-*: initial;

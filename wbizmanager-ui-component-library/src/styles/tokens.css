@@ -156,6 +156,9 @@
   --wbiz-size-side-panel-sm: 400px;
   --wbiz-size-toast: 360px;
   --wbiz-size-calendar: 248px;
+  --wbiz-size-cal-day: 48px;
+  --wbiz-size-cal-day-h: 104px;
+  --wbiz-size-day-detail: 272px;
   --wbiz-radius-none: 0px;
   --wbiz-radius-sm: 4px;
   --wbiz-radius-md: 6px;

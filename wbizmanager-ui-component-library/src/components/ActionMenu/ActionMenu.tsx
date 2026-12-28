@@ -2,7 +2,7 @@ import { useCallback, useRef, useState, type ReactNode } from 'react';
 import { cx } from '../../utils/cx';
 import { useDismiss } from '../../utils/useDismiss';
 import { sheetBackdropClasses, sheetClasses } from '../../utils/sheet';
-import { MoreHorizontalIcon } from '../../icons';
+import { ChevronDownIcon, MoreHorizontalIcon, PlusIcon } from '../../icons';
 
 export interface ActionMenuItem {
   label: string;
@@ -21,8 +21,9 @@ export interface ActionMenuProps {
   trigger?: ReactNode;
   align?: 'start' | 'end';
   /** row: the small 24px "⋯" for table rows and cards. header: a secondary-button-sized "⋯" that
-   * sits level with the other buttons in a PageHeader or panel header. */
-  variant?: 'row' | 'header';
+   * sits level with the other buttons in a PageHeader or panel header. primary: the page's main
+   * button when it creates one of several things ("+ Add ▾"); shows `label` as its text. */
+  variant?: 'row' | 'header' | 'primary';
   /** Opens on first render (for previews). */
   defaultOpen?: boolean;
   className?: string;
@@ -48,12 +49,16 @@ export function ActionMenu({ items, label = 'Actions', trigger, align = 'end', v
         onClick={() => setOpen((o) => !o)}
         className={cx(
           'flex items-center justify-center',
-          variant === 'header'
+          variant === 'primary'
+            ? 'h-control gap-1.5 rounded-lg border border-brand bg-brand px-3 text-base font-medium text-fg-inverse transition-[background-color,transform] duration-instant ease-out hover:border-brand-hover hover:bg-brand-hover active:scale-[0.97]'
+            : variant === 'header'
             ? cx('size-control rounded-lg border bg-surface text-fg transition-[background-color,border-color,transform] duration-instant ease-out active:scale-[0.97]', open ? 'border-line-strong bg-surface-hover' : 'border-line hover:border-line-strong hover:bg-surface-hover')
             : cx('size-control-xs rounded-md text-fg-muted hover:bg-surface-panel hover:text-fg', open && 'bg-surface-panel text-fg'),
         )}
       >
-        {trigger ?? <span className="size-icon"><MoreHorizontalIcon /></span>}
+        {variant === 'primary'
+          ? <><span className="size-icon" aria-hidden><PlusIcon /></span>{label}<span className={cx('size-icon-sm transition-transform duration-fast', open && 'rotate-180')} aria-hidden><ChevronDownIcon /></span></>
+          : trigger ?? <span className="size-icon"><MoreHorizontalIcon /></span>}
       </button>
       {open && <div aria-hidden className={sheetBackdropClasses} onClick={close} />}
       {open && (
