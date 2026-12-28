@@ -76,7 +76,7 @@ const preview: Preview = {
         { name: 'surface', value: 'var(--wbiz-color-surface)' },
       ],
     },
-    options: { storySort: { order: ['Introduction', 'UI Rules', 'Building from FRDs', 'Foundations', 'Components', ['Shell', 'Layout', 'Data display', 'Charts', 'Actions', 'Forms', 'Overlays', 'Feedback', '*'], 'Sample Screens'] } },
+    options: { storySort: { order: ['Introduction', 'UI Rules', 'Building from FRDs', 'Foundations', 'Components', ['Shell', 'Layout', 'Data display', 'Charts', 'Actions', 'Forms', 'Overlays', 'Feedback', '*'], 'New Components', 'Sample Screens'] } },
     docs: {
       container: ThemedDocsContainer,
       page: () => (

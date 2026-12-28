@@ -28,6 +28,7 @@ Storybook 8, React 18, Tailwind 4, TypeScript.
 ## Layout of this folder
 - `tokens/`: design tokens (light + dark) and the generator
 - `src/components/<Name>/`: component, stories
+- `src/new-components/<Name>/`: components newly created for an FRD (stories titled `New Components/<Name>`)
 - `src/sample-screens/`: full pages built only from components
 - `instruction-notes/`: per-component usage rules shown in Storybook
 - `ui-rules/ui-rules.md`, `docs/building-from-frds.md`: page-level rules and the FRD guide

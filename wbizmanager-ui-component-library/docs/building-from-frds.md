@@ -52,5 +52,12 @@ Before review, go through **UI Rules**: one page type, one summary pattern, symm
 primary/active, pastel everything else, red Cancel, no tabs inside cards, tokens only.
 
 ## 7. When something is missing
-If no component fits, design it generically (named for what it is), add it to the library with stories and an
-Instruction Note, and note it in the FRD hand-off.
+If no component fits, design it generically (named for what it is) and add it to the library:
+
+- Put it in its own folder under **`src/new-components/<Name>/`**, not `src/components/`. That keeps
+  everything made for an FRD in one place until it has been reviewed.
+- Give it stories titled `New Components/<Name>` so it shows in its own **New Components** section of Storybook.
+- Write an Instruction Note (`instruction-notes/<kebab-name>.md`) and export it from `src/index.ts`.
+- Note it in the FRD hand-off.
+
+Once a new component has been reviewed and used on more than one screen, it can move to `src/components/`.
